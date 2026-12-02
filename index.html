@@ -1,10 +1,27 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-IN">
 
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>MGCASA ADVISORY LLP — Financial, Accounting &amp; Business Advisory</title>
+  <meta name="color-scheme" content="dark light" />
+  <meta name="theme-color" content="#08090b" />
+  <title>MGCASA Advisory LLP | CA-led Accounting &amp; Tax</title>
+  <script>
+    (function () {
+      var theme;
+      try {
+        var parameter = new URLSearchParams(window.location.search).get('theme');
+        var stored = window.localStorage.getItem('mgcasa_theme');
+        theme = parameter === 'light' || parameter === 'dark' ? parameter : (stored === 'light' || stored === 'dark' ? stored : null);
+      } catch (error) { theme = null; }
+      if (!theme && window.matchMedia) theme = window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+      theme = theme || 'dark';
+      document.documentElement.classList.add('js');
+      document.documentElement.setAttribute('data-theme', theme);
+      document.querySelector('meta[name="theme-color"]').setAttribute('content', theme === 'light' ? '#f8f9fb' : '#08090b');
+    }());
+  </script>
 
   <!-- Favicon -->
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
@@ -16,13 +33,15 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
     rel="stylesheet" />
 
   <link rel="stylesheet" href="styles.css" />
 </head>
 
 <body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <noscript><div class="noscript-notice">JavaScript is optional: all page content and contact links remain available.</div></noscript>
 
   <!-- Floating WhatsApp Action -->
   <a href="https://wa.me/918657564492?text=Hello%20CA%20Ankush,%20I%20would%20like%20to%20enquire%20about%20MGCASA%20Advisory%20Services."
@@ -88,7 +107,7 @@
 
       <div class="nav-actions">
         <!-- Light / Dark Theme Toggle Button -->
-        <button id="theme-toggle" class="theme-toggle-btn" aria-label="Toggle light or dark theme" title="Toggle theme">
+        <button id="theme-toggle" class="theme-toggle-btn" aria-label="Toggle light or dark theme" title="Toggle theme" aria-pressed="false">
           <!-- Sun Icon (shown in light mode) -->
           <svg class="sun-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
             <circle cx="12" cy="12" r="5"></circle>
@@ -124,8 +143,9 @@
       </div>
     </div>
   </header>
+  <button class="nav-backdrop" type="button" aria-label="Close navigation" hidden></button>
 
-  <main class="mg-main">
+  <main class="mg-main" id="main-content">
   <!-- Hero Section -->
   <section class="hero" id="home">
     <div class="container hero-content">
@@ -733,10 +753,10 @@
   </section>
 
 
-  <!-- Technology Stack: The Platforms We Work On (SourceIN Inspired) -->
+  <!-- Technology Stack: The Platforms We Work On -->
   <section class="section tech-section" id="stack">
     <div class="container">
-      <div class="section-header reveal-on-scroll">
+      <div class="section-header">
         <div class="kicker-badge"><span class="pulse-dot"></span> Ecosystem Integration</div>
         <h2 class="section-title">The Platforms We Work On</h2>
         <p class="section-desc">
@@ -778,7 +798,7 @@
       <div class="tech-panel active" id="tab-accounting">
         <div class="platforms-grid">
           <!-- QuickBooks -->
-          <div class="platform-card reveal-on-scroll">
+          <div class="platform-card">
             <div class="platform-logo">
               <svg viewBox="0 0 160 36" height="32" fill="none" xmlns="http://www.w3.org/2000/svg">
                 <circle cx="18" cy="18" r="16" fill="#2CA01C" />
@@ -793,7 +813,7 @@
           </div>
 
           <!-- Xero -->
-          <div class="platform-card reveal-on-scroll">
+          <div class="platform-card">
             <div class="platform-logo">
               <svg viewBox="0 0 110 36" height="28" fill="none" xmlns="http://www.w3.org/2000/svg">
                 <circle cx="16" cy="18" r="14" fill="#13B5EA" />
@@ -806,7 +826,7 @@
           </div>
 
           <!-- Oracle NetSuite -->
-          <div class="platform-card reveal-on-scroll">
+          <div class="platform-card">
             <div class="platform-logo">
               <svg viewBox="0 0 160 36" height="28" fill="none" xmlns="http://www.w3.org/2000/svg">
                 <rect x="4" y="8" width="10" height="10" fill="#1A73E8" rx="2" />
@@ -820,7 +840,7 @@
           </div>
 
           <!-- Sage -->
-          <div class="platform-card reveal-on-scroll">
+          <div class="platform-card">
             <div class="platform-logo">
               <svg viewBox="0 0 100 36" height="30" fill="none" xmlns="http://www.w3.org/2000/svg">
                 <rect x="4" y="6" width="24" height="24" rx="6" fill="#00DC00" />
@@ -834,7 +854,7 @@
           </div>
 
           <!-- Tally Prime -->
-          <div class="platform-card reveal-on-scroll">
+          <div class="platform-card">
             <div class="platform-logo">
               <svg viewBox="0 0 150 36" height="30" fill="none" xmlns="http://www.w3.org/2000/svg">
                 <path d="M4 10h12v16H4z" fill="#E53935" />
@@ -848,7 +868,7 @@
           </div>
 
           <!-- Zoho Books -->
-          <div class="platform-card reveal-on-scroll">
+          <div class="platform-card">
             <div class="platform-logo">
               <svg viewBox="0 0 150 36" height="30" fill="none" xmlns="http://www.w3.org/2000/svg">
                 <rect x="4" y="8" width="9" height="9" rx="1.5" fill="#E53935" />
@@ -863,7 +883,7 @@
           </div>
 
           <!-- MYOB -->
-          <div class="platform-card reveal-on-scroll">
+          <div class="platform-card">
             <div class="platform-logo">
               <svg viewBox="0 0 110 36" height="28" fill="none" xmlns="http://www.w3.org/2000/svg">
                 <circle cx="16" cy="18" r="13" fill="#6100A5" />
@@ -876,7 +896,7 @@
           </div>
 
           <!-- FreshBooks -->
-          <div class="platform-card reveal-on-scroll">
+          <div class="platform-card">
             <div class="platform-logo">
               <svg viewBox="0 0 155 36" height="28" fill="none" xmlns="http://www.w3.org/2000/svg">
                 <path d="M8 8h12a4 4 0 0 1 4 4v12a4 4 0 0 1-4 4H8z" fill="#0075DD" />
@@ -890,7 +910,7 @@
           </div>
 
           <!-- Microsoft Dynamics 365 -->
-          <div class="platform-card reveal-on-scroll">
+          <div class="platform-card">
             <div class="platform-logo">
               <svg viewBox="0 0 160 36" height="28" fill="none" xmlns="http://www.w3.org/2000/svg">
                 <path d="M6 8l10 4v14L6 22z" fill="#0078D4" />
@@ -1092,7 +1112,7 @@
   </section>
 
 
-  <!-- Engagement & Delivery Model (SourceIN Inspired) -->
+  <!-- Engagement & Delivery Model -->
   <section class="section workflow-section" id="workflow">
     <div class="container">
       <div class="section-header">
@@ -1149,12 +1169,12 @@
   </section>
 
 
-  <!-- What Sets Us Apart / Why We are the Right Fit (SourceIN Inspired Screenshot 1) -->
+  <!-- What Sets Us Apart / Why We are the Right Fit -->
   <section class="section why-section" id="why-us">
     <div class="container">
       <div class="why-split-layout">
         <!-- Left Side: Editorial Photography Card -->
-        <div class="why-photo-side reveal-on-scroll">
+        <div class="why-photo-side">
           <div class="why-img-card">
             <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=1000&q=80"
               alt="MGCASA Financial Advisory Collaboration" loading="lazy" />
@@ -1166,7 +1186,7 @@
         </div>
 
         <!-- Right Side: 5 Feature Disciplines -->
-        <div class="why-content-side reveal-on-scroll">
+        <div class="why-content-side">
           <div class="kicker-badge"><span class="pulse-dot"></span> What Sets Us Apart</div>
           <h2 class="why-headline">Why We're the Right Fit<br /><span class="gold-text">For Your Organization.</span>
           </h2>
@@ -1259,10 +1279,10 @@
 
 
 
-  <!-- FAQs: Everything You Need to Know (SourceIN Inspired) -->
+  <!-- FAQs: Everything You Need to Know -->
   <section class="section faq-section" id="faqs">
     <div class="container">
-      <div class="section-header reveal-on-scroll">
+      <div class="section-header">
         <div class="kicker-badge"><span class="pulse-dot"></span> Clear Answers</div>
         <h2 class="section-title">Here's Everything You Need to Know<br /><span class="gold-text">About Working with
             MGCASA</span></h2>
@@ -1274,7 +1294,7 @@
 
       <div class="faq-accordion-wrap">
         <!-- FAQ 1 -->
-        <div class="faq-item active reveal-on-scroll">
+        <div class="faq-item active">
           <button class="faq-header" aria-expanded="true">
             <span class="faq-question">What does MGCASA Advisory LLP specialize in?</span>
             <div class="faq-toggle-icon">
@@ -1296,7 +1316,7 @@
         </div>
 
         <!-- FAQ 2 -->
-        <div class="faq-item reveal-on-scroll">
+        <div class="faq-item">
           <button class="faq-header" aria-expanded="false">
             <span class="faq-question">How does outsourced accounting work in day-to-day practice?</span>
             <div class="faq-toggle-icon">
@@ -1318,7 +1338,7 @@
         </div>
 
         <!-- FAQ 3 -->
-        <div class="faq-item reveal-on-scroll">
+        <div class="faq-item">
           <button class="faq-header" aria-expanded="false">
             <span class="faq-question">How do you guarantee strict data confidentiality and NDAs?</span>
             <div class="faq-toggle-icon">
@@ -1339,7 +1359,7 @@
         </div>
 
         <!-- FAQ 4 -->
-        <div class="faq-item reveal-on-scroll">
+        <div class="faq-item">
           <button class="faq-header" aria-expanded="false">
             <span class="faq-question">Who oversees and reviews the work before it reaches us?</span>
             <div class="faq-toggle-icon">
@@ -1360,7 +1380,7 @@
         </div>
 
         <!-- FAQ 5 -->
-        <div class="faq-item reveal-on-scroll">
+        <div class="faq-item">
           <button class="faq-header" aria-expanded="false">
             <span class="faq-question">How fast can we onboard, and will there be business disruption?</span>
             <div class="faq-toggle-icon">
@@ -1537,6 +1557,12 @@
   </section>
   </main>
 
+  <nav class="mobile-action-bar" aria-label="Quick contact actions">
+    <a href="tel:+918657564492">Call</a>
+    <a href="https://wa.me/918657564492?text=Hello%20CA%20Ankush%2C%20I%27d%20like%20to%20discuss%20a%20consultation" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+    <a href="#contact">Enquire</a>
+  </nav>
+
   <!-- Footer -->
   <footer class="footer">
     <div class="container">
@@ -1568,7 +1594,7 @@
         <div class="footer-col">
           <h4>The Firm</h4>
           <ul>
-            <li><a href="#home">About MGCASA</a></li>
+            <li><a href="#about">About MGCASA</a></li>
             <li><a href="#workflow">Engagement Model</a></li>
             <li><a href="#industries">Industries Served</a></li>
             <li><a href="#why-us">Why Choose Us</a></li>
@@ -1579,7 +1605,7 @@
           <h4>Connect</h4>
           <ul>
             <li><a href="tel:+918657564492">+91 86575 64492</a></li>
-            <li><a href="mailto:CA.ankush@mgcasaadvisory.com">CA.ankush@mgcasaadvisory.com</a></li>
+            <li><a href="mailto:CA.ankush@mgcasaadvisory.com">ca.ankush@mgcasaadvisory.com</a></li>
             <li><a href="#contact">Schedule Consultation</a></li>
           </ul>
         </div>
@@ -1593,7 +1619,7 @@
             <path
               d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
           </svg>
-          of <span class="footer-credit-name">Tanmay</span>
+          <a class="footer-credit-name" href="https://createwithtanmay.in" target="_blank" rel="noopener noreferrer">Designed &amp; developed by Tanmay</a>
         </div>
         <div>Beyond Compliance. Towards Business Excellence.</div>
       </div>
