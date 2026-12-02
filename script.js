@@ -241,24 +241,61 @@ document.addEventListener('DOMContentLoaded', () => {
     }, { passive: true });
   });
 
-  // 3. Form Submission Handling (Ready for Backend/Email/Sheet connection later)
+  // 3. Form Submission Handling (Connected to Google Sheets via Apps Script)
+  const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbw34_WDvCstlonsd-i4mr8b0PQFSMTlSjMKZL0ysbDr7senjK1TAczVTVUgqvQxBE01/exec';
   const consultationForm = document.getElementById('consultation-form');
   if (consultationForm) {
-    consultationForm.addEventListener('submit', (e) => {
+    consultationForm.addEventListener('submit', async (e) => {
       e.preventDefault();
 
       const name = document.getElementById('client-name').value.trim();
+      const company = document.getElementById('client-company').value.trim();
       const email = document.getElementById('client-email').value.trim();
       const phone = document.getElementById('client-phone').value.trim();
+      const desk = document.getElementById('client-desk').value;
+      const service = document.getElementById('client-service').value;
+      const message = document.getElementById('client-message').value.trim();
 
       if (!name || !email || !phone) {
         showToast('Please fill in your name, email, and contact number.');
         return;
       }
 
-      // Show sleek confirmation toast
-      showToast(`Thank you, ${name}! Your consultation request has been received. Our team will contact you shortly.`);
-      consultationForm.reset();
+      const submitBtn = consultationForm.querySelector('button[type="submit"]');
+      const submitLabel = submitBtn ? submitBtn.querySelector('span') : null;
+      const originalLabel = submitLabel ? submitLabel.textContent : '';
+
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.style.opacity = '0.75';
+        submitBtn.style.cursor = 'wait';
+      }
+      if (submitLabel) {
+        submitLabel.textContent = 'Submitting Request...';
+      }
+
+      try {
+        await fetch(GOOGLE_SCRIPT_URL, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({ name, company, email, phone, desk, service, message })
+        });
+
+        showToast(`Thank you, ${name}! Your consultation request has been received. Our team will contact you shortly.`);
+        consultationForm.reset();
+      } catch (err) {
+        showToast('Network error submitting request. Please try again or reach us on WhatsApp.');
+      } finally {
+        if (submitBtn) {
+          submitBtn.disabled = false;
+          submitBtn.style.opacity = '';
+          submitBtn.style.cursor = '';
+        }
+        if (submitLabel) {
+          submitLabel.textContent = originalLabel;
+        }
+      }
     });
   }
 
