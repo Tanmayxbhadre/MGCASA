@@ -25,9 +25,10 @@
 
   <!-- Favicon -->
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
-  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon.png" />
-  <link rel="apple-touch-icon" sizes="180x180" href="assets/favicon.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="assets/icon-192.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png" />
   <link rel="shortcut icon" href="favicon.ico" />
+  <link rel="manifest" href="site.webmanifest" />
 
   <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -44,8 +45,8 @@
   <noscript><div class="noscript-notice">JavaScript is optional: all page content and contact links remain available.</div></noscript>
 
   <!-- Floating WhatsApp Action -->
-  <a href="https://wa.me/918657564492?text=Hello%20CA%20Ankush,%20I%20would%20like%20to%20enquire%20about%20MGCASA%20Advisory%20Services."
-    target="_blank" class="floating-whatsapp" aria-label="Chat on WhatsApp" title="Chat with CA Ankush">
+  <a href="https://wa.me/918657564492?text=Hello%20CA%20Ankush%2C%20I%20would%20like%20to%20enquire%20about%20MGCASA%20Advisory%20Services."
+    target="_blank" rel="noopener noreferrer" class="floating-whatsapp" aria-label="Chat on WhatsApp" title="Chat with CA Ankush">
     <svg viewBox="0 0 24 24" fill="currentColor">
       <path
         d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z" />
@@ -84,7 +85,7 @@
   <header class="header">
     <div class="container nav-wrap">
       <a href="#home" class="brand-logo" aria-label="MGCASA Advisory Home">
-        <img src="assets/favicon.png" alt="MGCASA Logo" class="brand-mark" />
+        <img src="assets/logo.svg" alt="MGCASA Advisory LLP" class="brand-mark" width="1282" height="364" />
         <div class="brand-text">
           <span class="brand-name">MGCASA</span>
           <span class="brand-tagline">ADVISORY LLP</span>
@@ -145,7 +146,7 @@
   </header>
   <button class="nav-backdrop" type="button" aria-label="Close navigation" hidden></button>
 
-  <main class="mg-main" id="main-content">
+  <main class="mg-main" id="main-content" tabindex="-1">
   <!-- Hero Section -->
   <section class="hero" id="home">
     <div class="container hero-content">
@@ -176,24 +177,29 @@
           <span>Explore Service Desks</span>
         </a>
       </div>
+      <p class="hero-trust-note">CA-led advisory &middot; NDA before engagement</p>
+      <div class="audience-routing" aria-label="Choose your business location">
+        <a class="audience-route" data-desk="International Outsourced Accounting" href="#global-pillar">I run a CPA firm or business in the US, UK, Canada or Australia</a>
+        <a class="audience-route" data-desk="Indian Accounting &amp; Tax Compliance" href="#domestic-pillar">I run a business in India</a>
+      </div>
 
       <!-- Credibility Stats Bar -->
       <div class="stats-grid">
         <div class="stat-item">
-          <div class="stat-num">100%</div>
-          <div class="stat-desc">Statutory Accuracy</div>
+          <div class="stat-num">CA-led</div>
+          <div class="stat-desc">Partner oversight</div>
         </div>
         <div class="stat-item">
-          <div class="stat-num">2-Way</div>
-          <div class="stat-desc">Global &amp; Domestic Desk</div>
+          <div class="stat-num">2</div>
+          <div class="stat-desc">Practice desks</div>
         </div>
         <div class="stat-item">
-          <div class="stat-num">10+</div>
-          <div class="stat-desc">Financial Disciplines</div>
+          <div class="stat-num">10</div>
+          <div class="stat-desc">Service disciplines</div>
         </div>
         <div class="stat-item">
-          <div class="stat-num">CA-Led</div>
-          <div class="stat-desc">Direct Partner Oversight</div>
+          <div class="stat-num">NDA</div>
+          <div class="stat-desc">Before engagement</div>
         </div>
       </div>
     </div>
@@ -1179,8 +1185,8 @@
             <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=1000&q=80"
               alt="MGCASA Financial Advisory Collaboration" loading="lazy" />
             <div class="why-img-badge">
-              <div class="why-badge-stat">40+</div>
-              <div class="why-badge-text">Software Platforms Mastered • CA Partner Sign-Off</div>
+              <div class="why-badge-stat">Cloud-ready</div>
+              <div class="why-badge-text">Platform support &middot; CA-led review</div>
             </div>
           </div>
         </div>
@@ -1206,8 +1212,8 @@
               </div>
               <div class="diff-body">
                 <h4 class="diff-title">Human Judgment, Always in the Loop</h4>
-                <p class="diff-desc">Technology works across 40+ platforms; a qualified Chartered Accountant personally
-                  reviews, verifies, and signs off on every financial deliverable before it reaches you.</p>
+                <p class="diff-desc">We work within your existing cloud accounting environment, with qualified Chartered
+                  Accountant oversight for each engagement.</p>
               </div>
             </div>
 
@@ -1221,8 +1227,8 @@
               </div>
               <div class="diff-body">
                 <h4 class="diff-title">Cost Optimization</h4>
-                <p class="diff-desc">Structured systems and repeatable processes deliver a reliable, predictable
-                  financial rhythm at 50% to 60% lower cost than an equivalent in-house finance team.</p>
+                <p class="diff-desc">Structured systems and repeatable processes are designed to provide a reliable,
+                  predictable financial rhythm for your team.</p>
               </div>
             </div>
 
@@ -1235,9 +1241,9 @@
                 </svg>
               </div>
               <div class="diff-body">
-                <h4 class="diff-title">100% Transparency &amp; Real-Time Visibility</h4>
-                <p class="diff-desc">A qualified team trained across US, UK, Australian, Canadian, and Indian compliance
-                  environments. You maintain full access to workpapers and reports 24/7.</p>
+                <h4 class="diff-title">Clear Visibility &amp; Communication</h4>
+                <p class="diff-desc">A qualified team supports engagements across US, UK, Australian, Canadian, and Indian
+                  compliance environments, with access to agreed workpapers and reports.</p>
               </div>
             </div>
 
@@ -1472,8 +1478,8 @@
             </li>
           </ul>
 
-          <a href="https://wa.me/918657564492?text=Hello%20CA%20Ankush,%20I'd%20like%20to%20discuss%20a%20consultation"
-            target="_blank" class="btn btn-secondary" style="width:100%;">
+          <a href="https://wa.me/918657564492?text=Hello%20CA%20Ankush%2C%20I%27d%20like%20to%20discuss%20a%20consultation"
+            target="_blank" rel="noopener noreferrer" class="btn btn-secondary" style="width:100%;">
             <span>Direct WhatsApp Enquiry</span>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
               <line x1="5" y1="12" x2="19" y2="12"></line>
@@ -1488,35 +1494,39 @@
           <p class="form-subtitle">Submit your requirements below and our partner team will revert within 4-6 business
             hours.</p>
 
-          <form id="consultation-form">
+          <form id="consultation-form" novalidate>
+            <div id="form-status" class="form-status" role="status" aria-live="polite" tabindex="-1"></div>
             <div class="form-grid">
               <div class="form-group">
                 <label for="client-name">Full Name *</label>
-                <input type="text" id="client-name" name="name" autocomplete="name" class="form-control"
-                  placeholder="John Doe / Rajesh Kumar" required />
+                <input type="text" id="client-name" name="name" autocomplete="name" enterkeyhint="next" class="form-control"
+                  placeholder="John Doe / Rajesh Kumar" required aria-describedby="client-name-error" />
+                <span class="field-error" id="client-name-error"></span>
               </div>
 
               <div class="form-group">
                 <label for="client-company">Company / Entity</label>
-                <input type="text" id="client-company" name="organization" autocomplete="organization"
+                <input type="text" id="client-company" name="organization" autocomplete="organization" enterkeyhint="next"
                   class="form-control" placeholder="Company Name" />
               </div>
 
               <div class="form-group">
                 <label for="client-email">Email Address *</label>
-                <input type="email" id="client-email" name="email" autocomplete="email" inputmode="email"
-                  class="form-control" placeholder="name@company.com" required />
+                <input type="email" id="client-email" name="email" autocomplete="email" inputmode="email" enterkeyhint="next"
+                  class="form-control" placeholder="name@company.com" required aria-describedby="client-email-error" />
+                <span class="field-error" id="client-email-error"></span>
               </div>
 
               <div class="form-group">
                 <label for="client-phone">Phone / WhatsApp *</label>
-                <input type="tel" id="client-phone" name="tel" autocomplete="tel" inputmode="tel" class="form-control"
-                  placeholder="+91 98765 43210" required />
+                <input type="tel" id="client-phone" name="tel" autocomplete="tel" inputmode="tel" enterkeyhint="next" class="form-control"
+                  placeholder="+1 555 123 4567 or +91 98765 43210" required aria-describedby="client-phone-hint client-phone-error" />
+                <small id="client-phone-hint">Include country code</small><span class="field-error" id="client-phone-error"></span>
               </div>
 
               <div class="form-group">
                 <label for="client-desk">Primary Desk</label>
-                <select id="client-desk" class="form-control">
+                <select id="client-desk" name="desk" autocomplete="organization" class="form-control">
                   <option value="International Outsourced Accounting">International Outsourced Accounting</option>
                   <option value="Indian Accounting & Tax Compliance">Indian Accounting &amp; Tax Compliance</option>
                 </select>
@@ -1524,22 +1534,28 @@
 
               <div class="form-group">
                 <label for="client-service">Practice Area</label>
-                <select id="client-service" class="form-control">
-                  <option value="Bookkeeping & Reconciliation">Bookkeeping &amp; Reconciliation</option>
+                <select id="client-service" name="service" autocomplete="off" class="form-control">
                   <option value="GST Advisory & Compliance">GST Advisory &amp; Compliance</option>
-                  <option value="Direct Tax & Income Tax">Direct Tax &amp; Income Tax</option>
                   <option value="Audit & Assurance Support">Audit &amp; Assurance Support</option>
+                  <option value="Direct Taxation & Income Tax">Direct Taxation &amp; Income Tax</option>
+                  <option value="Accounting & Financial Reporting">Accounting &amp; Financial Reporting</option>
                   <option value="Internal Audit & Risk Advisory">Internal Audit &amp; Risk Advisory</option>
-                  <option value="Corporate / LLP Secretarial">Corporate / LLP Secretarial</option>
+                  <option value="Corporate & LLP Compliance">Corporate &amp; LLP Compliance</option>
+                  <option value="Financial Planning & Advisory">Financial Planning &amp; Advisory</option>
+                  <option value="Management Reporting & MIS">Management Reporting &amp; MIS</option>
                   <option value="Startup & MSME Advisory">Startup &amp; MSME Advisory</option>
-                  <option value="Virtual CFO / MIS Reporting">Virtual CFO / MIS Reporting</option>
+                  <option value="Business Process & Financial Consultancy">Business Process &amp; Financial Consultancy</option>
+                  <option value="Other / not sure">Other / not sure</option>
                 </select>
               </div>
 
+              <button class="optional-toggle full-width" type="button" aria-expanded="false" aria-controls="optional-details">Add more details</button>
+              <div class="optional-details full-width" id="optional-details" hidden>
               <div class="form-group full-width">
                 <label for="client-message">Brief Requirements</label>
-                <textarea id="client-message" class="form-control"
+                <textarea id="client-message" name="message" enterkeyhint="send" class="form-control"
                   placeholder="Please describe your current accounting setup, transaction volume, or compliance queries..."></textarea>
+              </div>
               </div>
             </div>
 
@@ -1569,7 +1585,7 @@
       <div class="footer-grid">
         <div>
           <div class="brand-logo" style="margin-bottom: 16px;">
-            <img src="assets/favicon.png" alt="MGCASA Logo" class="brand-mark" style="height: 40px;" />
+            <img src="assets/logo.svg" alt="MGCASA Advisory LLP" class="brand-mark" width="1282" height="364" />
             <div class="brand-text">
               <span class="brand-name" style="font-size: 1.25rem;">MGCASA</span>
               <span class="brand-tagline">ADVISORY LLP</span>
