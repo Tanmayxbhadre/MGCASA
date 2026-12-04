@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="650" viewBox="0 0 760 650" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="82" y1="24" x2="686" y2="638" gradientUnits="userSpaceOnUse"><stop stop-color="#F2EBDD"/><stop offset="1" stop-color="#E7E5D9"/></linearGradient>
+    <linearGradient id="panel" x1="180" y1="91" x2="622" y2="547" gradientUnits="userSpaceOnUse"><stop stop-color="#fff"/><stop offset="1" stop-color="#F8F8F4"/></linearGradient>
+    <linearGradient id="line" x1="335" y1="362" x2="591" y2="234" gradientUnits="userSpaceOnUse"><stop stop-color="#B28A38"/><stop offset="1" stop-color="#315D50"/></linearGradient>
+    <filter id="shadow" x="80" y="54" width="618" height="542" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feGaussianBlur in="BackgroundImageFix" stdDeviation="18"/><feComposite in2="SourceAlpha" operator="in" result="effect1_backgroundBlur"/><feColorMatrix in="effect1_backgroundBlur" values="0 0 0 0 0.15 0 0 0 0 0.18 0 0 0 0 0.15 0 0 0 .12 0"/><feBlend in2="SourceGraphic" result="shape"/></filter>
+  </defs>
+  <rect x="18" y="18" width="724" height="614" rx="54" fill="url(#bg)"/>
+  <circle cx="644" cy="98" r="58" fill="#D8C99F" fill-opacity=".42"/>
+  <circle cx="113" cy="536" r="42" fill="#C5D4C7" fill-opacity=".58"/>
+  <path d="M60 165c39-39 83-39 122 0" stroke="#B28A38" stroke-opacity=".28" stroke-width="2" stroke-linecap="round"/>
+  <g filter="url(#shadow)">
+    <rect x="112" y="77" width="536" height="476" rx="25" fill="url(#panel)" stroke="#D7D6CC" stroke-width="2"/>
+    <path d="M137 77h486a25 25 0 0 1 25 25v54H112v-54a25 25 0 0 1 25-25Z" fill="#fff"/>
+    <circle cx="143" cy="111" r="5" fill="#C8C8BE"/><circle cx="161" cy="111" r="5" fill="#C8C8BE"/><circle cx="179" cy="111" r="5" fill="#C8C8BE"/>
+    <rect x="214" y="101" width="160" height="19" rx="9.5" fill="#F0F0EA"/>
+    <rect x="555" y="101" width="54" height="20" rx="10" fill="#EAF1EB"/>
+    <circle cx="568" cy="111" r="3" fill="#40765E"/><path d="M578 111h20" stroke="#87A28F" stroke-width="3" stroke-linecap="round"/>
+    <path d="M112 156h536" stroke="#E4E4DC" stroke-width="2"/>
+    <rect x="146" y="185" width="14" height="14" rx="4" fill="#315D50"/><path d="M150 192h6M153 189v6" stroke="#fff" stroke-width="1.5" stroke-linecap="round"/>
+    <text x="171" y="197" fill="#24332E" font-family="Arial,sans-serif" font-size="15" font-weight="700">Finance overview</text>
+    <text x="146" y="241" fill="#66726A" font-family="Arial,sans-serif" font-size="11" font-weight="600" letter-spacing="1">MONTHLY CLOSE</text>
+    <text x="146" y="276" fill="#1E2D27" font-family="Arial,sans-serif" font-size="29" font-weight="700">Ready for review</text>
+    <rect x="146" y="294" width="118" height="24" rx="12" fill="#E9F1EA"/>
+    <circle cx="160" cy="306" r="3.5" fill="#40765E"/><text x="170" y="310" fill="#39624D" font-family="Arial,sans-serif" font-size="10" font-weight="700">Books reconciled</text>
+    <rect x="146" y="347" width="457" height="158" rx="16" fill="#F6F7F2" stroke="#E7E8DF"/>
+    <path d="M173 467h405M173 430h405M173 393h405M173 356h405" stroke="#E2E4DB" stroke-dasharray="4 7"/>
+    <rect x="196" y="429" width="28" height="38" rx="5" fill="#D9E3D9"/><rect x="249" y="405" width="28" height="62" rx="5" fill="#D9E3D9"/><rect x="302" y="416" width="28" height="51" rx="5" fill="#D9E3D9"/><rect x="355" y="386" width="28" height="81" rx="5" fill="#D9E3D9"/><rect x="408" y="397" width="28" height="70" rx="5" fill="#D9E3D9"/><rect x="461" y="368" width="28" height="99" rx="5" fill="#D9E3D9"/><rect x="514" y="381" width="28" height="86" rx="5" fill="#D9E3D9"/>
+    <path d="m184 421 62-20 57 8 57-29 57 10 57-34 57-21" stroke="url(#line)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="531" cy="335" r="6" fill="#315D50" stroke="#fff" stroke-width="3"/>
+    <text x="146" y="526" fill="#859087" font-family="Arial,sans-serif" font-size="10">WEEK 1</text><text x="246" y="526" fill="#859087" font-family="Arial,sans-serif" font-size="10">WEEK 2</text><text x="346" y="526" fill="#859087" font-family="Arial,sans-serif" font-size="10">WEEK 3</text><text x="446" y="526" fill="#859087" font-family="Arial,sans-serif" font-size="10">WEEK 4</text>
+  </g>
+  <g transform="rotate(-5 578 552)"><rect x="470" y="528" width="200" height="72" rx="18" fill="#23473E"/><circle cx="501" cy="564" r="15" fill="#D6BD7F"/><path d="m494 564 5 5 9-11" stroke="#23473E" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><text x="527" y="559" fill="#D5E0D5" font-family="Arial,sans-serif" font-size="10" font-weight="700" letter-spacing=".7">A CLEARER PICTURE</text><text x="527" y="578" fill="#fff" font-family="Arial,sans-serif" font-size="13" font-weight="700">Built around your workflow</text></g>
+</svg>

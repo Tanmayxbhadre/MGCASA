@@ -3,7 +3,7 @@
   const paramTheme = new URLSearchParams(location.search).get('theme');
   let storedTheme = null;
   try { storedTheme = localStorage.getItem('mgcasa_theme'); } catch (_) {}
-  const initialTheme = paramTheme === 'light' || paramTheme === 'dark' ? paramTheme : (storedTheme || 'dark');
+  const initialTheme = paramTheme === 'light' || paramTheme === 'dark' ? paramTheme : (storedTheme || 'light');
   document.documentElement.dataset.theme = initialTheme;
   document.documentElement.classList.add('js');
 })();
@@ -14,7 +14,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const setTheme = (value, save = false) => {
     const theme = value === 'light' ? 'light' : 'dark';
     root.dataset.theme = theme;
-    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', theme === 'light' ? '#f7f5f0' : '#08090b');
+    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', theme === 'light' ? '#f7f5f0' : '#0d1210');
     document.querySelector('#theme-toggle')?.setAttribute('aria-pressed', String(theme === 'light'));
     if (save) try { localStorage.setItem('mgcasa_theme', theme); } catch (_) {}
   };

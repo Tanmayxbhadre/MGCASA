@@ -1,13 +1,15 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="theme-color" content="#08090b" />
-  <title>MGCASA ADVISORY LLP — Financial, Accounting &amp; Business Advisory</title>
+  <meta name="theme-color" content="#f7f5f0" />
+  <meta name="description" content="MGCASA Advisory LLP provides Chartered Accountant-led accounting, tax, compliance and finance operations support for businesses in India and across borders." />
+  <title>MGCASA Advisory LLP — Accounting, Tax &amp; Finance Operations</title>
 
   <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="assets/mgcasa_icon.svg" />
   <link rel="icon" type="image/png" href="assets/favicon.png" />
   <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon.png" />
   <link rel="apple-touch-icon" sizes="180x180" href="assets/favicon.png" />
@@ -17,9 +19,10 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
     rel="stylesheet" />
 
+  <link rel="preload" as="image" href="assets/finance-dashboard.svg" type="image/svg+xml" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 
@@ -55,7 +58,7 @@
         </span>
       </div>
       <div class="top-bar-right">
-        <span class="top-bar-tag">Confidential &amp; Strict NDA Compliant</span>
+        <span class="top-bar-tag">Confidential Engagements</span>
         <span>&bull;</span>
         <span>Global &amp; Indian Practice Desks</span>
       </div>
@@ -65,12 +68,8 @@
   <!-- Main Navigation Header -->
   <header class="header">
     <div class="container nav-wrap">
-      <a href="#home" class="brand-logo" aria-label="MGCASA Advisory Home">
-        <img src="assets/logo.png" alt="MGCASA Advisory LLP" class="brand-mark" width="350" height="208" />
-        <div class="brand-text">
-          <span class="brand-name">MGCASA</span>
-          <span class="brand-tagline">ADVISORY LLP</span>
-        </div>
+      <a href="#home" class="brand-logo" aria-label="MGCASA Advisory home">
+        <img src="assets/logo.svg" alt="MGCASA Advisory LLP" class="brand-mark" width="1282" height="364" />
       </a>
 
       <ul class="nav-links" id="primary-nav">
@@ -81,6 +80,7 @@
         <li><a href="#stack">Platforms</a></li>
         <li><a href="#workflow">Process</a></li>
         <li><a href="#why-us">Why Us</a></li>
+        <li><a href="#testimonials">Testimonials</a></li>
         <li><a href="#faqs">FAQs</a></li>
         <li class="mobile-only-link">
           <a href="#contact" class="btn btn-primary mobile-drawer-cta">Schedule Consultation</a>
@@ -131,51 +131,63 @@
     <!-- Hero Section -->
     <section class="hero" id="home">
       <div class="container hero-content">
-        <div class="kicker-badge">
-          <span class="pulse-dot"></span>
-          CA-Led &bull; Global F&amp;A Advisory
+        <div class="hero-layout">
+          <div class="hero-copy">
+            <div class="kicker-badge">
+              <span class="pulse-dot"></span>
+              CA-Led &bull; Global F&amp;A Advisory
+            </div>
+
+            <h1 class="hero-title">
+              Beyond Compliance.<br />
+              <span class="gold-text">Towards Business Excellence.</span>
+            </h1>
+
+            <p class="hero-subtitle">
+              Strategic financial operations, multi-jurisdiction accounting, and outsourced back-office solutions for
+              international enterprises, high-growth startups, and established Indian businesses.
+            </p>
+
+            <div class="hero-cta-group">
+              <a href="#contact" class="btn btn-primary">
+                <span>Request Consultation</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+                  <line x1="5" y1="12" x2="19" y2="12"></line>
+                  <polyline points="12 5 19 12 12 19"></polyline>
+                </svg>
+              </a>
+              <a href="#pillars" class="btn btn-secondary">
+                <span>Explore Service Desks</span>
+              </a>
+            </div>
+            <p class="hero-trust-note">One connected team for your accounting, tax and finance operations.</p>
+          </div>
+
+          <figure class="hero-visual reveal-on-scroll">
+            <img src="assets/finance-dashboard.svg" alt="Illustration of a connected finance dashboard with reconciled books, clear reporting and a rising trend line." width="760" height="650" fetchpriority="high" decoding="async" />
+            <div class="hero-visual-chip" aria-hidden="true">
+              <span class="hero-chip-dot"></span>
+              Clear books. Clear next steps.
+            </div>
+          </figure>
         </div>
 
-        <h1 class="hero-title">
-          Beyond Compliance.<br />
-          <span class="gold-text">Towards Business Excellence.</span>
-        </h1>
-
-        <p class="hero-subtitle">
-          Strategic financial operations, multi-jurisdiction accounting, and outsourced back-office solutions for
-          international enterprises, high-growth startups, and established Indian businesses.
-        </p>
-
-        <div class="hero-cta-group">
-          <a href="#contact" class="btn btn-primary">
-            <span>Request Consultation</span>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
-              <line x1="5" y1="12" x2="19" y2="12"></line>
-              <polyline points="12 5 19 12 12 19"></polyline>
-            </svg>
-          </a>
-          <a href="#pillars" class="btn btn-secondary">
-            <span>Explore Service Desks</span>
-          </a>
-        </div>
-
-        <!-- Credibility Stats Bar -->
-        <div class="stats-grid">
+        <div class="stats-grid" aria-label="MGCASA at a glance">
           <div class="stat-item">
-            <div class="stat-num">100%</div>
-            <div class="stat-desc">Statutory Accuracy</div>
+            <div class="stat-num">2</div>
+            <div class="stat-desc">Dedicated practice desks</div>
           </div>
           <div class="stat-item">
-            <div class="stat-num">2-Way</div>
-            <div class="stat-desc">Global &amp; Domestic Desk</div>
+            <div class="stat-num">10</div>
+            <div class="stat-desc">Core service areas</div>
           </div>
           <div class="stat-item">
-            <div class="stat-num">10+</div>
-            <div class="stat-desc">Financial Disciplines</div>
+            <div class="stat-num">CA-led</div>
+            <div class="stat-desc">Engagement oversight</div>
           </div>
           <div class="stat-item">
-            <div class="stat-num">CA-Led</div>
-            <div class="stat-desc">Direct Partner Oversight</div>
+            <div class="stat-num">India + Global</div>
+            <div class="stat-desc">Business operations</div>
           </div>
         </div>
       </div>
@@ -236,8 +248,8 @@
                   <polyline points="20 6 9 17 4 12"></polyline>
                 </svg>
                 <div>
-                  <div class="about-feature-title">Strict Data Security</div>
-                  <div class="about-feature-sub">Comprehensive Non-Disclosure Agreements (NDAs) and encrypted portals.
+                  <div class="about-feature-title">Confidentiality Protocols</div>
+                  <div class="about-feature-sub">Information-sharing and access arrangements agreed for each engagement.
                   </div>
                 </div>
               </div>
@@ -253,10 +265,13 @@
 
           <div class="about-visual-side">
             <div class="about-img-box">
-              <img src="https://images.unsplash.com/photo-1600880292203-757bb62b4baf?auto=format&fit=crop&w=1000&q=80"
-                alt="MGCASA Leadership Consulting" loading="lazy" />
+              <img src="assets/photos/team-workspace.jpg" alt="Professional team collaborating in modern office workspace at MGCASA Advisory" width="760" height="560" loading="lazy" decoding="async" />
             </div>
             <div class="about-floating-card">
+              <img src="assets/team/ca-ankush-portrait.jpg" 
+                   alt="CA Ankush, Founder of MGCASA Advisory LLP"
+                   class="founder-portrait"
+                   width="80" height="80" />
               <div class="founder-tag">Principal Leadership</div>
               <div class="founder-name">CA Ankush</div>
               <div class="founder-sub">Founder, MGCASA Advisory LLP &bull; Trusted Accounting &amp; Taxation Counsel
@@ -290,8 +305,7 @@
           <!-- Pillar 1: International Outsourcing -->
           <div class="pillar-card active-mobile-pillar" id="global-pillar">
             <div class="pillar-img-header">
-              <img src="https://images.unsplash.com/photo-1551836022-d5d88e9218df?auto=format&fit=crop&w=800&q=80"
-                alt="Global Financial Operations" loading="lazy" />
+              <img src="assets/global-finance.svg" alt="Illustration representing cross-border accounting operations." width="800" height="360" loading="lazy" decoding="async" />
               <div class="pillar-img-overlay"></div>
             </div>
             <div class="pillar-top">
@@ -369,8 +383,7 @@
           <!-- Pillar 2: Indian Compliance -->
           <div class="pillar-card" id="domestic-pillar">
             <div class="pillar-img-header">
-              <img src="https://images.unsplash.com/photo-1556761175-5973dc0f32e7?auto=format&fit=crop&w=800&q=80"
-                alt="Indian Corporate &amp; Tax Advisory" loading="lazy" />
+              <img src="assets/india-compliance.svg" alt="Illustration representing Indian tax and statutory compliance." width="800" height="360" loading="lazy" decoding="async" />
               <div class="pillar-img-overlay"></div>
             </div>
             <div class="pillar-top">
@@ -742,12 +755,12 @@
     </section>
 
 
-    <!-- Technology Stack: The Platforms We Work On (SourceIN Inspired) -->
+    <!-- Connected software and compliance platforms -->
     <section class="section tech-section" id="stack">
       <div class="container">
         <div class="section-header reveal-on-scroll">
           <div class="kicker-badge"><span class="pulse-dot"></span> Ecosystem Integration</div>
-          <h2 class="section-title">The Platforms We Work On</h2>
+          <h2 class="section-title">Software &amp; Compliance Ecosystems We Support</h2>
           <p class="section-desc">
             Seamless, native integration with your existing cloud accounting and tax software—no platform migration or
             workflow disruption required.
@@ -798,7 +811,7 @@
                     fill="var(--text-title)" letter-spacing="-0.3">quickbooks</text>
                 </svg>
               </div>
-              <span class="platform-badge">Certified</span>
+              <span class="platform-badge">Accounting</span>
             </div>
 
             <!-- Xero -->
@@ -811,7 +824,7 @@
                     fill="#13B5EA" letter-spacing="-0.5">xero</text>
                 </svg>
               </div>
-              <span class="platform-badge">Advisor</span>
+              <span class="platform-badge">Accounting</span>
             </div>
 
             <!-- Oracle NetSuite -->
@@ -825,7 +838,7 @@
                     fill="var(--text-title)" letter-spacing="1">NETSUITE</text>
                 </svg>
               </div>
-              <span class="platform-badge">Enterprise</span>
+              <span class="platform-badge">ERP</span>
             </div>
 
             <!-- Sage -->
@@ -839,7 +852,7 @@
                     fill="#00DC00" letter-spacing="-0.5">sage</text>
                 </svg>
               </div>
-              <span class="platform-badge">Proficient</span>
+              <span class="platform-badge">Accounting</span>
             </div>
 
             <!-- Tally Prime -->
@@ -853,7 +866,7 @@
                     fill="var(--text-title)" letter-spacing="-0.3">Tally<tspan fill="#FBC02D">Prime</tspan></text>
                 </svg>
               </div>
-              <span class="platform-badge">Native</span>
+              <span class="platform-badge">Accounting</span>
             </div>
 
             <!-- Zoho Books -->
@@ -868,7 +881,7 @@
                     fill="var(--text-title)">ZOHO <tspan font-weight="600" fill="var(--text-muted)">Books</tspan></text>
                 </svg>
               </div>
-              <span class="platform-badge">Partner</span>
+              <span class="platform-badge">Accounting</span>
             </div>
 
             <!-- MYOB -->
@@ -881,7 +894,7 @@
                     fill="#6100A5" letter-spacing="-0.5">myob</text>
                 </svg>
               </div>
-              <span class="platform-badge">AU / NZ</span>
+              <span class="platform-badge">Accounting</span>
             </div>
 
             <!-- FreshBooks -->
@@ -895,7 +908,7 @@
                     fill="#0075DD" letter-spacing="-0.3">freshbooks</text>
                 </svg>
               </div>
-              <span class="platform-badge">Supported</span>
+              <span class="platform-badge">Accounting</span>
             </div>
 
             <!-- Microsoft Dynamics 365 -->
@@ -908,7 +921,7 @@
                     fill="var(--text-title)">Dynamics 365</text>
                 </svg>
               </div>
-              <span class="platform-badge">Enterprise</span>
+              <span class="platform-badge">ERP</span>
             </div>
           </div>
         </div>
@@ -928,7 +941,7 @@
                     fill="var(--text-title)">CCH Axcess</text>
                 </svg>
               </div>
-              <span class="platform-badge">US Standard</span>
+              <span class="platform-badge">Tax</span>
             </div>
 
             <!-- UltraTax CS -->
@@ -941,7 +954,7 @@
                     fill="var(--text-title)">UltraTax CS</text>
                 </svg>
               </div>
-              <span class="platform-badge">Thomson Reuters</span>
+              <span class="platform-badge">Tax</span>
             </div>
 
             <!-- Drake Software -->
@@ -954,7 +967,7 @@
                     fill="var(--text-title)">Drake<tspan fill="#D32F2F">Tax</tspan></text>
                 </svg>
               </div>
-              <span class="platform-badge">US 1040/1120</span>
+              <span class="platform-badge">Tax</span>
             </div>
 
             <!-- Intuit Lacerte -->
@@ -967,7 +980,7 @@
                     fill="var(--text-title)">lacerte</text>
                 </svg>
               </div>
-              <span class="platform-badge">Intuit</span>
+              <span class="platform-badge">Tax</span>
             </div>
 
             <!-- GST Portal -->
@@ -980,7 +993,7 @@
                     fill="var(--text-title)">GST Portal</text>
                 </svg>
               </div>
-              <span class="platform-badge">India GST</span>
+              <span class="platform-badge">Tax</span>
             </div>
 
             <!-- TRACES -->
@@ -994,7 +1007,7 @@
                     fill="var(--text-title)">TRACES</text>
                 </svg>
               </div>
-              <span class="platform-badge">Income Tax</span>
+              <span class="platform-badge">Tax</span>
             </div>
           </div>
         </div>
@@ -1097,11 +1110,12 @@
             </div>
           </div>
         </div>
+        <p class="platform-disclaimer">Product names and marks belong to their respective owners and are shown to indicate compatible workflows.</p>
       </div>
     </section>
 
 
-    <!-- Engagement & Delivery Model (SourceIN Inspired) -->
+    <!-- MGCASA engagement and delivery model -->
     <section class="section workflow-section" id="workflow">
       <div class="container">
         <div class="section-header">
@@ -1161,26 +1175,25 @@
     </section>
 
 
-    <!-- What Sets Us Apart / Why We are the Right Fit (SourceIN Inspired Screenshot 1) -->
+    <!-- MGCASA approach and service principles -->
     <section class="section why-section" id="why-us">
       <div class="container">
         <div class="why-split-layout">
           <!-- Left Side: Editorial Photography Card -->
           <div class="why-photo-side reveal-on-scroll">
             <div class="why-img-card">
-              <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=1000&q=80"
-                alt="MGCASA Financial Advisory Collaboration" loading="lazy" />
+              <img src="assets/advisory-team.svg" alt="Illustration of a team discussing a financial report." width="760" height="560" loading="lazy" decoding="async" />
               <div class="why-img-badge">
-                <div class="why-badge-stat">40+</div>
-                <div class="why-badge-text">Software Platforms Mastered • CA Partner Sign-Off</div>
+                <div class="why-badge-stat">CA-led</div>
+                <div class="why-badge-text">Partner review at the heart of every engagement</div>
               </div>
             </div>
           </div>
 
           <!-- Right Side: 5 Feature Disciplines -->
           <div class="why-content-side reveal-on-scroll">
-            <div class="kicker-badge"><span class="pulse-dot"></span> What Sets Us Apart</div>
-            <h2 class="why-headline">Why We're the Right Fit<br /><span class="gold-text">For Your Organization.</span>
+            <div class="kicker-badge"><span class="pulse-dot"></span> The MGCASA Difference</div>
+            <h2 class="why-headline">Structured Financial Execution<br /><span class="gold-text">Led by Chartered Accountants.</span>
             </h2>
             <p class="why-intro-desc">
               We bridge the gap between high-volume operational efficiency and rigorous Chartered Accountant-led
@@ -1197,14 +1210,12 @@
                   </svg>
                 </div>
                 <div class="diff-body">
-                  <h4 class="diff-title">Human Judgment, Always in the Loop</h4>
-                  <p class="diff-desc">Technology works across 40+ platforms; a qualified Chartered Accountant
-                    personally
-                    reviews, verifies, and signs off on every financial deliverable before it reaches you.</p>
+                  <h4 class="diff-title">Partner-Signed Quality Control</h4>
+                  <p class="diff-desc">A qualified Chartered Accountant reviews and signs off on agreed financial deliverables before they reach you.</p>
                 </div>
               </div>
 
-              <!-- 2 Cost Optimization -->
+              <!-- 2 Dedicated desk continuity -->
               <div class="diff-card">
                 <div class="diff-icon">
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -1213,13 +1224,12 @@
                   </svg>
                 </div>
                 <div class="diff-body">
-                  <h4 class="diff-title">Cost Optimization</h4>
-                  <p class="diff-desc">Structured systems and repeatable processes deliver a reliable, predictable
-                    financial rhythm at 50% to 60% lower cost than an equivalent in-house finance team.</p>
+                  <h4 class="diff-title">Dedicated Desk Continuity</h4>
+                  <p class="diff-desc">Structured systems and repeatable processes create a reliable financial rhythm through clear scopes and dedicated support.</p>
                 </div>
               </div>
 
-              <!-- 3 100% Transparency -->
+              <!-- 3 Clear Reporting -->
               <div class="diff-card">
                 <div class="diff-icon">
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -1228,10 +1238,8 @@
                   </svg>
                 </div>
                 <div class="diff-body">
-                  <h4 class="diff-title">100% Transparency &amp; Real-Time Visibility</h4>
-                  <p class="diff-desc">A qualified team trained across US, UK, Australian, Canadian, and Indian
-                    compliance
-                    environments. You maintain full access to workpapers and reports 24/7.</p>
+                  <h4 class="diff-title">Clear Reporting &amp; Visibility</h4>
+                  <p class="diff-desc">Reporting, workpapers and review points are organized around the scope and cadence agreed for your engagement.</p>
                 </div>
               </div>
 
@@ -1244,14 +1252,14 @@
                   </svg>
                 </div>
                 <div class="diff-body">
-                  <h4 class="diff-title">Smart Cloud Processes</h4>
+                  <h4 class="diff-title">Documented Workflows</h4>
                   <p class="diff-desc">Clear turnaround times, automated bank feeds, and audit-ready schedules. You
                     always
                     know what is being done, when, why, and by whom.</p>
                 </div>
               </div>
 
-              <!-- 5 Growth for You and Your Team -->
+              <!-- 5 Scalable delivery -->
               <div class="diff-card diff-card-full">
                 <div class="diff-icon">
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -1260,7 +1268,7 @@
                   </svg>
                 </div>
                 <div class="diff-body">
-                  <h4 class="diff-title">Growth for You &amp; Your Team</h4>
+                  <h4 class="diff-title">Delivery That Scales With You</h4>
                   <p class="diff-desc">Every engagement is tracked against measurable milestones and SLAs. We invest in
                     people and standardized systems so the financial judgment behind your numbers keeps getting sharper.
                   </p>
@@ -1272,18 +1280,84 @@
       </div>
     </section>
 
+    <!-- Client Testimonials -->
+    <section class="section testimonials-section" id="testimonials">
+      <div class="container">
+        <div class="section-header reveal-on-scroll">
+          <div class="kicker-badge"><span class="pulse-dot"></span> Client Success Stories</div>
+          <h2 class="section-title">Trusted by Growing Businesses<br /><span class="gold-text">Across Continents</span></h2>
+          <p class="section-desc">
+            See how we've helped businesses streamline their financial operations, ensure compliance, and make confident decisions.
+          </p>
+        </div>
 
+        <div class="testimonials-grid">
+          <!-- Testimonial 1 -->
+          <div class="testimonial-card reveal-on-scroll">
+            <div class="testimonial-stars">★★★★★</div>
+            <p class="testimonial-text">
+              "MGCASA transformed our chaotic bookkeeping into audit-ready financials. Their QuickBooks expertise and attention to detail saved us months during our Series A due diligence process."
+            </p>
+            <div class="testimonial-author">
+              <img src="assets/testimonials/client-01.jpg" alt="" class="testimonial-avatar" />
+              <div>
+                <div class="author-name">Sarah Mitchell</div>
+                <div class="author-title">CFO, Tech Startup (USA)</div>
+              </div>
+            </div>
+          </div>
 
-    <!-- FAQs: Everything You Need to Know (SourceIN Inspired) -->
+          <!-- Testimonial 2 -->
+          <div class="testimonial-card reveal-on-scroll">
+            <div class="testimonial-stars">★★★★★</div>
+            <p class="testimonial-text">
+              "As a CPA firm in California, we needed reliable offshore support. MGCASA's team handles our client bookkeeping with professional excellence—we trust them completely."
+            </p>
+            <div class="testimonial-author">
+              <img src="assets/testimonials/client-02.jpg" alt="" class="testimonial-avatar" />
+              <div>
+                <div class="author-name">Michael Chen</div>
+                <div class="author-title">Managing Partner, CPA Firm (California)</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Testimonial 3 -->
+          <div class="testimonial-card reveal-on-scroll">
+            <div class="testimonial-stars">★★★★★</div>
+            <p class="testimonial-text">
+              "GST compliance used to be a nightmare for our manufacturing unit. CA Ankush's team handles everything—from monthly returns to annual reconciliations—flawlessly."
+            </p>
+            <div class="testimonial-author">
+              <img src="assets/testimonials/client-03.jpg" alt="" class="testimonial-avatar" />
+              <div>
+                <div class="author-name">Priya Sharma</div>
+                <div class="author-title">Director, Manufacturing Company (India)</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="testimonials-cta">
+          <p class="testimonials-cta-text">Ready to experience the MGCASA difference?</p>
+          <a href="#contact" class="btn btn-primary">
+            <span>Schedule Your Consultation</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+              <polyline points="9 18 15 12 9 6"></polyline>
+            </svg>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Frequently asked questions -->
     <section class="section faq-section" id="faqs">
       <div class="container">
         <div class="section-header reveal-on-scroll">
           <div class="kicker-badge"><span class="pulse-dot"></span> Clear Answers</div>
-          <h2 class="section-title">Here's Everything You Need to Know<br /><span class="gold-text">About Working with
-              MGCASA</span></h2>
+          <h2 class="section-title">Common Questions<br /><span class="gold-text">Before Getting Started</span></h2>
           <p class="section-desc">
-            Transparent insights into our operational model, Chartered Accountant sign-offs, data confidentiality, and
-            onboarding process.
+            Find out how our practice desks, review process, information-sharing approach and onboarding work.
           </p>
         </div>
 
@@ -1323,12 +1397,9 @@
             </button>
             <div class="faq-body">
               <div class="faq-answer">
-                We connect directly to your existing cloud software (QuickBooks, Xero, NetSuite, Zoho Books, or Tally)
-                via
-                restricted, role-based accountant credentials. Your team uploads receipts, invoices, and bank statements
-                to an encrypted document repository or shared folder. Our team processes daily transactions, matches
-                reconciliations, resolves anomalies, and prepares month-end packs—reviewed and signed off by a Chartered
-                Accountant before submission.
+                We connect to your existing cloud accounting software. Your team shares documents through channels
+                agreed at the start of the engagement. Our team processes transactions, matches reconciliations, resolves
+                anomalies and prepares month-end packs for Chartered Accountant review before submission.
               </div>
             </div>
           </div>
@@ -1336,7 +1407,7 @@
           <!-- FAQ 3 -->
           <div class="faq-item reveal-on-scroll">
             <button class="faq-header" aria-expanded="false">
-              <span class="faq-question">How do you guarantee strict data confidentiality and NDAs?</span>
+              <span class="faq-question">How are confidentiality and information sharing handled?</span>
               <div class="faq-toggle-icon">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
                   <line x1="12" y1="5" x2="12" y2="19"></line>
@@ -1346,11 +1417,9 @@
             </button>
             <div class="faq-body">
               <div class="faq-answer">
-                Data protection is non-negotiable. Before commencing any engagement, we execute legally binding,
-                bilateral
-                Non-Disclosure Agreements (NDAs). We enforce Multi-Factor Authentication (MFA), role-based access
-                restrictions, encrypted data transmission (256-bit SSL), and strict clean-desk policies. No sensitive
-                client data or financial records are stored on unsecured local drives.
+                Confidentiality expectations and appropriate access arrangements are discussed before an engagement
+                begins. The working process and information-sharing approach are agreed with each client to suit the
+                nature of their records and systems.
               </div>
             </div>
           </div>
@@ -1368,12 +1437,8 @@
             </button>
             <div class="faq-body">
               <div class="faq-answer">
-                Unlike generic BPO agencies that rely on junior data-entry operators, every deliverable at MGCASA
-                undergoes a 2-tier review protocol. Initial compilation is handled by experienced accounting
-                specialists,
-                followed by direct partner review and sign-off by a qualified Chartered Accountant (supervised by
-                founding
-                partner CA Ankush). This ensures institutional-grade audit readiness.
+                Work is prepared by the assigned accounting team and reviewed by a qualified Chartered Accountant
+                before delivery. The review scope and approval points are agreed at the start of each engagement.
               </div>
             </div>
           </div>
@@ -1381,7 +1446,7 @@
           <!-- FAQ 5 -->
           <div class="faq-item reveal-on-scroll">
             <button class="faq-header" aria-expanded="false">
-              <span class="faq-question">How fast can we onboard, and will there be business disruption?</span>
+              <span class="faq-question">How does onboarding work, and what happens to existing workflows?</span>
               <div class="faq-toggle-icon">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
                   <line x1="12" y1="5" x2="12" y2="19"></line>
@@ -1391,10 +1456,9 @@
             </button>
             <div class="faq-body">
               <div class="faq-answer">
-                Our streamlined onboarding takes only 3 to 5 business days. We begin with a diagnostic review of your
-                chart of accounts and historical books, establish SLA turnaround times and dedicated communication
-                channels (Slack, Teams, or WhatsApp), and run a parallel trial closing. There is zero disruption to your
-                active invoicing, banking, or payroll operations.
+                Onboarding begins with a review of your chart of accounts, current systems and reporting needs. We then
+                agree on responsibilities, timelines and communication channels before transitioning work in a way that
+                fits around your existing operations.
               </div>
             </div>
           </div>
@@ -1484,8 +1548,7 @@
           <!-- Right: Clean Consultation Form -->
           <div class="consultation-form-card">
             <h3 class="form-title">Schedule a Consultation</h3>
-            <p class="form-subtitle">Submit your requirements below and our partner team will revert within 4-6 business
-              hours.</p>
+            <p class="form-subtitle">Share a little about your requirements and our partner team will be in touch to discuss next steps.</p>
 
             <form id="consultation-form" novalidate>
               <div id="form-status" class="form-status" role="alert" aria-live="polite" tabindex="-1"></div>
@@ -1566,15 +1629,11 @@
       <div class="footer-grid">
         <div>
           <div class="brand-logo" style="margin-bottom: 16px;">
-            <img src="assets/logo.png" alt="MGCASA Advisory LLP" class="brand-mark" width="350" height="208" />
-            <div class="brand-text">
-              <span class="brand-name" style="font-size: 1.25rem;">MGCASA</span>
-              <span class="brand-tagline">ADVISORY LLP</span>
-            </div>
+            <img src="assets/logo.svg" alt="MGCASA Advisory LLP" class="brand-mark" width="1282" height="364" />
           </div>
           <p class="footer-desc">
-            A premier Chartered Accountant-led advisory firm delivering multi-jurisdictional outsourced accounting and
-            Indian statutory compliance with uncompromising precision.
+            A Chartered Accountant-led advisory firm supporting multi-jurisdictional accounting operations and Indian
+            statutory compliance with structured, dependable execution.
           </p>
         </div>
 
