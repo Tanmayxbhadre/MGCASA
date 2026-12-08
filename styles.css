@@ -699,6 +699,11 @@ section { scroll-margin-top: 88px; }
 .about-section {
   padding: 100px 0;
   position: relative;
+  background: linear-gradient(135deg, var(--bg-page) 0%, var(--bg-section-alt) 50%, var(--bg-page) 100%);
+  background-size: 200% 200%;
+  animation: subtle-gradient-shift 15s ease-in-out infinite;
+}
+  position: relative;
   background: var(--bg-page);
   border-top: 1px solid var(--border-subtle);
 }
@@ -3814,5 +3819,405 @@ body { background: var(--bg-page); color: var(--text-body); }
   
   .floating-whatsapp {
     bottom: calc(20px + env(safe-area-inset-bottom));
+  }
+}
+
+/* ========================================================================
+   ENHANCED BACKGROUNDS & PROFESSIONAL DEPTH
+   ========================================================================== */
+
+/* Subtle animated background gradients for premium feel */
+@keyframes subtle-gradient-shift {
+  0%, 100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+/* Enhanced section backgrounds with texture and depth */
+.about-section,
+.why-section,
+.contact-section {
+  position: relative;
+  background-attachment: fixed;
+  background-size: cover;
+  background-position: center;
+}
+
+/* Add subtle pattern overlay using ::before pseudo-element */
+.about-section::before,
+.why-section::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: 
+    repeating-linear-gradient(
+      0deg,
+      rgba(0, 0, 0, 0.012),
+      rgba(0, 0, 0, 0.012) 1px,
+      transparent 1px,
+      transparent 2px
+    );
+  pointer-events: none;
+  z-index: 0;
+}
+
+.about-section > .container,
+.why-section > .container,
+.contact-section > .container {
+  position: relative;
+  z-index: 1;
+}
+
+[data-theme="light"] .about-section::before,
+[data-theme="light"] .why-section::before {
+  background: 
+    repeating-linear-gradient(
+      0deg,
+      rgba(0, 0, 0, 0.008),
+      rgba(0, 0, 0, 0.008) 1px,
+      transparent 1px,
+      transparent 2px
+    );
+}
+
+/* Professional gradient overlays for hero and key sections */
+.hero {
+  position: relative;
+  background: linear-gradient(
+    135deg,
+    rgba(13, 18, 16, 0.98) 0%,
+    rgba(20, 25, 22, 0.96) 50%,
+    rgba(13, 18, 16, 0.97) 100%
+  );
+  background-size: 200% 200%;
+  animation: subtle-gradient-shift 20s ease-in-out infinite;
+}
+
+[data-theme="light"] .hero {
+  background: linear-gradient(
+    135deg,
+    rgba(247, 245, 240, 0.98) 0%,
+    rgba(238, 236, 230, 0.96) 50%,
+    rgba(247, 245, 240, 0.97) 100%
+  );
+  background-size: 200% 200%;
+  animation: subtle-gradient-shift 20s ease-in-out infinite;
+}
+
+/* Contact section depth with background image */
+.contact-section {
+  background: linear-gradient(
+    135deg,
+    rgba(13, 18, 16, 0.94),
+    rgba(20, 25, 22, 0.94)
+  ), 
+  linear-gradient(
+    45deg,
+    rgba(197, 155, 73, 0.03) 0%,
+    transparent 100%
+  );
+}
+
+[data-theme="light"] .contact-section {
+  background: linear-gradient(
+    135deg,
+    rgba(247, 245, 240, 0.94),
+    rgba(238, 236, 230, 0.94)
+  ), 
+  linear-gradient(
+    45deg,
+    rgba(135, 103, 33, 0.02) 0%,
+    transparent 100%
+  );
+}
+
+/* ========================================================================
+   ENHANCED MICRO-INTERACTIONS & POLISH
+   ========================================================================== */
+
+/* Form input enhanced interactions */
+.form-control {
+  position: relative;
+  transition: all 0.25s var(--ease-out);
+  border: 1.5px solid var(--border-input);
+}
+
+.form-control:hover {
+  border-color: rgba(197, 155, 73, 0.4);
+  background: color-mix(in srgb, var(--bg-input) 92%, var(--gold-accent) 8%);
+}
+
+.form-control:focus {
+  outline: none;
+  border-color: var(--gold-accent);
+  box-shadow: 
+    inset 0 0 0 1px var(--gold-accent),
+    0 0 0 3px rgba(197, 155, 73, 0.1),
+    0 0 20px rgba(197, 155, 73, 0.15);
+  transform: translateY(-1px);
+}
+
+.form-control:focus::placeholder {
+  color: var(--gold-accent);
+  opacity: 0.6;
+}
+
+[data-theme="light"] .form-control:focus {
+  box-shadow: 
+    inset 0 0 0 1px var(--gold-accent),
+    0 0 0 3px rgba(135, 103, 33, 0.08),
+    0 0 20px rgba(135, 103, 33, 0.1);
+}
+
+/* Animated input label underline effect */
+.form-group {
+  position: relative;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 8px;
+  font-weight: 600;
+  font-size: 0.88rem;
+  transition: color 0.2s ease;
+}
+
+.form-control:focus + label {
+  color: var(--gold-accent);
+}
+
+/* Enhanced button micro-interactions */
+.btn {
+  position: relative;
+  transition: all 0.25s var(--ease-fluid);
+  transform: translateZ(0);
+  -webkit-font-smoothing: antialiased;
+}
+
+.btn::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.12),
+    transparent
+  );
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  pointer-events: none;
+  border-radius: inherit;
+}
+
+.btn:hover::after {
+  opacity: 1;
+}
+
+/* Link hover effects with elegant underline animation */
+a:not(.btn):not([class*="logo"]):not([class*="brand"]) {
+  position: relative;
+  text-decoration: none;
+  transition: color 0.25s ease;
+}
+
+a:not(.btn):not([class*="logo"]):not([class*="brand"])::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: var(--gold-accent);
+  transition: width 0.35s var(--ease-fluid);
+  transform-origin: left;
+}
+
+a:not(.btn):not([class*="logo"]):not([class*="brand"]):hover::after {
+  width: 100%;
+}
+
+@media (max-width: 768px) {
+  a:not(.btn):not([class*="logo"]):not([class*="brand"])::after {
+    display: none;
+  }
+}
+
+/* Text selection style */
+::selection {
+  background: var(--gold-accent);
+  color: #08090b;
+}
+
+[data-theme="light"]::selection {
+  background: var(--gold-accent);
+  color: #ffffff;
+}
+
+/* Enhanced smooth scrolling behavior */
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Focus ring consistency across all interactive elements */
+*:focus-visible {
+  outline: 2.5px solid var(--gold-accent);
+  outline-offset: 2px;
+}
+
+button:focus-visible,
+a:focus-visible {
+  outline-offset: 4px;
+}
+
+/* Enhanced card shadow states */
+.service-card,
+.pillar-card,
+.industry-card,
+.platform-card,
+.workflow-card,
+.testimonial-card,
+.faq-item {
+  position: relative;
+  transition: all 0.3s var(--ease-fluid);
+}
+
+.service-card::before,
+.pillar-card::before,
+.industry-card::before,
+.platform-card::before,
+.workflow-card::before,
+.testimonial-card::before,
+.faq-item::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(135deg, rgba(197, 155, 73, 0.05) 0%, transparent 100%);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+}
+
+.service-card:hover::before,
+.pillar-card:hover::before,
+.industry-card:hover::before,
+.platform-card:hover::before,
+.workflow-card:hover::before,
+.testimonial-card:hover::before,
+.faq-item:hover::before {
+  opacity: 1;
+}
+
+/* Smooth accordion/detail transitions */
+details summary {
+  cursor: pointer;
+  user-select: none;
+  transition: all 0.25s ease;
+}
+
+details summary:hover {
+  color: var(--gold-accent);
+}
+
+details[open] summary {
+  margin-bottom: 12px;
+}
+
+/* Mobile touch target optimization */
+@media (max-width: 768px) {
+  .btn,
+  a:not([class*="logo"]),
+  button {
+    min-height: 44px;
+    min-width: 44px;
+  }
+}
+
+/* Loading and state animations */
+@keyframes pulse-soft {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.7;
+  }
+}
+
+.form-status[data-state="loading"] {
+  animation: pulse-soft 1.5s ease-in-out infinite;
+}
+
+/* Smooth color transitions for theme switching */
+body,
+.hero,
+.about-section,
+.why-section,
+.contact-section {
+  transition: background-color 0.4s ease, color 0.4s ease;
+}
+
+/* Professional typography refinements */
+h1, h2, h3, h4, h5, h6 {
+  transition: color 0.3s ease;
+}
+
+a:hover h1,
+a:hover h2,
+a:hover h3,
+a:hover h4 {
+  color: var(--gold-accent);
+}
+
+/* Smooth opacity transitions for visibility changes */
+.reveal-on-scroll {
+  transition: opacity 0.6s var(--ease-fluid), transform 0.6s var(--ease-fluid);
+}
+
+/* Enhanced image hover effects */
+img {
+  transition: filter 0.3s ease, transform 0.3s ease;
+}
+
+a:hover img {
+  filter: brightness(1.05);
+}
+
+/* Subtle border glow on interactive elements */
+input:focus,
+textarea:focus,
+select:focus {
+  box-shadow: 0 0 0 3px rgba(197, 155, 73, 0.1), 0 0 20px rgba(197, 155, 73, 0.15);
+}
+
+[data-theme="light"] input:focus,
+[data-theme="light"] textarea:focus,
+[data-theme="light"] select:focus {
+  box-shadow: 0 0 0 3px rgba(135, 103, 33, 0.08), 0 0 20px rgba(135, 103, 33, 0.1);
+}
+
+/* Smooth transitions for visibility state changes */
+[hidden] {
+  display: none !important;
+}
+
+/* Keyboard navigation refinements */
+@media (prefers-reduced-motion: no-preference) {
+  :focus-visible {
+    animation: focus-ring-pulse 0.3s ease-out;
+  }
+}
+
+@keyframes focus-ring-pulse {
+  0% {
+    outline-width: 1px;
+  }
+  100% {
+    outline-width: 2.5px;
   }
 }
