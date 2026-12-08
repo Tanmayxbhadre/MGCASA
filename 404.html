@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Page Not Found | MGCASA ADVISORY LLP</title>
+  <meta name="robots" content="noindex, follow" />
+  <meta name="theme-color" content="#0A0A0A" />
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+  <script>
+    (() => {
+      try {
+        const stored = localStorage.getItem('mgcasa_theme');
+        const prefersLight = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches;
+        const theme = stored === 'light' || stored === 'dark' ? stored : (prefersLight ? 'light' : 'dark');
+        document.documentElement.dataset.theme = theme;
+        const meta = document.querySelector('meta[name="theme-color"]');
+        if (meta) meta.setAttribute('content', theme === 'light' ? '#FFFFFF' : '#0A0A0A');
+      } catch (_) {}
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root, [data-theme="dark"] {
+      --bg: #0A0A0A;
+      --surface: #121212;
+      --gold: #D4AF37;
+      --gold-text: #E8C568;
+      --text: #F5F1E6;
+      --muted: #A8A196;
+      --border: rgba(212, 175, 55, 0.25);
+      --btn-fg: #14110A;
+    }
+    [data-theme="light"] {
+      --bg: #FFFFFF;
+      --surface: #FBF8F1;
+      --gold: #D4AF37;
+      --gold-text: #8A6508;
+      --text: #14110A;
+      --muted: #5E5848;
+      --border: rgba(138, 101, 8, 0.24);
+      --btn-fg: #14110A;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      min-height: 100svh;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      line-height: 1.6;
+    }
+    .card {
+      max-width: 540px;
+      width: 100%;
+      padding: clamp(28px, 5vw, 48px);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      text-align: center;
+    }
+    .icon { width: 72px; height: auto; margin-bottom: 20px; }
+    .code {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: clamp(3rem, 8vw, 4.5rem);
+      font-weight: 700;
+      color: var(--gold-text);
+      line-height: 1;
+      margin-bottom: 12px;
+    }
+    h1 {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: clamp(1.5rem, 3.5vw, 2rem);
+      margin-bottom: 12px;
+    }
+    p { color: var(--muted); font-size: 0.98rem; margin-bottom: 28px; }
+    .actions { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
+    a {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      padding: 0 22px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.92rem;
+      text-decoration: none;
+      transition: transform 0.2s ease, opacity 0.2s ease;
+    }
+    .primary { background: linear-gradient(135deg, #D4AF37, #F1D98A); color: var(--btn-fg); }
+    .secondary { border: 1px solid var(--border); color: var(--text); }
+    a:hover { transform: translateY(-2px); }
+    a:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <img src="assets/mgcasa_icon.svg" alt="MGCASA Advisory Monogram" class="icon" width="305" height="204" />
+    <div class="code">404</div>
+    <h1>This ledger page could not be located</h1>
+    <p>The URL you requested may have moved or been typed incorrectly. Return to our home page or reach out directly to our advisory desk.</p>
+    <div class="actions">
+      <a class="primary" href="./">Return to Home</a>
+      <a class="secondary" href="./#contact">Request Consultation</a>
+    </div>
+  </main>
+</body>
+</html>

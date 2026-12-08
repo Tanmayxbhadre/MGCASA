@@ -1,11 +1,28 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="800" height="360" viewBox="0 0 800 360" fill="none">
-  <defs><linearGradient id="g" x1="34" y1="6" x2="778" y2="357" gradientUnits="userSpaceOnUse"><stop stop-color="#E9E2D2"/><stop offset="1" stop-color="#DCE5D9"/></linearGradient><linearGradient id="paper" x1="437" y1="67" x2="700" y2="304" gradientUnits="userSpaceOnUse"><stop stop-color="#fff"/><stop offset="1" stop-color="#F3F3EC"/></linearGradient></defs>
-  <rect width="800" height="360" rx="30" fill="url(#g)"/><circle cx="123" cy="85" r="95" fill="#fff" fill-opacity=".25"/><path d="M0 296h800" stroke="#B8C3B6" stroke-opacity=".5" stroke-width="2"/>
-  <rect x="54" y="48" width="194" height="99" rx="16" fill="#fff" fill-opacity=".75"/><text x="78" y="80" fill="#718073" font-family="Arial,sans-serif" font-size="10" font-weight="700" letter-spacing="1">COMPLIANCE CALENDAR</text><rect x="78" y="98" width="29" height="26" rx="7" fill="#E8EFE5"/><path d="M86 111h13M92.5 105v12" stroke="#49755D" stroke-width="2" stroke-linecap="round"/><rect x="116" y="98" width="29" height="26" rx="7" fill="#F4EBD3"/><path d="M124 111h13" stroke="#A57C30" stroke-width="2" stroke-linecap="round"/><rect x="154" y="98" width="29" height="26" rx="7" fill="#E8EFE5"/><path d="m162 111 4 4 8-9" stroke="#49755D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-  <rect x="442" y="37" width="273" height="271" rx="21" fill="url(#paper)" stroke="#D1D7CD" stroke-width="2"/><path d="M469 68h218" stroke="#E5E7DF" stroke-width="2"/><circle cx="488" cy="53" r="5" fill="#C7B272"/><text x="477" y="100" fill="#25372E" font-family="Arial,sans-serif" font-size="14" font-weight="700">Tax &amp; statutory desk</text><text x="477" y="121" fill="#7B877A" font-family="Arial,sans-serif" font-size="10">A clear view of the work in progress</text>
-  <rect x="477" y="144" width="203" height="44" rx="10" fill="#F2F5EF"/><circle cx="496" cy="166" r="8" fill="#DDE9DC"/><path d="m492 166 3 3 5-6" stroke="#47745D" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><text x="513" y="163" fill="#36473D" font-family="Arial,sans-serif" font-size="11" font-weight="700">GST &amp; indirect tax</text><text x="513" y="177" fill="#879187" font-family="Arial,sans-serif" font-size="9">Returns, review and records</text>
-  <rect x="477" y="198" width="203" height="44" rx="10" fill="#F6F2E7"/><circle cx="496" cy="220" r="8" fill="#EEE4CA"/><path d="M492 220h8M496 216v8" stroke="#9B752B" stroke-width="1.7" stroke-linecap="round"/><text x="513" y="217" fill="#36473D" font-family="Arial,sans-serif" font-size="11" font-weight="700">Direct tax &amp; filings</text><text x="513" y="231" fill="#879187" font-family="Arial,sans-serif" font-size="9">Organized for review</text>
-  <rect x="477" y="252" width="203" height="36" rx="10" fill="#31594D"/><circle cx="495" cy="270" r="5" fill="#D6BD7E"/><text x="509" y="274" fill="#fff" font-family="Arial,sans-serif" font-size="10" font-weight="700">A dependable operating rhythm</text>
-  <path d="M82 248h263" stroke="#8D9A8D" stroke-width="3" stroke-linecap="round"/><path d="M98 248v59M330 248v59" stroke="#7C8B7D" stroke-width="10" stroke-linecap="round"/><path d="M73 226h280l-19 25H92l-19-25Z" fill="#B49A61"/><rect x="145" y="183" width="137" height="42" rx="8" fill="#34463D"/><rect x="153" y="190" width="121" height="27" rx="3" fill="#F7F5EC"/><path d="M164 208h97M164 201h42M164 195h75" stroke="#CAD4C7" stroke-width="3" stroke-linecap="round"/>
-  <circle cx="382" cy="171" r="40" fill="#F5F1E5" fill-opacity=".82"/><path d="M382 149v24l16 9" stroke="#A37D35" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="382" cy="171" r="27" stroke="#A37D35" stroke-opacity=".65" stroke-width="2"/>
+  <title>Indian Taxation and Regulatory Governance Architecture</title>
+  <defs>
+    <linearGradient id="ic-bg" x1="20" y1="10" x2="780" y2="350" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#19160E"/>
+      <stop offset="1" stop-color="#0C0C0D"/>
+    </linearGradient>
+    <linearGradient id="ic-shield" x1="400" y1="74" x2="400" y2="274" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#F1D98A" stop-opacity="0.22"/>
+      <stop offset="1" stop-color="#D4AF37" stop-opacity="0.06"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="360" rx="24" fill="url(#ic-bg)"/>
+  <circle cx="140" cy="70" r="95" fill="#D4AF37" fill-opacity="0.06"/>
+
+  <path d="M400 72l86 30v72c0 60-36 102-86 120-50-18-86-60-86-120v-72l86-30z" fill="url(#ic-shield)" stroke="#D4AF37" stroke-width="2.2"/>
+  <path d="M366 176l22 22 46-48" stroke="#F1D98A" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <rect x="44" y="56" width="248" height="110" rx="16" fill="#1D1B16" stroke="#D4AF37" stroke-opacity="0.36"/>
+  <text x="66" y="92" fill="#F1D98A" font-family="sans-serif" font-size="16" font-weight="700">Direct &amp; Indirect Tax</text>
+  <text x="66" y="120" fill="#F5F1E6" font-family="sans-serif" font-size="14" font-weight="600">GSTR • TDS • Income Tax</text>
+  <text x="66" y="144" fill="#B7AE9B" font-family="sans-serif" font-size="13.5" font-weight="600">CA-Reviewed Schedules</text>
+
+  <rect x="508" y="196" width="248" height="110" rx="16" fill="#1D1B16" stroke="#D4AF37" stroke-opacity="0.36"/>
+  <text x="530" y="232" fill="#F1D98A" font-family="sans-serif" font-size="16" font-weight="700">MCA &amp; Secretarial</text>
+  <text x="530" y="260" fill="#F5F1E6" font-family="sans-serif" font-size="14" font-weight="600">ROC Filings • Governance</text>
+  <text x="530" y="284" fill="#B7AE9B" font-family="sans-serif" font-size="13.5" font-weight="600">Tally Prime &amp; Audit Packs</text>
 </svg>

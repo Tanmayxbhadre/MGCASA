@@ -1,11 +1,23 @@
 {
-  "name": "MGCASA Advisory LLP",
+  "name": "MGCASA ADVISORY LLP",
   "short_name": "MGCASA",
+  "description": "Chartered Accountant-led international outsourced accounting and Indian tax governance firm led by CA Ankush.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0A0A0A",
+  "theme_color": "#0A0A0A",
   "icons": [
-    { "src": "/assets/icon-192.png", "sizes": "192x192", "type": "image/png" },
-    { "src": "/assets/icon-512.png", "sizes": "512x512", "type": "image/png" }
-  ],
-  "theme_color": "#08090b",
-  "background_color": "#08090b",
-  "display": "standalone"
+    {
+      "src": "assets/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "assets/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
 }

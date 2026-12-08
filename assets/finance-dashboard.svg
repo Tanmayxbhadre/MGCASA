@@ -1,34 +1,118 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="760" height="650" viewBox="0 0 760 650" fill="none">
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="620" viewBox="0 0 760 620" fill="none">
+  <title>Connected Finance Command Workspace Illustration</title>
   <defs>
-    <linearGradient id="bg" x1="82" y1="24" x2="686" y2="638" gradientUnits="userSpaceOnUse"><stop stop-color="#F2EBDD"/><stop offset="1" stop-color="#E7E5D9"/></linearGradient>
-    <linearGradient id="panel" x1="180" y1="91" x2="622" y2="547" gradientUnits="userSpaceOnUse"><stop stop-color="#fff"/><stop offset="1" stop-color="#F8F8F4"/></linearGradient>
-    <linearGradient id="line" x1="335" y1="362" x2="591" y2="234" gradientUnits="userSpaceOnUse"><stop stop-color="#B28A38"/><stop offset="1" stop-color="#315D50"/></linearGradient>
-    <filter id="shadow" x="80" y="54" width="618" height="542" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feGaussianBlur in="BackgroundImageFix" stdDeviation="18"/><feComposite in2="SourceAlpha" operator="in" result="effect1_backgroundBlur"/><feColorMatrix in="effect1_backgroundBlur" values="0 0 0 0 0.15 0 0 0 0 0.18 0 0 0 0 0.15 0 0 0 .12 0"/><feBlend in2="SourceGraphic" result="shape"/></filter>
+    <linearGradient id="fd-frame" x1="40" y1="20" x2="720" y2="600" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#171613"/>
+      <stop offset="1" stop-color="#0C0C0D"/>
+    </linearGradient>
+    <linearGradient id="fd-card" x1="110" y1="80" x2="650" y2="540" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#1F1D18"/>
+      <stop offset="1" stop-color="#131210"/>
+    </linearGradient>
+    <linearGradient id="fd-gold" x1="220" y1="380" x2="610" y2="195" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#A67C00"/>
+      <stop offset="0.55" stop-color="#D4AF37"/>
+      <stop offset="1" stop-color="#F5DF97"/>
+    </linearGradient>
+    <linearGradient id="fd-area" x1="420" y1="210" x2="420" y2="392" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#D4AF37" stop-opacity="0.28"/>
+      <stop offset="1" stop-color="#D4AF37" stop-opacity="0"/>
+    </linearGradient>
   </defs>
-  <rect x="18" y="18" width="724" height="614" rx="54" fill="url(#bg)"/>
-  <circle cx="644" cy="98" r="58" fill="#D8C99F" fill-opacity=".42"/>
-  <circle cx="113" cy="536" r="42" fill="#C5D4C7" fill-opacity=".58"/>
-  <path d="M60 165c39-39 83-39 122 0" stroke="#B28A38" stroke-opacity=".28" stroke-width="2" stroke-linecap="round"/>
-  <g filter="url(#shadow)">
-    <rect x="112" y="77" width="536" height="476" rx="25" fill="url(#panel)" stroke="#D7D6CC" stroke-width="2"/>
-    <path d="M137 77h486a25 25 0 0 1 25 25v54H112v-54a25 25 0 0 1 25-25Z" fill="#fff"/>
-    <circle cx="143" cy="111" r="5" fill="#C8C8BE"/><circle cx="161" cy="111" r="5" fill="#C8C8BE"/><circle cx="179" cy="111" r="5" fill="#C8C8BE"/>
-    <rect x="214" y="101" width="160" height="19" rx="9.5" fill="#F0F0EA"/>
-    <rect x="555" y="101" width="54" height="20" rx="10" fill="#EAF1EB"/>
-    <circle cx="568" cy="111" r="3" fill="#40765E"/><path d="M578 111h20" stroke="#87A28F" stroke-width="3" stroke-linecap="round"/>
-    <path d="M112 156h536" stroke="#E4E4DC" stroke-width="2"/>
-    <rect x="146" y="185" width="14" height="14" rx="4" fill="#315D50"/><path d="M150 192h6M153 189v6" stroke="#fff" stroke-width="1.5" stroke-linecap="round"/>
-    <text x="171" y="197" fill="#24332E" font-family="Arial,sans-serif" font-size="15" font-weight="700">Finance overview</text>
-    <text x="146" y="241" fill="#66726A" font-family="Arial,sans-serif" font-size="11" font-weight="600" letter-spacing="1">MONTHLY CLOSE</text>
-    <text x="146" y="276" fill="#1E2D27" font-family="Arial,sans-serif" font-size="29" font-weight="700">Ready for review</text>
-    <rect x="146" y="294" width="118" height="24" rx="12" fill="#E9F1EA"/>
-    <circle cx="160" cy="306" r="3.5" fill="#40765E"/><text x="170" y="310" fill="#39624D" font-family="Arial,sans-serif" font-size="10" font-weight="700">Books reconciled</text>
-    <rect x="146" y="347" width="457" height="158" rx="16" fill="#F6F7F2" stroke="#E7E8DF"/>
-    <path d="M173 467h405M173 430h405M173 393h405M173 356h405" stroke="#E2E4DB" stroke-dasharray="4 7"/>
-    <rect x="196" y="429" width="28" height="38" rx="5" fill="#D9E3D9"/><rect x="249" y="405" width="28" height="62" rx="5" fill="#D9E3D9"/><rect x="302" y="416" width="28" height="51" rx="5" fill="#D9E3D9"/><rect x="355" y="386" width="28" height="81" rx="5" fill="#D9E3D9"/><rect x="408" y="397" width="28" height="70" rx="5" fill="#D9E3D9"/><rect x="461" y="368" width="28" height="99" rx="5" fill="#D9E3D9"/><rect x="514" y="381" width="28" height="86" rx="5" fill="#D9E3D9"/>
-    <path d="m184 421 62-20 57 8 57-29 57 10 57-34 57-21" stroke="url(#line)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
-    <circle cx="531" cy="335" r="6" fill="#315D50" stroke="#fff" stroke-width="3"/>
-    <text x="146" y="526" fill="#859087" font-family="Arial,sans-serif" font-size="10">WEEK 1</text><text x="246" y="526" fill="#859087" font-family="Arial,sans-serif" font-size="10">WEEK 2</text><text x="346" y="526" fill="#859087" font-family="Arial,sans-serif" font-size="10">WEEK 3</text><text x="446" y="526" fill="#859087" font-family="Arial,sans-serif" font-size="10">WEEK 4</text>
-  </g>
-  <g transform="rotate(-5 578 552)"><rect x="470" y="528" width="200" height="72" rx="18" fill="#23473E"/><circle cx="501" cy="564" r="15" fill="#D6BD7F"/><path d="m494 564 5 5 9-11" stroke="#23473E" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><text x="527" y="559" fill="#D5E0D5" font-family="Arial,sans-serif" font-size="10" font-weight="700" letter-spacing=".7">A CLEARER PICTURE</text><text x="527" y="578" fill="#fff" font-family="Arial,sans-serif" font-size="13" font-weight="700">Built around your workflow</text></g>
+
+  <!-- Soft obsidian ambient frame -->
+  <rect x="16" y="16" width="728" height="588" rx="40" fill="url(#fd-frame)" stroke="#D4AF37" stroke-opacity="0.22" stroke-width="1.5"/>
+  <circle cx="650" cy="108" r="96" fill="#D4AF37" fill-opacity="0.06"/>
+  <circle cx="110" cy="512" r="84" fill="#D4AF37" fill-opacity="0.05"/>
+
+  <!-- Main dashboard window -->
+  <rect x="76" y="64" width="608" height="476" rx="22" fill="url(#fd-card)" stroke="#D4AF37" stroke-opacity="0.28" stroke-width="1.5"/>
+
+  <!-- Window top chrome -->
+  <path d="M98 64h564a22 22 0 0 1 22 22v44H76V86a22 22 0 0 1 22-22Z" fill="#181713"/>
+  <line x1="76" y1="130" x2="684" y2="130" stroke="#D4AF37" stroke-opacity="0.18"/>
+  <circle cx="110" cy="97" r="5" fill="#D4AF37" fill-opacity="0.35"/>
+  <circle cx="128" cy="97" r="5" fill="#D4AF37" fill-opacity="0.24"/>
+  <circle cx="146" cy="97" r="5" fill="#D4AF37" fill-opacity="0.16"/>
+  <rect x="182" y="88" width="164" height="18" rx="9" fill="#25221B"/>
+  <text x="198" y="100.5" fill="#C9BFAA" font-family="sans-serif" font-size="10.5" font-weight="600">MGCASA Close &amp; Control</text>
+
+  <!-- Live review status badge -->
+  <rect x="520" y="85" width="136" height="24" rx="12" fill="#10B981" fill-opacity="0.14" stroke="#10B981" stroke-opacity="0.4"/>
+  <circle cx="536" cy="97" r="4" fill="#10B981"/>
+  <text x="548" y="100.5" fill="#A7F3D0" font-family="sans-serif" font-size="10.5" font-weight="600">Partner Review</text>
+
+  <!-- Left Navigation / Desk Switcher Column -->
+  <rect x="100" y="152" width="142" height="360" rx="14" fill="#12110F" stroke="#D4AF37" stroke-opacity="0.14"/>
+  <text x="116" y="178" fill="#8E8675" font-family="sans-serif" font-size="10" font-weight="700" letter-spacing="1.2">DESKS</text>
+  <rect x="112" y="192" width="118" height="36" rx="10" fill="#D4AF37" fill-opacity="0.16" stroke="#D4AF37" stroke-opacity="0.45"/>
+  <circle cx="128" cy="210" r="4" fill="#D4AF37"/>
+  <text x="140" y="213.5" fill="#F5F1E6" font-family="sans-serif" font-size="11.5" font-weight="700">Global F&amp;A</text>
+
+  <rect x="112" y="238" width="118" height="34" rx="10" fill="#1B1914"/>
+  <circle cx="128" cy="255" r="4" fill="#A89B7E"/>
+  <text x="140" y="258.5" fill="#C9BFAA" font-family="sans-serif" font-size="11.5" font-weight="600">India Tax</text>
+
+  <rect x="112" y="282" width="118" height="34" rx="10" fill="#1B1914"/>
+  <circle cx="128" cy="299" r="4" fill="#A89B7E"/>
+  <text x="140" y="302.5" fill="#C9BFAA" font-family="sans-serif" font-size="11.5" font-weight="600">Audit Packs</text>
+
+  <rect x="112" y="340" width="118" height="154" rx="12" fill="#171612" stroke="#D4AF37" stroke-opacity="0.16"/>
+  <text x="124" y="364" fill="#D4AF37" font-family="sans-serif" font-size="10.5" font-weight="700">CADENCE</text>
+  <path d="M124 384h88" stroke="#302B20" stroke-width="6" stroke-linecap="round"/>
+  <path d="M124 384h68" stroke="#D4AF37" stroke-width="6" stroke-linecap="round"/>
+  <text x="124" y="405" fill="#B5AC99" font-family="sans-serif" font-size="10">Ledger Reconciled</text>
+  <path d="M124 426h88" stroke="#302B20" stroke-width="6" stroke-linecap="round"/>
+  <path d="M124 426h58" stroke="#F1D98A" stroke-width="6" stroke-linecap="round"/>
+  <text x="124" y="447" fill="#B5AC99" font-family="sans-serif" font-size="10">Schedules Ready</text>
+  <path d="M124 468h88" stroke="#302B20" stroke-width="6" stroke-linecap="round"/>
+  <path d="M124 468h74" stroke="#10B981" stroke-width="6" stroke-linecap="round"/>
+  <text x="124" y="486" fill="#B5AC99" font-family="sans-serif" font-size="10">CA Sign-off Queue</text>
+
+  <!-- Main Workspace Chart Card -->
+  <rect x="260" y="152" width="400" height="236" rx="16" fill="#141310" stroke="#D4AF37" stroke-opacity="0.22"/>
+  <text x="282" y="182" fill="#F5F1E6" font-family="sans-serif" font-size="14" font-weight="700">Monthly Close &amp; Reconciliation Trajectory</text>
+  <text x="282" y="200" fill="#A8A196" font-family="sans-serif" font-size="11">US GAAP • IFRS • IndAS Workpapers Aligned</text>
+
+  <!-- Subtle Grid lines -->
+  <line x1="282" y1="234" x2="638" y2="234" stroke="#D4AF37" stroke-opacity="0.1" stroke-dasharray="4 4"/>
+  <line x1="282" y1="278" x2="638" y2="278" stroke="#D4AF37" stroke-opacity="0.1" stroke-dasharray="4 4"/>
+  <line x1="282" y1="322" x2="638" y2="322" stroke="#D4AF37" stroke-opacity="0.1" stroke-dasharray="4 4"/>
+  <line x1="282" y1="364" x2="638" y2="364" stroke="#D4AF37" stroke-opacity="0.14"/>
+
+  <!-- Trend area and glowing gold curve -->
+  <path d="M286 346 C332 340, 356 312, 404 302 C450 292, 478 260, 526 244 C568 230, 600 218, 634 210 L634 364 L286 364 Z" fill="url(#fd-area)"/>
+  <path d="M286 346 C332 340, 356 312, 404 302 C450 292, 478 260, 526 244 C568 230, 600 218, 634 210" stroke="url(#fd-gold)" stroke-width="3.5" stroke-linecap="round"/>
+
+  <!-- Data nodes -->
+  <circle cx="344" cy="328" r="5" fill="#141310" stroke="#D4AF37" stroke-width="2.5"/>
+  <circle cx="436" cy="292" r="5" fill="#141310" stroke="#D4AF37" stroke-width="2.5"/>
+  <circle cx="526" cy="244" r="5" fill="#141310" stroke="#F1D98A" stroke-width="2.5"/>
+  <circle cx="634" cy="210" r="6" fill="#F1D98A" stroke="#141310" stroke-width="2.5"/>
+
+  <!-- Bottom 3 Schedule Tiles -->
+  <rect x="260" y="404" width="124" height="108" rx="14" fill="#161511" stroke="#D4AF37" stroke-opacity="0.18"/>
+  <rect x="276" y="420" width="28" height="28" rx="8" fill="#D4AF37" fill-opacity="0.16"/>
+  <path d="M284 434l4 4 8-8" stroke="#F1D98A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="276" y="468" fill="#F5F1E6" font-family="sans-serif" font-size="12" font-weight="700">Bank Feeds</text>
+  <text x="276" y="486" fill="#A8A196" font-family="sans-serif" font-size="10.5">Daily Matching</text>
+
+  <rect x="398" y="404" width="124" height="108" rx="14" fill="#161511" stroke="#D4AF37" stroke-opacity="0.18"/>
+  <rect x="414" y="420" width="28" height="28" rx="8" fill="#D4AF37" fill-opacity="0.16"/>
+  <path d="M422 434h12M428 428v12" stroke="#F1D98A" stroke-width="2" stroke-linecap="round"/>
+  <text x="414" y="468" fill="#F5F1E6" font-family="sans-serif" font-size="12" font-weight="700">GST &amp; TDS</text>
+  <text x="414" y="486" fill="#A8A196" font-family="sans-serif" font-size="10.5">Timely Filings</text>
+
+  <rect x="536" y="404" width="124" height="108" rx="14" fill="#161511" stroke="#D4AF37" stroke-opacity="0.18"/>
+  <rect x="552" y="420" width="28" height="28" rx="8" fill="#D4AF37" fill-opacity="0.16"/>
+  <path d="M560 439l5-5 4 4 7-8" stroke="#F1D98A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="552" y="468" fill="#F5F1E6" font-family="sans-serif" font-size="12" font-weight="700">MIS Reporting</text>
+  <text x="552" y="486" fill="#A8A196" font-family="sans-serif" font-size="10.5">Board Packs</text>
+
+  <!-- Floating bottom-left jurisdictional pill -->
+  <rect x="44" y="492" width="198" height="58" rx="16" fill="#1E1C16" stroke="#D4AF37" stroke-opacity="0.45"/>
+  <circle cx="72" cy="521" r="12" fill="#D4AF37" fill-opacity="0.18"/>
+  <circle cx="72" cy="521" r="5" fill="#D4AF37"/>
+  <text x="94" y="517" fill="#F5F1E6" font-family="sans-serif" font-size="11.5" font-weight="700">Multi-Jurisdiction</text>
+  <text x="94" y="534" fill="#D4AF37" font-family="sans-serif" font-size="10.5" font-weight="600">US • UK • CA • AU • IN</text>
 </svg>

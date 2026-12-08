@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+# Update sitemap URL below once custom domain is finalised
+Sitemap: https://mgcasa.vercel.app/sitemap.xml
