@@ -12,7 +12,7 @@ All visual assets stored under `/assets` are documented below. Replace any place
 - `assets/india-compliance.svg` & `assets/india-compliance-light.svg`: Indian statutory & taxation governance artworks (Dark & Light calibrated) authored in-house.
 - `assets/advisory-team.svg` & `assets/advisory-team-light.svg`: CA review & deliverable workflow artworks (Dark & Light calibrated) authored in-house.
 - `assets/global-network.svg` & `assets/global-network-light.svg`: Dotted world hub illustrations (Dark & Light calibrated) connecting India to international corridors authored in-house.
-- Inline SVG Sprite in `index.html`: Geometric UI icons (24px grid, 1.75px stroke) and circular country flags (`IN`, `US`, `GB`, `CA`, `AU`, `AE`, `SG`) authored in-house.
+- Inline SVG Sprite in `index.html`: UI, service and onboarding icons (24px grid, 1.75px stroke), authored in-house.
 
 ## Local Photography (`assets/photos/`, `assets/team/`, `assets/testimonials/`)
 - `assets/team/ca-ankush-portrait.jpg`: Client portrait photo (**TODO:** confirm final high-resolution approved headshot with CA Ankush).
@@ -23,5 +23,27 @@ All visual assets stored under `/assets` are documented below. Replace any place
 ## Fonts
 - **Playfair Display** & **Plus Jakarta Sans**: Loaded via Google Fonts stylesheet with `display=swap` fallback to system `Georgia` / `sans-serif`.
 
+## Country Flags
+- `assets/flags/*.svg`: [flag-icons v7.3.2](https://github.com/lipis/flag-icons/tree/v7.3.2/flags/4x3), copyright Panayiotis Lipiridis, MIT. A copy of the notice is in `assets/flags/LICENSE.txt`.
+
 ## Third-Party Platform Marks
-- Platform compatibility tiles in `#stack` use minimal monochrome geometric glyphs and clean typography in `currentColor`. Product names belong to their respective owners and are used strictly to identify compatible software workflows (no partnership, endorsement, or certification tier is implied).
+- Logos and icons are sourced from the listed vendors and stored locally without redrawing or recoloring. These show supported workflows and do not imply partnership, certification or endorsement.
+- Product names are shown in plain text where no suitable vendor asset was verified. Government seals are not used.
+
+| Asset | Vendor source |
+| --- | --- |
+| `quickbooks.svg` | [QuickBooks](https://digitalasset.intuit.com/render/content/dam/intuit/ic/en_us/logos/quickbooks-signature-light-tally-logo-icom.svg) |
+| `xero.svg` | [Xero](https://www.xero.com/content/dam/xero/pilot-images/admin/icons/favicon/favicon.svg) |
+| `sage.svg` | [Sage](https://www.sage.com/en-gb/company/digital-newsroom/resources/) |
+| `tallyprime.svg` | [Tally Prime](https://resources.tallysolutions.com/wp-content/themes/tally/assets/images/prime-logo/tallyprime-horizontal-black-logo.svg) |
+| `zoho-books.png` | [Zoho Books](https://www.zoho.com/branding-kit.html) |
+| `myob.png` | [MYOB](https://www.myob.com/favicons/sme/apple-touch-icon.png) |
+| `freshbooks.svg` | [FreshBooks](https://www.freshbooks.com/_next/static/media/freshbooks-logo.d5e91349.svg) |
+| `drake-tax.png` | [Drake Tax](https://www.drakesoftware.com/assets/images/203df474ab74-drake-logo.png) |
+| `lacerte.svg` | [Intuit Lacerte](https://digitalasset.intuit.com/content/dam/intuit/pcg/en_us/icons/product/LacerteIconCircle.svg) |
+| `bill.svg` | [BILL Bill.com](https://cdn.prod.website-files.com/63e3da3df35cd62f54751985/649488c838360d22ac08b864_bill-logo.svg) |
+| `hubdoc.png` | [Hubdoc](https://www.hubdoc.com/images/nav-logo/hubdoc-fromxero-primary-print.png) |
+| `paychex.svg` | [Paychex](https://www.paychex.com/themes/custom/paychex2/images/svg/logo-paychex.svg) |
+| `rippling.svg` | [Rippling](https://www.rippling.com/favicons/favicon.svg) |
+| `approvalmax.svg` | [ApprovalMax](https://approvalmax.com/hubfs/approvalmax-logo.svg) |
+| `monday.svg` | [monday.com](https://cdn.prod.website-files.com/656da6fea306219773d04208/69f1f07236c38c800a45a687_monday-logo.svg) |

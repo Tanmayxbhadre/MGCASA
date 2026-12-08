@@ -398,7 +398,12 @@ document.addEventListener('DOMContentLoaded', () => {
     btn.className = 'service-toggle';
     btn.id = `service-toggle-${index + 1}`;
     btn.setAttribute('aria-expanded', 'false');
-    btn.textContent = title.textContent.trim();
+    const label = document.createElement('span');
+    label.className = 'service-toggle-label';
+    const illustration = card.querySelector('.service-icon')?.cloneNode(true);
+    if (illustration) label.append(illustration);
+    label.append(title.textContent.trim());
+    btn.append(label);
     const icon = document.createElement('span');
     icon.className = 'service-toggle-icon';
     icon.setAttribute('aria-hidden', 'true');
