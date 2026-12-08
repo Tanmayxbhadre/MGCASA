@@ -88,6 +88,50 @@ document.addEventListener('DOMContentLoaded', () => {
   document.querySelectorAll('.audience-route').forEach(link => link.addEventListener('click', () => selectDesk(link.dataset.desk)));
   document.querySelectorAll('.pillar-toggle-btn').forEach(button => button.addEventListener('click', () => { document.querySelectorAll('.pillar-toggle-btn').forEach(b => b.classList.toggle('active', b === button)); document.querySelectorAll('.pillar-card').forEach(card => card.classList.toggle('active-mobile-pillar', card.id === button.dataset.target)); }));
 
+  // Animated count-up for stats
+  const statNums = document.querySelectorAll('.stat-num[data-target]');
+  if (statNums.length && 'IntersectionObserver' in window) {
+    const countUpObserver = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          const el = entry.target;
+          const target = parseInt(el.dataset.target);
+          
+          if (reducedMotion) {
+            el.textContent = target;
+            countUpObserver.unobserve(el);
+            return;
+          }
+          
+          const duration = 1400;
+          const startTime = performance.now();
+          
+          const easeOutQuad = t => t * (2 - t);
+          
+          const updateCount = currentTime => {
+            const elapsed = currentTime - startTime;
+            const progress = Math.min(elapsed / duration, 1);
+            const easedProgress = easeOutQuad(progress);
+            const current = Math.floor(easedProgress * target);
+            
+            el.textContent = current;
+            
+            if (progress < 1) {
+              requestAnimationFrame(updateCount);
+            } else {
+              el.textContent = target;
+              countUpObserver.unobserve(el);
+            }
+          };
+          
+          requestAnimationFrame(updateCount);
+        }
+      });
+    }, { threshold: 0.5 });
+    
+    statNums.forEach(num => countUpObserver.observe(num));
+  }
+
   // Make existing service cards a one-at-a-time accessible mobile accordion, retaining desktop cards.
   document.querySelectorAll('.service-card').forEach((card, index) => {
     const title = card.querySelector('.service-name'); const body = card.querySelector('.service-body'); const link = card.querySelector('.service-link'); if (!title || !body || !link) return;
