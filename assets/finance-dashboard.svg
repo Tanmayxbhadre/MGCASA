@@ -71,8 +71,6 @@
 
   <!-- Main Workspace Chart Card -->
   <rect x="260" y="152" width="400" height="236" rx="16" fill="#141310" stroke="#D4AF37" stroke-opacity="0.22"/>
-  <text x="282" y="182" fill="#F5F1E6" font-family="sans-serif" font-size="14" font-weight="700">Monthly Close &amp; Reconciliation Trajectory</text>
-  <text x="282" y="200" fill="#A8A196" font-family="sans-serif" font-size="11">US GAAP • IFRS • IndAS Workpapers Aligned</text>
 
   <!-- Subtle Grid lines -->
   <line x1="282" y1="234" x2="638" y2="234" stroke="#D4AF37" stroke-opacity="0.1" stroke-dasharray="4 4"/>
@@ -81,14 +79,8 @@
   <line x1="282" y1="364" x2="638" y2="364" stroke="#D4AF37" stroke-opacity="0.14"/>
 
   <!-- Trend area and glowing gold curve -->
-  <path d="M286 346 C332 340, 356 312, 404 302 C450 292, 478 260, 526 244 C568 230, 600 218, 634 210 L634 364 L286 364 Z" fill="url(#fd-area)"/>
-  <path d="M286 346 C332 340, 356 312, 404 302 C450 292, 478 260, 526 244 C568 230, 600 218, 634 210" stroke="url(#fd-gold)" stroke-width="3.5" stroke-linecap="round"/>
 
   <!-- Data nodes -->
-  <circle cx="344" cy="328" r="5" fill="#141310" stroke="#D4AF37" stroke-width="2.5"/>
-  <circle cx="436" cy="292" r="5" fill="#141310" stroke="#D4AF37" stroke-width="2.5"/>
-  <circle cx="526" cy="244" r="5" fill="#141310" stroke="#F1D98A" stroke-width="2.5"/>
-  <circle cx="634" cy="210" r="6" fill="#F1D98A" stroke="#141310" stroke-width="2.5"/>
 
   <!-- Bottom 3 Schedule Tiles -->
   <rect x="260" y="404" width="124" height="108" rx="14" fill="#161511" stroke="#D4AF37" stroke-opacity="0.18"/>

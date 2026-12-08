@@ -63,21 +63,13 @@
 
   <!-- Main Workspace Chart Card -->
   <rect x="262" y="152" width="398" height="236" rx="16" fill="#FBF8F1" stroke="#8A6508" stroke-opacity="0.18"/>
-  <text x="284" y="182" fill="#14110A" font-family="sans-serif" font-size="14" font-weight="700">Monthly Close &amp; Reconciliation Trajectory</text>
-  <text x="284" y="201" fill="#5E5848" font-family="sans-serif" font-size="11.5">US GAAP • IFRS • IndAS Workpapers Aligned</text>
 
   <line x1="284" y1="234" x2="638" y2="234" stroke="#8A6508" stroke-opacity="0.14" stroke-dasharray="4 4"/>
   <line x1="284" y1="278" x2="638" y2="278" stroke="#8A6508" stroke-opacity="0.14" stroke-dasharray="4 4"/>
   <line x1="284" y1="322" x2="638" y2="322" stroke="#8A6508" stroke-opacity="0.14" stroke-dasharray="4 4"/>
   <line x1="284" y1="364" x2="638" y2="364" stroke="#8A6508" stroke-opacity="0.22"/>
 
-  <path d="M288 346 C332 340, 356 312, 404 302 C450 292, 478 260, 526 244 C568 230, 600 218, 634 210 L634 364 L288 364 Z" fill="url(#fdl-area)"/>
-  <path d="M288 346 C332 340, 356 312, 404 302 C450 292, 478 260, 526 244 C568 230, 600 218, 634 210" stroke="url(#fdl-gold)" stroke-width="3.5" stroke-linecap="round"/>
 
-  <circle cx="344" cy="328" r="5" fill="#FFFFFF" stroke="#8A6508" stroke-width="2.5"/>
-  <circle cx="436" cy="292" r="5" fill="#FFFFFF" stroke="#8A6508" stroke-width="2.5"/>
-  <circle cx="526" cy="244" r="5" fill="#FFFFFF" stroke="#C69B27" stroke-width="2.5"/>
-  <circle cx="634" cy="210" r="6" fill="#D4AF37" stroke="#FFFFFF" stroke-width="2.5"/>
 
   <rect x="262" y="404" width="123" height="108" rx="14" fill="#FBF8F1" stroke="#8A6508" stroke-opacity="0.18"/>
   <rect x="278" y="420" width="28" height="28" rx="8" fill="#F5E6BF"/>

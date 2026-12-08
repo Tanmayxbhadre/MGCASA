@@ -6,28 +6,10 @@ document.addEventListener('DOMContentLoaded', () => {
   const finePointer = matchMedia('(hover: hover) and (pointer: fine)').matches;
 
   /* ------------------------------------------------------------------------
-     1. Footer Year & Once-Per-Session Skippable Intro Overlay
+     1. Footer Year
      ------------------------------------------------------------------------ */
   const yearEl = document.getElementById('footer-year');
   if (yearEl) yearEl.textContent = String(new Date().getFullYear());
-
-  const introOverlay = document.getElementById('intro-overlay');
-  const introSkipBtn = document.getElementById('intro-skip');
-  const dismissIntro = () => {
-    if (!introOverlay || introOverlay.classList.contains('is-leaving')) return;
-    introOverlay.classList.add('is-leaving');
-    root.classList.remove('has-intro');
-    try { sessionStorage.setItem('mgcasa_intro_seen', '1'); } catch (_) {}
-    setTimeout(() => { introOverlay.style.display = 'none'; }, 420);
-  };
-  if (root.classList.contains('has-intro') && introOverlay && !reducedMotion) {
-    const introTimer = setTimeout(dismissIntro, 950);
-    introSkipBtn?.addEventListener('click', () => { clearTimeout(introTimer); dismissIntro(); });
-    introOverlay.addEventListener('click', e => { if (e.target === introOverlay) { clearTimeout(introTimer); dismissIntro(); } });
-    document.addEventListener('keydown', e => { if (e.key === 'Escape' && root.classList.contains('has-intro')) { clearTimeout(introTimer); dismissIntro(); } });
-  } else if (introOverlay) {
-    root.classList.remove('has-intro');
-  }
 
   /* ------------------------------------------------------------------------
      2. Theme Toggle with View Transitions API Circular Reveal
@@ -89,8 +71,15 @@ document.addEventListener('DOMContentLoaded', () => {
   let returnFocus = null;
 
   const isMobileNav = () => mobileNavMQ.matches;
+  const drawerBackground = [...document.querySelectorAll(
+    '.top-bar, .skip-link, .brand-logo, .nav-actions, #main-content, .footer, #back-to-top'
+  )];
+  const setDrawerBackground = open => {
+    drawerBackground.forEach(el => { el.inert = open; });
+  };
+  const menuIsOpen = () => menuBtn?.getAttribute('aria-expanded') === 'true';
 
-  const closeMenu = () => {
+  const closeMenu = (restoreFocus = true) => {
     if (!nav || !menuBtn) return;
     nav.classList.remove('active');
     if (isMobileNav()) {
@@ -101,7 +90,9 @@ document.addEventListener('DOMContentLoaded', () => {
     document.body.classList.remove('menu-open');
     menuBtn.setAttribute('aria-expanded', 'false');
     menuBtn.setAttribute('aria-label', 'Open mobile navigation');
-    if (returnFocus && typeof returnFocus.focus === 'function') returnFocus.focus();
+    setDrawerBackground(false);
+    updateMobileBarVisibility();
+    if (restoreFocus && returnFocus) returnFocus.focus({ preventScroll: true });
     returnFocus = null;
   };
 
@@ -110,12 +101,14 @@ document.addEventListener('DOMContentLoaded', () => {
     returnFocus = document.activeElement;
     nav.hidden = false;
     nav.inert = false;
-    requestAnimationFrame(() => nav.classList.add('active'));
+    nav.classList.add('active');
     if (backdrop) backdrop.hidden = false;
     document.body.classList.add('menu-open');
     menuBtn.setAttribute('aria-expanded', 'true');
     menuBtn.setAttribute('aria-label', 'Close mobile navigation');
     closeNavBtn?.focus();
+    setDrawerBackground(true);
+    updateMobileBarVisibility();
   };
 
   const syncMenuViewport = () => {
@@ -133,15 +126,27 @@ document.addEventListener('DOMContentLoaded', () => {
       if (backdrop) backdrop.hidden = true;
       document.body.classList.remove('menu-open');
       menuBtn?.setAttribute('aria-expanded', 'false');
+      menuBtn?.setAttribute('aria-label', 'Open mobile navigation');
+      setDrawerBackground(false);
+      returnFocus = null;
+      if (typeof window.requestAnimationFrame === 'function') requestAnimationFrame(updateMobileBarVisibility);
     }
   };
   syncMenuViewport();
   mobileNavMQ.addEventListener('change', syncMenuViewport);
 
-  menuBtn?.addEventListener('click', () => (nav.classList.contains('active') ? closeMenu() : openMenu()));
+  menuBtn?.addEventListener('click', () => (menuIsOpen() ? closeMenu() : openMenu()));
   closeNavBtn?.addEventListener('click', closeMenu);
   backdrop?.addEventListener('click', closeMenu);
-  nav?.querySelectorAll('a').forEach(a => a.addEventListener('click', () => { if (isMobileNav()) closeMenu(); }));
+  nav?.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
+    if (isMobileNav()) closeMenu(false);
+  }));
+  document.querySelectorAll('a[href^="#"]').forEach(link => link.addEventListener('click', () => {
+    const target = document.getElementById(link.hash.slice(1));
+    if (!target) return;
+    if (!target.hasAttribute('tabindex')) target.tabIndex = -1;
+    target.focus({ preventScroll: true });
+  }));
 
   // Swipe-right gesture to dismiss mobile drawer
   let touchStartX = 0;
@@ -185,32 +190,25 @@ document.addEventListener('DOMContentLoaded', () => {
   const backToTopBtn = document.getElementById('back-to-top');
   const mobileBar = document.getElementById('mobile-action-bar');
   const contactSection = document.getElementById('contact');
-  const faqSection = document.getElementById('faqs');
   let contactInView = false;
-  let faqActiveInView = false;
-  let lastScrollY = window.scrollY;
-  let scrolledDownHide = false;
   let scrollRaf = null;
 
-  const updateMobileBarVisibility = () => {
+  function updateMobileBarVisibility() {
     if (!mobileBar) return;
-    const shouldHide = scrolledDownHide || contactInView || faqActiveInView;
-    mobileBar.classList.toggle('is-hidden', shouldHide);
-  };
+    const editing = document.activeElement?.matches('#consultation-form input, #consultation-form select, #consultation-form textarea');
+    const hide = contactInView || menuIsOpen() || editing;
+    mobileBar.classList.toggle('is-hidden', hide);
+    mobileBar.inert = hide;
+  }
 
   if ('IntersectionObserver' in window && contactSection) {
-    const contactObserver = new IntersectionObserver(entries => {
-      entries.forEach(entry => {
-        if (entry.target === contactSection) contactInView = entry.isIntersecting;
-        if (entry.target === faqSection) {
-          faqActiveInView = entry.isIntersecting && Boolean(faqSection.querySelector('.faq-item.active'));
-        }
-      });
+    new IntersectionObserver(([entry]) => {
+      contactInView = entry.isIntersecting;
       updateMobileBarVisibility();
-    }, { threshold: 0.15 });
-    contactObserver.observe(contactSection);
-    if (faqSection) contactObserver.observe(faqSection);
+    }, { threshold: 0 }).observe(contactSection);
   }
+  contactSection?.addEventListener('focusin', updateMobileBarVisibility);
+  contactSection?.addEventListener('focusout', () => requestAnimationFrame(updateMobileBarVisibility));
 
   const handleScrollFrame = () => {
     scrollRaf = null;
@@ -221,15 +219,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
     if (backToTopBtn) backToTopBtn.hidden = y < 480;
 
-    const delta = y - lastScrollY;
-    if (y <= 80) {
-      scrolledDownHide = false;
-    } else if (delta > 14) {
-      scrolledDownHide = true;
-    } else if (delta < -10) {
-      scrolledDownHide = false;
-    }
-    lastScrollY = y;
     updateMobileBarVisibility();
   };
 
@@ -276,60 +265,57 @@ document.addEventListener('DOMContentLoaded', () => {
   /* ------------------------------------------------------------------------
      6. Staggered Scroll Reveals (IntersectionObserver Fallback)
      ------------------------------------------------------------------------ */
-  const revealNodes = [...document.querySelectorAll(
-    '.pillars-grid > *, .services-grid > *, .industries-grid > *, .platforms-grid > *, .workflow-grid > *, .differentiators-grid > *, .testimonials-grid > *, .faq-item'
-  )];
+  if (!reducedMotion && 'IntersectionObserver' in window) {
+    const revealObserver = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add('reveal-enter');
+        revealObserver.unobserve(entry.target);
+      });
+    }, { threshold: 0.05, rootMargin: '0px 0px 40px 0px' });
 
-  const revealNode = node => {
-    node.classList.add('reveal-visible');
-    const cleanup = e => {
-      if (e.propertyName === 'opacity' || reducedMotion) {
-        node.classList.remove('reveal-on-scroll', 'reveal-visible');
-        node.style.removeProperty('--delay');
-        node.removeEventListener('transitionend', cleanup);
-      }
-    };
-    node.addEventListener('transitionend', cleanup);
-  };
-
-  if (reducedMotion) {
-    revealNodes.forEach(n => n.classList.add('reveal-visible'));
-  } else {
-    revealNodes.forEach((node, idx) => {
-      node.classList.add('reveal-on-scroll');
-      node.style.setProperty('--delay', `${(idx % 4) * 55}ms`);
-    });
-    if ('IntersectionObserver' in window) {
-      const revealObs = new IntersectionObserver(entries => {
-        entries.forEach(entry => {
-          if (entry.isIntersecting) {
-            revealNode(entry.target);
-            revealObs.unobserve(entry.target);
-          }
-        });
-      }, { threshold: 0.05, rootMargin: '0px 0px 80px 0px' });
-      revealNodes.forEach(n => revealObs.observe(n));
-    } else {
-      revealNodes.forEach(revealNode);
-    }
+    document.querySelectorAll(
+      '.practice-gallery > *, .pillars-grid > *, .services-grid > *, .industries-grid > *, .platforms-grid > *, .workflow-grid > *, .differentiators-grid > *, .faq-item'
+    ).forEach(node => revealObserver.observe(node));
   }
 
   /* ------------------------------------------------------------------------
      7. Hero Cadence Switcher & 2-Question Quick Desk Finder (.audience-route)
      ------------------------------------------------------------------------ */
   const cadenceCopy = {
-    global: 'Month-end close, AP/AR & multi-currency reconciliations for US, UK, CA & AU books.',
-    india: 'Structured monthly GSTR-1/3B, quarterly TDS returns, direct tax & MCA/ROC compliance calendars.'
+    global: 'Month-end close, invoices and multi-currency reconciliations for global firms.',
+    india: 'GST filings, direct tax and company compliance for Indian businesses.'
   };
   const cadenceReadout = document.getElementById('cadence-readout');
-  document.querySelectorAll('.cadence-tab').forEach(btn => {
-    btn.addEventListener('click', () => {
-      document.querySelectorAll('.cadence-tab').forEach(t => {
-        const active = t === btn;
-        t.classList.toggle('active', active);
-        t.setAttribute('aria-selected', String(active));
-      });
-      if (cadenceReadout) cadenceReadout.textContent = cadenceCopy[btn.dataset.cadence] || cadenceCopy.global;
+  const cadenceTabs = [...document.querySelectorAll('.cadence-tab')];
+  const dashboard = document.querySelector('.hero-visual-stage');
+  const setCadence = btn => {
+    cadenceTabs.forEach(tab => {
+      const active = tab === btn;
+      tab.classList.toggle('active', active);
+      tab.setAttribute('aria-selected', String(active));
+      tab.tabIndex = active ? 0 : -1;
+    });
+    const desk = btn.dataset.cadence === 'india' ? 'india' : 'global';
+    if (cadenceReadout) {
+      cadenceReadout.textContent = cadenceCopy[desk];
+      cadenceReadout.setAttribute('aria-labelledby', btn.id);
+    }
+    if (dashboard) dashboard.dataset.desk = desk;
+  };
+  cadenceTabs.forEach((btn, index) => {
+    btn.addEventListener('click', () => setCadence(btn));
+    btn.addEventListener('keydown', event => {
+      const last = cadenceTabs.length - 1;
+      const next = {
+        ArrowLeft: (index + last) % cadenceTabs.length,
+        ArrowRight: (index + 1) % cadenceTabs.length,
+        Home: 0, End: last
+      }[event.key];
+      if (next === undefined) return;
+      event.preventDefault();
+      cadenceTabs[next].focus();
+      setCadence(cadenceTabs[next]);
     });
   });
 
@@ -412,16 +398,16 @@ document.addEventListener('DOMContentLoaded', () => {
     btn.className = 'service-toggle';
     btn.id = `service-toggle-${index + 1}`;
     btn.setAttribute('aria-expanded', 'false');
-    btn.setAttribute('aria-controls', panelId);
     btn.textContent = title.textContent.trim();
+    const icon = document.createElement('span');
+    icon.className = 'service-toggle-icon';
+    icon.setAttribute('aria-hidden', 'true');
+    btn.append(icon);
     title.before(btn);
-
-    const summary = document.createElement('p');
-    summary.className = 'service-summary';
-    summary.textContent = `${body.textContent.trim().split(',')[0]}.`;
-    btn.after(summary);
-
+    card.classList.add('service-enhanced');
     body.id = panelId;
+    footer.id = `${panelId}-actions`;
+    btn.setAttribute('aria-controls', `${panelId} ${footer.id}`);
 
     btn.addEventListener('click', () => {
       const opening = btn.getAttribute('aria-expanded') !== 'true';
@@ -440,13 +426,13 @@ document.addEventListener('DOMContentLoaded', () => {
 
   const syncServiceAccordion = () => {
     const mobile = mobileServicesMQ.matches;
-    serviceCards.forEach((card, index) => {
+    serviceCards.forEach(card => {
       const btn = card.querySelector('.service-toggle');
       const bd = card.querySelector('.service-body');
       const ft = card.querySelector('.service-footer');
       if (!btn || !bd || !ft) return;
       if (mobile) {
-        const expanded = index === 0;
+        const expanded = false;
         btn.setAttribute('aria-expanded', String(expanded));
         bd.hidden = !expanded;
         ft.hidden = !expanded;
@@ -459,62 +445,6 @@ document.addEventListener('DOMContentLoaded', () => {
   };
   syncServiceAccordion();
   mobileServicesMQ.addEventListener('change', syncServiceAccordion);
-
-  /* ------------------------------------------------------------------------
-     10. Workflow Mobile Snap-Scroll Carousel + Dots Sync
-     ------------------------------------------------------------------------ */
-  const workflowTrack = document.getElementById('workflow-carousel');
-  const workflowCards = [...document.querySelectorAll('#workflow-carousel .workflow-card')];
-  const workflowDots = [...document.querySelectorAll('.workflow-pagination .carousel-dot')];
-  const wfPrev = document.querySelector('.workflow-pagination .carousel-prev');
-  const wfNext = document.querySelector('.workflow-pagination .carousel-next');
-
-  let wfManualLockUntil = 0;
-  const setActiveDot = idx => {
-    workflowDots.forEach((d, i) => {
-      const active = i === idx;
-      d.classList.toggle('active', active);
-      d.setAttribute('aria-pressed', String(active));
-    });
-  };
-
-  const scrollWorkflowTo = idx => {
-    const clamped = Math.max(0, Math.min(workflowCards.length - 1, idx));
-    const card = workflowCards[clamped];
-    if (card && workflowTrack) {
-      wfManualLockUntil = Date.now() + 550;
-      setActiveDot(clamped);
-      workflowTrack.scrollTo({ left: card.offsetLeft - workflowTrack.offsetLeft, behavior: reducedMotion ? 'auto' : 'smooth' });
-    }
-  };
-
-  workflowDots.forEach((dot, idx) => dot.addEventListener('click', () => scrollWorkflowTo(idx)));
-  wfPrev?.addEventListener('click', () => {
-    const cur = workflowDots.findIndex(d => d.classList.contains('active'));
-    scrollWorkflowTo(Math.max(0, cur - 1));
-  });
-  wfNext?.addEventListener('click', () => {
-    const cur = workflowDots.findIndex(d => d.classList.contains('active'));
-    scrollWorkflowTo(Math.min(workflowCards.length - 1, cur + 1));
-  });
-
-  if (workflowTrack && workflowCards.length) {
-    let wfScrollTimer = null;
-    workflowTrack.addEventListener('scroll', () => {
-      if (Date.now() < wfManualLockUntil) return;
-      clearTimeout(wfScrollTimer);
-      wfScrollTimer = setTimeout(() => {
-        const curLeft = workflowTrack.scrollLeft + workflowTrack.offsetLeft;
-        let closest = 0;
-        let bestDist = Infinity;
-        workflowCards.forEach((c, i) => {
-          const d = Math.abs(c.offsetLeft - curLeft);
-          if (d < bestDist) { bestDist = d; closest = i; }
-        });
-        setActiveDot(closest);
-      }, 60);
-    }, { passive: true });
-  }
 
   /* ------------------------------------------------------------------------
      11. Tech Stack Accessible Tabs (Keyboard Arrows / Home / End + inert)
@@ -560,8 +490,6 @@ document.addEventListener('DOMContentLoaded', () => {
         other.classList.toggle('active', active);
         other.querySelector('.faq-header')?.setAttribute('aria-expanded', String(active));
       });
-      faqActiveInView = Boolean(document.querySelector('.faq-item.active'));
-      updateMobileBarVisibility();
     });
   });
 
@@ -720,6 +648,7 @@ document.addEventListener('DOMContentLoaded', () => {
       return;
     }
 
+    saveDraft();
     submitBtn.disabled = true;
     submitBtn.classList.remove('is-sent');
     submitBtn.classList.add('is-sending');
@@ -741,14 +670,28 @@ document.addEventListener('DOMContentLoaded', () => {
         message: fields.message.value.trim()
       };
 
-      await fetch(GOOGLE_SCRIPT_URL, {
+      const response = await fetch(GOOGLE_SCRIPT_URL, {
         method: 'POST',
         mode: 'no-cors',
         headers: { 'Content-Type': 'text/plain;charset=utf-8' },
         body: JSON.stringify(payload),
         signal: controller.signal
       });
-      clearTimeout(timeoutId);
+
+      // The current Apps Script response is opaque: dispatch is not proof of receipt.
+      if (response.type === 'opaque') {
+        submitBtn.classList.remove('is-sending');
+        if (submitLabel) submitLabel.textContent = 'Submit Consultation Request';
+        formStatus.dataset.state = 'pending';
+        formStatus.textContent = 'We couldn’t confirm receipt. Your details are still here. Use WhatsApp or email if you need to contact us directly.';
+        return;
+      }
+
+      if (!response.ok) throw new Error('Enquiry endpoint rejected the request.');
+      const result = await response.json();
+      if (result?.ok !== true && result?.success !== true) {
+        throw new Error('Enquiry endpoint did not confirm receipt.');
+      }
 
       submitBtn.classList.remove('is-sending');
       submitBtn.classList.add('is-sent');
@@ -761,14 +704,14 @@ document.addEventListener('DOMContentLoaded', () => {
         if (submitLabel) submitLabel.textContent = 'Submit Consultation Request';
       }, 4500);
     } catch (err) {
-      clearTimeout(timeoutId);
       submitBtn.classList.remove('is-sending', 'is-sent');
       if (submitLabel) submitLabel.textContent = 'Submit Consultation Request';
       formStatus.dataset.state = 'error';
       formStatus.textContent = err.name === 'AbortError'
         ? 'The request timed out after 10 seconds. Your details are still saved—please tap "Send on WhatsApp instead" below for direct delivery.'
-        : 'Could not reach the submission service. Your entered details are preserved—please tap "Send on WhatsApp instead" or email CA.ankush@mgcasaadvisory.com.';
+        : 'Could not confirm your enquiry. Your entered details are preserved—please tap "Send on WhatsApp instead" or email CA.ankush@mgcasaadvisory.com.';
     } finally {
+      clearTimeout(timeoutId);
       submitBtn.disabled = false;
       formStatus.focus();
     }

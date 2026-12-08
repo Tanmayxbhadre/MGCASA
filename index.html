@@ -32,7 +32,7 @@
   <link rel="shortcut icon" href="favicon.ico" />
   <link rel="manifest" href="site.webmanifest" />
 
-  <!-- Zero-flash synchronous theme & intro initialization -->
+  <!-- Zero-flash synchronous theme initialization -->
   <script>
     (() => {
       const root = document.documentElement;
@@ -48,12 +48,6 @@
       const meta = document.querySelector('meta[name="theme-color"]');
       if (meta) meta.setAttribute('content', theme === 'light' ? '#FFFFFF' : '#0A0A0A');
 
-      try {
-        const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-        if (!reduced && !sessionStorage.getItem('mgcasa_intro_seen') && !location.hash) {
-          root.classList.add('has-intro');
-        }
-      } catch (_) { }
     })();
   </script>
 
@@ -121,18 +115,11 @@
       display: none !important;
     }
 
-    .intro-overlay {
-      display: none;
-    }
-
-    html.has-intro .intro-overlay {
-      display: flex;
-    }
   </style>
 
   <!-- Preload Hero Visual & Main Stylesheet -->
-  <link rel="preload" as="image" href="assets/finance-dashboard.svg" type="image/svg+xml" />
-  <link rel="stylesheet" href="styles.css" />
+  <link rel="preload" as="image" href="assets/finance-dashboard.svg?v=20261208-1" type="image/svg+xml" />
+  <link rel="stylesheet" href="styles.css?v=20261208-3" />
 
   <!-- Structured Data: AccountingService & FAQPage -->
   <script type="application/ld+json">
@@ -354,6 +341,101 @@
         <path
           d="M12 15l-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 21.5 2.5c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-3.5 1.5z" />
       </symbol>
+
+      <!-- Clean Monochrome Geometric Vector Logos for #stack Platforms -->
+      <symbol id="pl-qb" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="9.5" />
+        <path d="M9.5 8v5.5a2.5 2.5 0 0 0 2.5 2.5" />
+        <path d="M14.5 16V10.5A2.5 2.5 0 0 0 12 8" />
+      </symbol>
+      <symbol id="pl-xo" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="9.5" />
+        <path d="M8.5 8.5l7 7M15.5 8.5l-7 7" />
+      </symbol>
+      <symbol id="pl-ns" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round">
+        <rect x="3" y="4" width="7.5" height="7.5" rx="1.5" />
+        <rect x="13.5" y="4" width="7.5" height="7.5" rx="1.5" />
+        <rect x="8.25" y="12.5" width="7.5" height="7.5" rx="1.5" />
+      </symbol>
+      <symbol id="pl-sg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+        <path d="M16 7.5c0-2-1.8-3.5-4-3.5s-4 1.5-4 3.5c0 2.4 4 3.2 4 4.5 0 1.4-4 2-4 4.5 0 2 1.8 3.5 4 3.5s4-1.5 4-3.5" />
+      </symbol>
+      <symbol id="pl-tp" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="4" y="12" width="4" height="8" rx="1" />
+        <rect x="10" y="7" width="4" height="13" rx="1" />
+        <rect x="16" y="4" width="4" height="16" rx="1" />
+      </symbol>
+      <symbol id="pl-zb" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round">
+        <rect x="3.5" y="3.5" width="7" height="7" rx="1.5" />
+        <rect x="13.5" y="3.5" width="7" height="7" rx="1.5" />
+        <rect x="3.5" y="13.5" width="7" height="7" rx="1.5" />
+        <rect x="13.5" y="13.5" width="7" height="7" rx="1.5" />
+      </symbol>
+      <symbol id="pl-my" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="9.5" />
+        <path d="M7.5 14.5c1.5-3.5 3.5-3.5 4.5 0s3 3.5 4.5 0" />
+      </symbol>
+      <symbol id="pl-fb" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M5 4h11l3 3v13a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1z" />
+        <path d="M9 14l4-4M9 10h4" />
+      </symbol>
+      <symbol id="pl-d3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round">
+        <polygon points="4 5 11.5 8 11.5 19 4 16" />
+        <polygon points="12.5 8 20 5 20 16 12.5 19" />
+      </symbol>
+      <symbol id="pl-cx" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round">
+        <rect x="3.5" y="3.5" width="17" height="17" rx="4" />
+        <path d="M12 3.5v17M3.5 12h17" />
+      </symbol>
+      <symbol id="pl-ut" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round">
+        <polygon points="12 2.5 21.5 12 12 21.5 2.5 12" />
+        <path d="M8.5 10h7M12 10v6" />
+      </symbol>
+      <symbol id="pl-dt" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M6 4h6a7 7 0 0 1 0 16H6z" />
+        <path d="M10 8.5h2a3.5 3.5 0 0 1 0 7h-2z" />
+      </symbol>
+      <symbol id="pl-lc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="9.5" />
+        <polyline points="9.5 7.5 9.5 15.5 15.5 15.5" />
+      </symbol>
+      <symbol id="pl-gs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M3.5 9.5h17M12 4L4.5 9.5h15z" />
+        <path d="M6.5 12.5v6M12 12.5v6M17.5 12.5v6M4 20h16" />
+      </symbol>
+      <symbol id="pl-tr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="4" y="4" width="16" height="16" rx="3" />
+        <polyline points="8.5 12.5 11 15 16 9.5" />
+      </symbol>
+      <symbol id="pl-bl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="9.5" />
+        <path d="M9.5 7v10M9.5 13a3 3 0 1 1 3 3h-3" />
+      </symbol>
+      <symbol id="pl-gu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="11" r="5" />
+        <path d="M17 11v5a4 4 0 0 1-8 0" />
+      </symbol>
+      <symbol id="pl-hd" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="5" y="3.5" width="14" height="17" rx="2.5" />
+        <path d="M8.5 9h7M8.5 13h7M8.5 17h4" />
+      </symbol>
+      <symbol id="pl-px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="9.5" />
+        <polyline points="9 8.5 13 12 9 15.5" />
+        <polyline points="13 8.5 17 12 13 15.5" />
+      </symbol>
+      <symbol id="pl-rp" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+        <path d="M5 7h14M5 12h14M5 17h14" />
+      </symbol>
+      <symbol id="pl-am" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+        <polygon points="12 3 20.5 7.5 20.5 16.5 12 21 3.5 16.5 3.5 7.5" />
+        <polyline points="8.5 12.5 11 15 15.5 9.5" />
+      </symbol>
+      <symbol id="pl-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+        <line x1="6.5" y1="16" x2="9.5" y2="8" />
+        <line x1="12.5" y1="16" x2="15.5" y2="8" />
+        <circle cx="18.5" cy="15.5" r="1.4" fill="currentColor" stroke="none" />
+      </symbol>
       <symbol id="i-building" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"
         stroke-linecap="round" stroke-linejoin="round">
         <path
@@ -474,25 +556,6 @@
   <!-- Scroll Progress Indicator -->
   <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
 
-  <!-- Brief Skippable Once-Per-Session Intro Overlay (<1.1s) -->
-  <div class="intro-overlay" id="intro-overlay" role="dialog" aria-modal="true"
-    aria-label="MGCASA Advisory introduction">
-    <div class="intro-stage">
-      <svg class="intro-monogram" viewBox="0 0 120 84" width="120" height="84" fill="none" aria-hidden="true">
-        <path class="intro-stroke" d="M12 68 L12 18 L48 48 L104 12" pathLength="100" />
-        <polyline class="intro-stroke intro-stroke--delay" points="92 10 106 11 102 25" pathLength="100" />
-        <line class="intro-stroke intro-stroke--bars" x1="58" y1="68" x2="58" y2="48" pathLength="100" />
-        <line class="intro-stroke intro-stroke--bars" x1="76" y1="68" x2="76" y2="38" pathLength="100" />
-        <line class="intro-stroke intro-stroke--bars" x1="94" y1="68" x2="94" y2="28" pathLength="100" />
-      </svg>
-      <div class="intro-wordmark">
-        <span class="intro-name">MGCASA</span>
-        <span class="intro-sub">ADVISORY LLP</span>
-      </div>
-    </div>
-    <button type="button" class="intro-skip" id="intro-skip">Skip intro</button>
-  </div>
-
   <!-- Skip Navigation Link -->
   <a href="#main-content" class="skip-link">Skip to main content</a>
 
@@ -537,17 +600,20 @@
       <nav aria-label="Primary navigation">
         <ul class="nav-links" id="nav-menu">
           <li class="nav-drawer-head">
-            <span class="nav-drawer-title">Navigation</span>
+            <span class="nav-drawer-title">Explore MGCASA</span>
             <button type="button" class="nav-close-btn" id="nav-close" aria-label="Close navigation menu">
               <svg class="icon" aria-hidden="true">
                 <use href="#i-close" />
               </svg>
             </button>
           </li>
-          <li><a href="#about" data-spy="about">About</a></li>
-          <li><a href="#pillars" data-spy="pillars">Desks</a></li>
+          <li class="mobile-nav-label" aria-hidden="true">How we can help</li>
           <li><a href="#services" data-spy="services">Services</a></li>
-          <li><a href="#workflow" data-spy="workflow">Process</a></li>
+          <li><a href="#pillars" data-spy="pillars">Practice Desks</a></li>
+          <li class="mobile-only-link"><a href="#industries" data-spy="industries">Industries</a></li>
+          <li class="mobile-nav-label" aria-hidden="true">Working with us</li>
+          <li><a href="#about" data-spy="about">About</a></li>
+          <li><a href="#workflow" data-spy="workflow">How We Work</a></li>
           <li><a href="#faqs" data-spy="faqs">FAQs</a></li>
           <li class="nav-dropdown">
             <button type="button" class="nav-dropdown-btn" aria-expanded="false" aria-controls="nav-more-menu">
@@ -560,15 +626,12 @@
               <li><a href="#industries" data-spy="industries">Industries</a></li>
               <li><a href="#stack" data-spy="stack">Platforms</a></li>
               <li><a href="#why-us" data-spy="why-us">Why MGCASA</a></li>
-              <li><a href="#testimonials" data-spy="testimonials">Client Notes</a></li>
             </ul>
           </li>
-          <li class="mobile-only-link"><a href="#industries">Industries</a></li>
-          <li class="mobile-only-link"><a href="#stack">Platforms</a></li>
-          <li class="mobile-only-link"><a href="#why-us">Why MGCASA</a></li>
-          <li class="mobile-only-link"><a href="#testimonials">Client Notes</a></li>
+          <li class="mobile-only-link"><a href="#stack" data-spy="stack">Platforms</a></li>
+          <li class="mobile-only-link"><a href="#why-us" data-spy="why-us">Why MGCASA</a></li>
           <li class="mobile-only-link mobile-only-cta">
-            <a href="#contact" class="btn btn-primary btn-block">Schedule Consultation</a>
+            <a href="#consultation" class="btn btn-primary btn-block">Request a Consultation</a>
           </li>
         </ul>
       </nav>
@@ -626,29 +689,30 @@
             </h1>
 
             <p class="hero-subtitle hero-stagger">
-              Cross-border outsourced F&amp;A for global firms alongside Indian GST, Direct Tax &amp; MCA compliance.
+              Outsourced accounting for global firms. Tax and compliance for Indian businesses.
             </p>
 
             <div class="hero-cta-group hero-stagger">
-              <a href="#contact" class="btn btn-primary magnetic-target">
-                <span>Request Consultation</span>
+              <a href="#consultation" class="btn btn-primary magnetic-target">
+                <span>Request a Consultation</span>
                 <svg class="icon" aria-hidden="true">
                   <use href="#i-arrow-right" />
                 </svg>
               </a>
-              <a href="#pillars" class="btn btn-secondary">Explore Service Desks</a>
+              <a href="#services" class="btn btn-secondary">Explore Services</a>
             </div>
 
             <!-- Interactive Hero Desk Router Pill -->
             <div class="hero-cadence-bar hero-stagger" aria-label="Operating cadence focus">
               <div class="cadence-tabs" role="tablist" aria-label="Focus desk preview">
-                <button type="button" class="cadence-tab active" role="tab" aria-selected="true"
+                <button type="button" class="cadence-tab active" role="tab" aria-selected="true" aria-controls="cadence-readout" id="cadence-global"
                   data-cadence="global">Global Close</button>
-                <button type="button" class="cadence-tab" role="tab" aria-selected="false" data-cadence="india">India
+                <button type="button" class="cadence-tab" role="tab" aria-selected="false" aria-controls="cadence-readout" id="cadence-india"
+                  tabindex="-1" data-cadence="india">India
                   Tax &amp; MCA</button>
               </div>
-              <div class="cadence-readout" id="cadence-readout">
-                Month-end close, AP/AR &amp; multi-currency reconciliations for US, UK, CA &amp; AU books.
+              <div class="cadence-readout" id="cadence-readout" role="tabpanel" aria-labelledby="cadence-global" tabindex="0">
+                Month-end close, invoices and multi-currency reconciliations for global firms.
               </div>
             </div>
 
@@ -663,13 +727,33 @@
           </div>
 
           <div class="hero-visual">
-            <div class="hero-visual-stage tilt-card">
-              <img src="assets/finance-dashboard.svg" class="theme-img--dark"
-                alt="Illustration of a connected MGCASA finance workspace showing reconciled books, close schedules and trend metrics."
+            <div class="hero-visual-stage" data-desk="global">
+              <img src="assets/finance-dashboard.svg?v=20261208-1" class="theme-img--dark"
+                alt="Illustrative finance dashboard, not actual client data."
                 width="760" height="620" fetchpriority="high" decoding="async" />
-              <img src="assets/finance-dashboard-light.svg" class="theme-img--light"
-                alt="Illustration of a connected MGCASA finance workspace showing reconciled books, close schedules and trend metrics."
+              <img src="assets/finance-dashboard-light.svg?v=20261208-1" class="theme-img--light"
+                alt="Illustrative finance dashboard, not actual client data."
                 width="760" height="620" fetchpriority="high" decoding="async" />
+              <svg class="dashboard-chart" viewBox="0 0 760 620" aria-hidden="true">
+                <defs>
+                  <linearGradient id="hero-chart-fill" x2="0" y2="1">
+                    <stop stop-color="currentColor" stop-opacity=".22" />
+                    <stop offset="1" stop-color="currentColor" stop-opacity="0" />
+                  </linearGradient>
+                </defs>
+                <g class="dashboard-chart-desk dashboard-chart-global">
+                  <text x="282" y="181" class="dashboard-chart-title">Month-End Close &amp; Reconciliation</text>
+                  <text x="282" y="201" class="dashboard-chart-subtitle">Ledgers, reconciliations and monthly reporting</text>
+                  <path class="dashboard-area" d="M286 346 C332 340 356 312 404 302 C450 292 478 260 526 244 C568 230 600 218 634 210 V364 H286 Z" />
+                  <path class="dashboard-line" pathLength="1" d="M286 346 C332 340 356 312 404 302 C450 292 478 260 526 244 C568 230 600 218 634 210" />
+                </g>
+                <g class="dashboard-chart-desk dashboard-chart-india">
+                  <text x="282" y="181" class="dashboard-chart-title">Indian Tax &amp; Compliance</text>
+                  <text x="282" y="201" class="dashboard-chart-subtitle">GST, direct tax and MCA filing checkpoints</text>
+                  <path class="dashboard-area" d="M286 348 H346 V316 H428 V283 H510 V249 H592 V222 H634 V364 H286 Z" />
+                  <path class="dashboard-line" pathLength="1" d="M286 348 H346 V316 H428 V283 H510 V249 H592 V222 H634" />
+                </g>
+              </svg>
             </div>
           </div>
         </div>
@@ -764,7 +848,7 @@
               <div class="selector-result-kicker">Recommended Practice Desk</div>
               <div class="selector-result-title" id="selector-desk-label">International Outsourced Accounting &mdash; Bookkeeping &amp; Reconciliation</div>
             </div>
-            <a href="#contact" class="btn btn-primary audience-route" id="selector-route-btn"
+            <a href="#consultation" class="btn btn-primary audience-route" id="selector-route-btn"
               data-desk="International Outsourced Accounting"
               data-service="Bookkeeping & Reconciliation">
               <span>Pre-fill Consultation Form</span>
@@ -975,7 +1059,7 @@
                   </svg></span>Month-End &amp; Year-End Closing</li>
             </ul>
 
-            <a href="#contact" class="btn btn-primary btn-block audience-route"
+            <a href="#consultation" class="btn btn-primary btn-block audience-route"
               data-desk="International Outsourced Accounting" data-service="Bookkeeping & Reconciliation">
               <span>Enquire for Global Outsourcing</span>
               <svg class="icon" aria-hidden="true">
@@ -1036,7 +1120,7 @@
                   </svg></span>MCA / ROC Filings &amp; Annual Accounts</li>
             </ul>
 
-            <a href="#contact" class="btn btn-primary btn-block audience-route"
+            <a href="#consultation" class="btn btn-primary btn-block audience-route"
               data-desk="Indian Accounting & Tax Compliance" data-service="GST Advisory & Compliance">
               <span>Enquire for Indian Tax Desk</span>
               <svg class="icon" aria-hidden="true">
@@ -1055,17 +1139,17 @@
           <div class="kicker-badge"><span class="pulse-dot" aria-hidden="true"></span> Core Advisory Disciplines</div>
           <h2 class="section-title">Specialized Services<br /><span class="gold-text">Built for Scale</span></h2>
           <p class="section-desc">
-            10 focused finance and compliance disciplines engineered for clarity and control.
+            Explore accounting, tax and compliance support, or select a service to start an enquiry.
           </p>
         </div>
 
         <div class="services-grid">
           <div class="service-card spotlight-surface">
             <div class="service-num">01</div>
-            <h4 class="service-name">Audit &amp; Assurance Support</h4>
+            <h3 class="service-name">Audit &amp; Assurance Support</h3>
             <p class="service-body">Internal control diagnostics, audit workpapers, and statutory readiness.</p>
             <div class="service-footer">
-              <a href="#contact" class="service-link audience-route" data-desk="Indian Accounting & Tax Compliance"
+              <a href="#consultation" class="service-link audience-route" data-desk="Indian Accounting & Tax Compliance"
                 data-service="Audit & Assurance Support">
                 <span>Request Consultation</span><svg class="icon icon-xs" aria-hidden="true">
                   <use href="#i-chevron-right" />
@@ -1076,10 +1160,10 @@
 
           <div class="service-card spotlight-surface">
             <div class="service-num">02</div>
-            <h4 class="service-name">Direct Taxation &amp; Income Tax</h4>
+            <h3 class="service-name">Direct Taxation &amp; Income Tax</h3>
             <p class="service-body">Corporate &amp; individual tax planning, advance tax, and assessments.</p>
             <div class="service-footer">
-              <a href="#contact" class="service-link audience-route" data-desk="Indian Accounting & Tax Compliance"
+              <a href="#consultation" class="service-link audience-route" data-desk="Indian Accounting & Tax Compliance"
                 data-service="Direct Tax & Income Tax">
                 <span>Request Consultation</span><svg class="icon icon-xs" aria-hidden="true">
                   <use href="#i-chevron-right" />
@@ -1090,10 +1174,10 @@
 
           <div class="service-card spotlight-surface">
             <div class="service-num">03</div>
-            <h4 class="service-name">GST Advisory &amp; Compliance</h4>
+            <h3 class="service-name">GST Advisory &amp; Compliance</h3>
             <p class="service-body">Monthly GSTR-1/3B returns, GSTR-9/9C audits, and ITC reconciliation.</p>
             <div class="service-footer">
-              <a href="#contact" class="service-link audience-route" data-desk="Indian Accounting & Tax Compliance"
+              <a href="#consultation" class="service-link audience-route" data-desk="Indian Accounting & Tax Compliance"
                 data-service="GST Advisory & Compliance">
                 <span>Request Consultation</span><svg class="icon icon-xs" aria-hidden="true">
                   <use href="#i-chevron-right" />
@@ -1104,10 +1188,10 @@
 
           <div class="service-card spotlight-surface">
             <div class="service-num">04</div>
-            <h4 class="service-name">Accounting &amp; Financial Reporting</h4>
+            <h3 class="service-name">Accounting &amp; Financial Reporting</h3>
             <p class="service-body">Ledger maintenance, month-end close, and GAAP/IndAS financial statements.</p>
             <div class="service-footer">
-              <a href="#contact" class="service-link audience-route" data-desk="International Outsourced Accounting"
+              <a href="#consultation" class="service-link audience-route" data-desk="International Outsourced Accounting"
                 data-service="Bookkeeping & Reconciliation">
                 <span>Request Consultation</span><svg class="icon icon-xs" aria-hidden="true">
                   <use href="#i-chevron-right" />
@@ -1118,10 +1202,10 @@
 
           <div class="service-card spotlight-surface">
             <div class="service-num">05</div>
-            <h4 class="service-name">Internal Audit &amp; Risk Advisory</h4>
+            <h3 class="service-name">Internal Audit &amp; Risk Advisory</h3>
             <p class="service-body">Process reviews, IFC control testing, and operational risk checks.</p>
             <div class="service-footer">
-              <a href="#contact" class="service-link audience-route" data-desk="Indian Accounting & Tax Compliance"
+              <a href="#consultation" class="service-link audience-route" data-desk="Indian Accounting & Tax Compliance"
                 data-service="Internal Audit & Risk Advisory">
                 <span>Request Consultation</span><svg class="icon icon-xs" aria-hidden="true">
                   <use href="#i-chevron-right" />
@@ -1132,10 +1216,10 @@
 
           <div class="service-card spotlight-surface">
             <div class="service-num">06</div>
-            <h4 class="service-name">Corporate &amp; LLP Compliance</h4>
+            <h3 class="service-name">Corporate &amp; LLP Compliance</h3>
             <p class="service-body">ROC filings, secretarial governance, resolutions, and Companies Act compliance.</p>
             <div class="service-footer">
-              <a href="#contact" class="service-link audience-route" data-desk="Indian Accounting & Tax Compliance"
+              <a href="#consultation" class="service-link audience-route" data-desk="Indian Accounting & Tax Compliance"
                 data-service="Corporate / LLP Secretarial">
                 <span>Request Consultation</span><svg class="icon icon-xs" aria-hidden="true">
                   <use href="#i-chevron-right" />
@@ -1146,10 +1230,10 @@
 
           <div class="service-card spotlight-surface">
             <div class="service-num">07</div>
-            <h4 class="service-name">Financial Planning &amp; Advisory</h4>
+            <h3 class="service-name">Financial Planning &amp; Advisory</h3>
             <p class="service-body">Cash flow modeling, working capital forecasts, and capital budgeting.</p>
             <div class="service-footer">
-              <a href="#contact" class="service-link audience-route" data-desk="International Outsourced Accounting"
+              <a href="#consultation" class="service-link audience-route" data-desk="International Outsourced Accounting"
                 data-service="Virtual CFO / MIS Reporting">
                 <span>Request Consultation</span><svg class="icon icon-xs" aria-hidden="true">
                   <use href="#i-chevron-right" />
@@ -1160,10 +1244,10 @@
 
           <div class="service-card spotlight-surface">
             <div class="service-num">08</div>
-            <h4 class="service-name">Management Reporting &amp; MIS</h4>
+            <h3 class="service-name">Management Reporting &amp; MIS</h3>
             <p class="service-body">Executive KPIs, unit economics, and board-ready monthly packs.</p>
             <div class="service-footer">
-              <a href="#contact" class="service-link audience-route" data-desk="International Outsourced Accounting"
+              <a href="#consultation" class="service-link audience-route" data-desk="International Outsourced Accounting"
                 data-service="Virtual CFO / MIS Reporting">
                 <span>Request Consultation</span><svg class="icon icon-xs" aria-hidden="true">
                   <use href="#i-chevron-right" />
@@ -1174,10 +1258,10 @@
 
           <div class="service-card spotlight-surface">
             <div class="service-num">09</div>
-            <h4 class="service-name">Startup &amp; MSME Advisory</h4>
+            <h3 class="service-name">Startup &amp; MSME Advisory</h3>
             <p class="service-body">Entity structuring, DPIIT registration, and founder compliance setup.</p>
             <div class="service-footer">
-              <a href="#contact" class="service-link audience-route" data-desk="Indian Accounting & Tax Compliance"
+              <a href="#consultation" class="service-link audience-route" data-desk="Indian Accounting & Tax Compliance"
                 data-service="Startup & MSME Advisory">
                 <span>Request Consultation</span><svg class="icon icon-xs" aria-hidden="true">
                   <use href="#i-chevron-right" />
@@ -1188,10 +1272,10 @@
 
           <div class="service-card service-card--wide spotlight-surface">
             <div class="service-num">10</div>
-            <h4 class="service-name">Business Process &amp; Financial Consultancy</h4>
+            <h3 class="service-name">Business Process &amp; Financial Consultancy</h3>
             <p class="service-body">SOP architecture, cloud software migration, and virtual CFO leadership.</p>
             <div class="service-footer">
-              <a href="#contact" class="service-link audience-route" data-desk="International Outsourced Accounting"
+              <a href="#consultation" class="service-link audience-route" data-desk="International Outsourced Accounting"
                 data-service="Virtual CFO / MIS Reporting">
                 <span>Request Consultation</span><svg class="icon icon-xs" aria-hidden="true">
                   <use href="#i-chevron-right" />
@@ -1269,7 +1353,7 @@
               <svg class="icon icon-xs" aria-hidden="true">
                 <use href="#i-calc" />
               </svg>
-              <span>Accounting &amp; ERP</span>
+              <span>Accounting</span>
             </button>
             <button type="button" class="tech-tab-btn" role="tab" aria-selected="false" aria-controls="tab-tax"
               id="btn-tab-tax" data-tab="tax">
@@ -1283,116 +1367,157 @@
               <svg class="icon icon-xs" aria-hidden="true">
                 <use href="#i-bolt" />
               </svg>
-              <span>Support &amp; Workflow</span>
+              <span>Workflow</span>
             </button>
           </div>
         </div>
 
-        <!-- Tab 1: Accounting & ERP (9 Platforms) -->
+        <!-- Tab 1: Accounting & ERP (9 Standalone Vector Logo Lockups) -->
         <div class="tech-panel active" id="tab-accounting" role="tabpanel" aria-labelledby="btn-tab-accounting">
           <div class="platforms-grid">
-            <div class="platform-card spotlight-surface">
-              <div class="platform-mark"><span class="pm-glyph">qb</span><span class="pm-name">QuickBooks</span></div>
-              <span class="platform-badge">Accounting</span>
+            <div class="platform-card platform-logo-tile spotlight-surface">
+              <svg class="platform-svg-lockup" viewBox="0 0 184 44" role="img" aria-label="QuickBooks">
+                <g class="pl-emblem" transform="translate(8 9)"><use href="#pl-qb" width="26" height="26" /></g>
+                <text x="44" y="28" class="pl-wordmark" font-size="17" font-weight="700" letter-spacing="-0.3">quickbooks</text>
+              </svg>
             </div>
-            <div class="platform-card spotlight-surface">
-              <div class="platform-mark"><span class="pm-glyph">xo</span><span class="pm-name">Xero</span></div>
-              <span class="platform-badge">Accounting</span>
+            <div class="platform-card platform-logo-tile spotlight-surface">
+              <svg class="platform-svg-lockup" viewBox="0 0 140 44" role="img" aria-label="Xero">
+                <g class="pl-emblem" transform="translate(14 9)"><use href="#pl-xo" width="26" height="26" /></g>
+                <text x="50" y="28" class="pl-wordmark" font-size="20" font-weight="800" letter-spacing="-0.5">xero</text>
+              </svg>
             </div>
-            <div class="platform-card spotlight-surface">
-              <div class="platform-mark"><span class="pm-glyph">NS</span><span class="pm-name">Oracle NetSuite</span>
-              </div>
-              <span class="platform-badge">ERP</span>
+            <div class="platform-card platform-logo-tile spotlight-surface">
+              <svg class="platform-svg-lockup" viewBox="0 0 184 44" role="img" aria-label="Oracle NetSuite">
+                <g class="pl-emblem" transform="translate(12 9)"><use href="#pl-ns" width="26" height="26" /></g>
+                <text x="48" y="27" class="pl-wordmark" font-size="15.5" font-weight="800" letter-spacing="1.2">NETSUITE</text>
+              </svg>
             </div>
-            <div class="platform-card spotlight-surface">
-              <div class="platform-mark"><span class="pm-glyph">sg</span><span class="pm-name">Sage</span></div>
-              <span class="platform-badge">Accounting</span>
+            <div class="platform-card platform-logo-tile spotlight-surface">
+              <svg class="platform-svg-lockup" viewBox="0 0 132 44" role="img" aria-label="Sage">
+                <g class="pl-emblem" transform="translate(14 9)"><use href="#pl-sg" width="26" height="26" /></g>
+                <text x="46" y="28" class="pl-wordmark" font-size="21" font-weight="800" letter-spacing="-0.6">sage</text>
+              </svg>
             </div>
-            <div class="platform-card spotlight-surface">
-              <div class="platform-mark"><span class="pm-glyph">TP</span><span class="pm-name">Tally Prime</span></div>
-              <span class="platform-badge">Accounting</span>
+            <div class="platform-card platform-logo-tile spotlight-surface">
+              <svg class="platform-svg-lockup" viewBox="0 0 180 44" role="img" aria-label="Tally Prime">
+                <g class="pl-emblem" transform="translate(12 9)"><use href="#pl-tp" width="26" height="26" /></g>
+                <text x="46" y="28" class="pl-wordmark" font-size="17" font-weight="800" letter-spacing="-0.3">Tally<tspan class="pl-accent">Prime</tspan></text>
+              </svg>
             </div>
-            <div class="platform-card spotlight-surface">
-              <div class="platform-mark"><span class="pm-glyph">ZB</span><span class="pm-name">Zoho Books</span></div>
-              <span class="platform-badge">Accounting</span>
+            <div class="platform-card platform-logo-tile spotlight-surface">
+              <svg class="platform-svg-lockup" viewBox="0 0 184 44" role="img" aria-label="Zoho Books">
+                <g class="pl-emblem" transform="translate(10 9)"><use href="#pl-zb" width="26" height="26" /></g>
+                <text x="44" y="27" class="pl-wordmark" font-size="16" font-weight="800" letter-spacing="0.4">ZOHO <tspan font-weight="600" class="pl-accent">Books</tspan></text>
+              </svg>
             </div>
-            <div class="platform-card spotlight-surface">
-              <div class="platform-mark"><span class="pm-glyph">my</span><span class="pm-name">MYOB</span></div>
-              <span class="platform-badge">Accounting</span>
+            <div class="platform-card platform-logo-tile spotlight-surface">
+              <svg class="platform-svg-lockup" viewBox="0 0 144 44" role="img" aria-label="MYOB">
+                <g class="pl-emblem" transform="translate(12 9)"><use href="#pl-my" width="26" height="26" /></g>
+                <text x="48" y="28" class="pl-wordmark" font-size="20" font-weight="800" letter-spacing="-0.5">myob</text>
+              </svg>
             </div>
-            <div class="platform-card spotlight-surface">
-              <div class="platform-mark"><span class="pm-glyph">fb</span><span class="pm-name">FreshBooks</span></div>
-              <span class="platform-badge">Accounting</span>
+            <div class="platform-card platform-logo-tile spotlight-surface">
+              <svg class="platform-svg-lockup" viewBox="0 0 180 44" role="img" aria-label="FreshBooks">
+                <g class="pl-emblem" transform="translate(10 9)"><use href="#pl-fb" width="26" height="26" /></g>
+                <text x="44" y="28" class="pl-wordmark" font-size="17" font-weight="700" letter-spacing="-0.3">freshbooks</text>
+              </svg>
             </div>
-            <div class="platform-card spotlight-surface">
-              <div class="platform-mark"><span class="pm-glyph">D3</span><span class="pm-name">Dynamics 365</span></div>
-              <span class="platform-badge">ERP</span>
+            <div class="platform-card platform-logo-tile spotlight-surface">
+              <svg class="platform-svg-lockup" viewBox="0 0 190 44" role="img" aria-label="Dynamics 365">
+                <g class="pl-emblem" transform="translate(8 9)"><use href="#pl-d3" width="26" height="26" /></g>
+                <text x="42" y="27" class="pl-wordmark" font-size="15.5" font-weight="700">Dynamics 365</text>
+              </svg>
             </div>
           </div>
         </div>
 
-        <!-- Tab 2: Tax Platforms (6 Platforms) -->
+        <!-- Tab 2: Tax Platforms (6 Standalone Vector Logo Lockups) -->
         <div class="tech-panel" id="tab-tax" role="tabpanel" aria-labelledby="btn-tab-tax" hidden>
           <div class="platforms-grid">
-            <div class="platform-card spotlight-surface">
-              <div class="platform-mark"><span class="pm-glyph">CX</span><span class="pm-name">CCH Axcess</span></div>
-              <span class="platform-badge">Tax</span>
+            <div class="platform-card platform-logo-tile spotlight-surface">
+              <svg class="platform-svg-lockup" viewBox="0 0 184 44" role="img" aria-label="CCH Axcess">
+                <g class="pl-emblem" transform="translate(12 9)"><use href="#pl-cx" width="26" height="26" /></g>
+                <text x="46" y="27" class="pl-wordmark" font-size="16" font-weight="700">CCH Axcess</text>
+              </svg>
             </div>
-            <div class="platform-card spotlight-surface">
-              <div class="platform-mark"><span class="pm-glyph">UT</span><span class="pm-name">UltraTax CS</span></div>
-              <span class="platform-badge">Tax</span>
+            <div class="platform-card platform-logo-tile spotlight-surface">
+              <svg class="platform-svg-lockup" viewBox="0 0 184 44" role="img" aria-label="UltraTax CS">
+                <g class="pl-emblem" transform="translate(12 9)"><use href="#pl-ut" width="26" height="26" /></g>
+                <text x="46" y="27" class="pl-wordmark" font-size="16" font-weight="700">UltraTax <tspan class="pl-accent">CS</tspan></text>
+              </svg>
             </div>
-            <div class="platform-card spotlight-surface">
-              <div class="platform-mark"><span class="pm-glyph">DT</span><span class="pm-name">Drake Tax</span></div>
-              <span class="platform-badge">Tax</span>
+            <div class="platform-card platform-logo-tile spotlight-surface">
+              <svg class="platform-svg-lockup" viewBox="0 0 176 44" role="img" aria-label="Drake Tax">
+                <g class="pl-emblem" transform="translate(14 9)"><use href="#pl-dt" width="26" height="26" /></g>
+                <text x="48" y="27" class="pl-wordmark" font-size="16.5" font-weight="800">Drake<tspan class="pl-accent">Tax</tspan></text>
+              </svg>
             </div>
-            <div class="platform-card spotlight-surface">
-              <div class="platform-mark"><span class="pm-glyph">LC</span><span class="pm-name">Intuit Lacerte</span>
-              </div>
-              <span class="platform-badge">Tax</span>
+            <div class="platform-card platform-logo-tile spotlight-surface">
+              <svg class="platform-svg-lockup" viewBox="0 0 184 44" role="img" aria-label="Intuit Lacerte">
+                <g class="pl-emblem" transform="translate(12 9)"><use href="#pl-lc" width="26" height="26" /></g>
+                <text x="46" y="27" class="pl-wordmark" font-size="16.5" font-weight="700">lacerte</text>
+              </svg>
             </div>
-            <div class="platform-card spotlight-surface">
-              <div class="platform-mark"><span class="pm-glyph">GS</span><span class="pm-name">GST Portal</span></div>
-              <span class="platform-badge">Tax</span>
+            <div class="platform-card platform-logo-tile spotlight-surface">
+              <svg class="platform-svg-lockup" viewBox="0 0 180 44" role="img" aria-label="GST Portal">
+                <g class="pl-emblem" transform="translate(14 9)"><use href="#pl-gs" width="26" height="26" /></g>
+                <text x="48" y="27" class="pl-wordmark" font-size="16" font-weight="700">GST Portal</text>
+              </svg>
             </div>
-            <div class="platform-card spotlight-surface">
-              <div class="platform-mark"><span class="pm-glyph">TR</span><span class="pm-name">TRACES / TDS</span></div>
-              <span class="platform-badge">Tax</span>
+            <div class="platform-card platform-logo-tile spotlight-surface">
+              <svg class="platform-svg-lockup" viewBox="0 0 180 44" role="img" aria-label="TRACES TDS">
+                <g class="pl-emblem" transform="translate(12 9)"><use href="#pl-tr" width="26" height="26" /></g>
+                <text x="46" y="27" class="pl-wordmark" font-size="16" font-weight="800" letter-spacing="0.6">TRACES</text>
+              </svg>
             </div>
           </div>
         </div>
 
-        <!-- Tab 3: Support & Workflow (7 Platforms) -->
+        <!-- Tab 3: Support & Workflow (7 Standalone Vector Logo Lockups) -->
         <div class="tech-panel" id="tab-workflow" role="tabpanel" aria-labelledby="btn-tab-workflow" hidden>
           <div class="platforms-grid">
-            <div class="platform-card spotlight-surface">
-              <div class="platform-mark"><span class="pm-glyph">BL</span><span class="pm-name">BILL (Bill.com)</span>
-              </div>
-              <span class="platform-badge">AP / AR</span>
+            <div class="platform-card platform-logo-tile spotlight-surface">
+              <svg class="platform-svg-lockup" viewBox="0 0 160 44" role="img" aria-label="BILL Bill.com">
+                <g class="pl-emblem" transform="translate(14 9)"><use href="#pl-bl" width="26" height="26" /></g>
+                <text x="48" y="28" class="pl-wordmark" font-size="18.5" font-weight="800" letter-spacing="-0.4">bill<tspan class="pl-accent">.com</tspan></text>
+              </svg>
             </div>
-            <div class="platform-card spotlight-surface">
-              <div class="platform-mark"><span class="pm-glyph">gs</span><span class="pm-name">Gusto</span></div>
-              <span class="platform-badge">Payroll</span>
+            <div class="platform-card platform-logo-tile spotlight-surface">
+              <svg class="platform-svg-lockup" viewBox="0 0 152 44" role="img" aria-label="Gusto">
+                <g class="pl-emblem" transform="translate(16 9)"><use href="#pl-gu" width="26" height="26" /></g>
+                <text x="50" y="28" class="pl-wordmark" font-size="19.5" font-weight="800" letter-spacing="-0.5">gusto</text>
+              </svg>
             </div>
-            <div class="platform-card spotlight-surface">
-              <div class="platform-mark"><span class="pm-glyph">hd</span><span class="pm-name">Hubdoc</span></div>
-              <span class="platform-badge">OCR Docs</span>
+            <div class="platform-card platform-logo-tile spotlight-surface">
+              <svg class="platform-svg-lockup" viewBox="0 0 164 44" role="img" aria-label="Hubdoc">
+                <g class="pl-emblem" transform="translate(14 9)"><use href="#pl-hd" width="26" height="26" /></g>
+                <text x="48" y="27" class="pl-wordmark" font-size="17.5" font-weight="700">hubdoc</text>
+              </svg>
             </div>
-            <div class="platform-card spotlight-surface">
-              <div class="platform-mark"><span class="pm-glyph">PX</span><span class="pm-name">Paychex</span></div>
-              <span class="platform-badge">Workforce</span>
+            <div class="platform-card platform-logo-tile spotlight-surface">
+              <svg class="platform-svg-lockup" viewBox="0 0 176 44" role="img" aria-label="Paychex">
+                <g class="pl-emblem" transform="translate(12 9)"><use href="#pl-px" width="26" height="26" /></g>
+                <text x="46" y="27" class="pl-wordmark" font-size="16.5" font-weight="800" letter-spacing="0.8">PAYCHEX</text>
+              </svg>
             </div>
-            <div class="platform-card spotlight-surface">
-              <div class="platform-mark"><span class="pm-glyph">RP</span><span class="pm-name">Rippling</span></div>
-              <span class="platform-badge">HR &amp; Pay</span>
+            <div class="platform-card platform-logo-tile spotlight-surface">
+              <svg class="platform-svg-lockup" viewBox="0 0 176 44" role="img" aria-label="Rippling">
+                <g class="pl-emblem" transform="translate(12 9)"><use href="#pl-rp" width="26" height="26" /></g>
+                <text x="46" y="27" class="pl-wordmark" font-size="16" font-weight="900" letter-spacing="1.4">RIPPLING</text>
+              </svg>
             </div>
-            <div class="platform-card spotlight-surface">
-              <div class="platform-mark"><span class="pm-glyph">AM</span><span class="pm-name">ApprovalMax</span></div>
-              <span class="platform-badge">Controls</span>
+            <div class="platform-card platform-logo-tile spotlight-surface">
+              <svg class="platform-svg-lockup" viewBox="0 0 188 44" role="img" aria-label="ApprovalMax">
+                <g class="pl-emblem" transform="translate(10 9)"><use href="#pl-am" width="26" height="26" /></g>
+                <text x="44" y="27" class="pl-wordmark" font-size="15.5" font-weight="700">ApprovalMax</text>
+              </svg>
             </div>
-            <div class="platform-card spotlight-surface">
-              <div class="platform-mark"><span class="pm-glyph">md</span><span class="pm-name">monday.com</span></div>
-              <span class="platform-badge">Workflow</span>
+            <div class="platform-card platform-logo-tile spotlight-surface">
+              <svg class="platform-svg-lockup" viewBox="0 0 188 44" role="img" aria-label="monday.com">
+                <g class="pl-emblem" transform="translate(10 9)"><use href="#pl-md" width="26" height="26" /></g>
+                <text x="44" y="27" class="pl-wordmark" font-size="16" font-weight="700">monday<tspan class="pl-accent">.com</tspan></text>
+              </svg>
             </div>
           </div>
         </div>
@@ -1420,8 +1545,7 @@
             <span class="workflow-connector-fill" id="workflow-connector-fill"></span>
           </div>
 
-          <div class="workflow-grid" id="workflow-carousel" tabindex="0" role="region"
-            aria-label="Four-step engagement workflow">
+          <div class="workflow-grid" aria-label="Four-step engagement workflow">
             <article class="workflow-card spotlight-surface">
               <div class="workflow-step">01</div>
               <h4 class="workflow-title">Discovery &amp; Diagnostic</h4>
@@ -1449,29 +1573,6 @@
           </div>
         </div>
 
-        <!-- Mobile Snap-Scroll Carousel Dots + Controls -->
-        <div class="workflow-pagination" aria-label="Engagement steps navigation">
-          <button type="button" class="carousel-nav-btn carousel-prev" aria-label="Previous step">
-            <svg class="icon icon-xs" aria-hidden="true">
-              <use href="#i-chevron-left" />
-            </svg>
-          </button>
-          <div class="carousel-dots" role="group" aria-label="Select onboarding step">
-            <button type="button" class="carousel-dot active" data-step="0"
-              aria-label="Step 1: Discovery and Diagnostic" aria-pressed="true"></button>
-            <button type="button" class="carousel-dot" data-step="1" aria-label="Step 2: SLA and Scope Alignment"
-              aria-pressed="false"></button>
-            <button type="button" class="carousel-dot" data-step="2" aria-label="Step 3: Cloud Integration"
-              aria-pressed="false"></button>
-            <button type="button" class="carousel-dot" data-step="3" aria-label="Step 4: Continuous Execution"
-              aria-pressed="false"></button>
-          </div>
-          <button type="button" class="carousel-nav-btn carousel-next" aria-label="Next step">
-            <svg class="icon icon-xs" aria-hidden="true">
-              <use href="#i-chevron-right" />
-            </svg>
-          </button>
-        </div>
       </div>
     </section>
 
@@ -1559,7 +1660,7 @@
     </section>
 
     <!-- PLACEHOLDER TESTIMONIALS: REPLACE WITH REAL, CONSENTED CLIENT QUOTES BEFORE PUBLISHING -->
-    <section class="section section--alt testimonials-section" id="testimonials" data-placeholder="true">
+    <section class="section section--alt testimonials-section" id="testimonials" data-placeholder="true" hidden>
       <div class="container">
         <div class="section-header">
           <div class="kicker-badge"><span class="pulse-dot" aria-hidden="true"></span> Client Stories</div>
@@ -1784,10 +1885,9 @@
             </a>
           </div>
 
-          <div class="consultation-form-card spotlight-surface">
-            <h3 class="form-title">Schedule a Consultation</h3>
-            <p class="form-subtitle">Share a little about your requirements and our partner team will follow up
-              directly. Your entered notes stay saved locally until sent.</p>
+          <div class="consultation-form-card spotlight-surface" id="consultation" tabindex="-1" aria-labelledby="consultation-title">
+            <h3 class="form-title" id="consultation-title">Request a Consultation</h3>
+            <p class="form-subtitle">Tell us what you need help with. Fields marked * are required. Your draft stays in this tab until receipt is confirmed.</p>
 
             <form id="consultation-form" novalidate>
               <!-- Honeypot Spam Filter -->
@@ -1802,7 +1902,7 @@
                 <div class="form-group">
                   <label for="client-name">Full Name *</label>
                   <input type="text" id="client-name" name="name" autocomplete="name" class="form-control"
-                    placeholder="John Doe / Rajesh Kumar" required aria-describedby="client-name-error" />
+                    placeholder="Your full name" required aria-describedby="client-name-error" />
                   <span id="client-name-error" class="field-error"></span>
                 </div>
 
@@ -1850,9 +1950,9 @@
                 </div>
 
                 <div class="form-group full-width">
-                  <label for="client-message">Brief Scope &amp; Enquiry Details *</label>
+                  <label for="client-message">What can we help with? *</label>
                   <textarea id="client-message" name="message" class="form-control" rows="4"
-                    placeholder="Briefly describe your business operations, accounting software, or compliance needs..."
+                    placeholder="For example: monthly bookkeeping or help with GST filing"
                     required aria-describedby="client-message-error"></textarea>
                   <span id="client-message-error" class="field-error"></span>
                 </div>
@@ -1956,7 +2056,7 @@
       </svg>
       <span>WhatsApp</span>
     </a>
-    <a href="#contact" class="mab-item mab-item--primary">
+    <a href="#consultation" class="mab-item mab-item--primary">
       <svg class="icon icon-xs" aria-hidden="true">
         <use href="#i-spark" />
       </svg>
@@ -1971,7 +2071,7 @@
     </svg>
   </button>
 
-  <script src="script.js" defer></script>
+  <script src="script.js?v=20261208-3" defer></script>
 </body>
 
 </html>
