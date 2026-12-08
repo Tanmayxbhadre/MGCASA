@@ -1188,42 +1188,77 @@ body.menu-open .nav-actions {
   background: var(--emerald);
 }
 
-/* Jurisdictions Marquee with Uniform Circular Inline SVG Flags */
+/* Country ticker: static by default, animated only with an available pause control. */
 .country-marquee {
-  border-top: 1px solid var(--border-subtle);
-  border-bottom: 1px solid var(--border-subtle);
+  --marquee-gap: clamp(24px, 4vw, 48px);
+  --marquee-speed: 30s;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  border-block: 1px solid var(--border-subtle);
   background: var(--bg-elevated);
-  padding-block: 14px;
+}
+
+.marquee-viewport {
+  min-width: 0;
   overflow: hidden;
-  position: relative;
 }
 
-.marquee-track {
-  display: flex;
-  width: max-content;
-  animation: marquee-scroll 30s linear infinite;
-}
-
-.country-marquee:hover .marquee-track,
-.country-marquee:focus-within .marquee-track {
-  animation-play-state: paused;
-}
-
-@keyframes marquee-scroll {
-  0% {
-    transform: translateX(0);
-  }
-
-  100% {
-    transform: translateX(-50%);
-  }
-}
+.marquee-track { padding: 10px 14px; }
 
 .marquee-group {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: clamp(24px, 4vw, 48px);
-  padding-right: clamp(24px, 4vw, 48px);
+  justify-content: center;
+  gap: 10px var(--marquee-gap);
+}
+
+.marquee-group[aria-hidden="true"],
+.marquee-toggle,
+.marquee-toggle-play { display: none; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .country-marquee[data-marquee-ready] .marquee-track {
+    display: flex;
+    width: max-content;
+    padding: 10px 0;
+    animation: marquee-scroll var(--marquee-speed) linear infinite;
+  }
+
+  .country-marquee[data-marquee-ready] .marquee-group {
+    display: flex;
+    flex: 0 0 auto;
+    flex-wrap: nowrap;
+    justify-content: space-around;
+    min-width: 100vw;
+    padding-inline: calc(var(--marquee-gap) / 2);
+  }
+
+  .country-marquee[data-marquee-ready][data-paused] .marquee-track {
+    animation-play-state: paused;
+  }
+
+  .country-marquee[data-marquee-ready] .marquee-toggle {
+    display: grid;
+    place-items: center;
+    width: 46px;
+    height: 44px;
+    margin: 2px max(3px, env(safe-area-inset-right)) 2px 3px;
+    border: 0;
+    border-left: 1px solid var(--border-subtle);
+    border-radius: 0;
+    background: var(--bg-elevated);
+    color: var(--gold-text);
+    cursor: pointer;
+  }
+
+  .country-marquee[data-paused] .marquee-toggle-pause { display: none; }
+  .country-marquee[data-paused] .marquee-toggle-play { display: block; }
+}
+
+@keyframes marquee-scroll {
+  to { transform: translateX(-50%); }
 }
 
 .country-item {
@@ -2904,54 +2939,52 @@ textarea.form-control {
   color: var(--text-muted);
 }
 
-/* Single Unified Scroll-Aware Mobile Action Bar */
-.mobile-action-bar {
-  display: none;
-}
+/* Compact, edge-aligned mobile contact dock */
+.mobile-action-bar { display: none; }
 
 @media (max-width: 768px) {
+  html { scroll-padding-bottom: calc(62px + env(safe-area-inset-bottom, 0px)); }
+
   .mobile-action-bar {
     position: fixed;
-    left: 12px;
-    right: 12px;
-    bottom: max(10px, env(safe-area-inset-bottom));
+    inset: auto 0 0;
     z-index: 950;
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 8px;
-    padding: 8px;
-    border-radius: var(--radius-pill);
-    background: var(--bg-header);
-    backdrop-filter: blur(14px);
-    -webkit-backdrop-filter: blur(14px);
-    border: 1px solid var(--border-strong);
-    box-shadow: var(--shadow-card);
-    transition: transform 0.28s var(--ease-out), opacity 0.25s ease;
+    grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr) minmax(0, 1fr);
+    gap: 4px;
+    padding: 4px max(8px, env(safe-area-inset-right, 0px))
+      calc(4px + env(safe-area-inset-bottom, 0px)) max(8px, env(safe-area-inset-left, 0px));
+    background: var(--bg-elevated);
+    border-top: 1px solid var(--border-subtle);
+    box-shadow: 0 -4px 18px rgba(0, 0, 0, .14);
+    transition: transform .22s var(--ease-out), visibility .22s;
   }
 
   .mobile-action-bar.is-hidden {
-    transform: translateY(130%);
-    opacity: 0;
+    visibility: hidden;
+    transform: translateY(105%);
     pointer-events: none;
   }
 
   .mab-item {
+    min-width: 0;
     min-height: 44px;
-    border-radius: var(--radius-pill);
+    padding-inline: 3px;
+    border-radius: 8px;
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: 6px;
-    font-size: 0.82rem;
+    gap: 5px;
+    font-size: .8rem;
+    line-height: 1;
     font-weight: 700;
     text-decoration: none;
     color: var(--text-title);
   }
 
-  .mab-item--primary {
-    background: var(--gold-gradient);
-    color: var(--btn-primary-fg);
-  }
+  .mab-item .icon { width: 16px; height: 16px; flex: 0 0 auto; }
+  .mab-item:not(.mab-item--primary):active { background: var(--gold-soft); }
+  .mab-item--primary { background: var(--gold-gradient); color: var(--btn-primary-fg); }
 }
 
 @media (max-width: 768px) {
@@ -3127,9 +3160,7 @@ textarea.form-control {
   .cadence-tab { min-width: 0; min-height: 44px; padding-inline: 8px; white-space: normal; }
   .hero-visual { width: min(100%, 560px); margin-inline: auto; }
   .hero-particles { display: none; }
-  .marquee-track { width: 100%; animation: none; }
-  .marquee-group { justify-content: center; flex-wrap: wrap; width: 100%; padding: 0 16px; gap: 8px 14px; }
-  .marquee-group[aria-hidden="true"] { display: none; }
+  .country-marquee { --marquee-gap: 20px; --marquee-speed: 23s; }
   .country-item { gap: 6px; }
   .country-flag { width: 20px; height: 15px; }
   .country-name { font-size: .75rem; }
@@ -3172,12 +3203,6 @@ textarea.form-control {
   .footer-grid { gap: 18px; }
   .footer-grid > div:first-child, .footer-grid > div:last-child { grid-column: 1 / -1; }
   .footer-col a { min-height: 44px; }
-  .mobile-action-bar {
-    left: max(12px, env(safe-area-inset-left));
-    right: max(12px, env(safe-area-inset-right));
-  }
-  .mab-item { min-width: 0; }
-  .mobile-action-bar.is-hidden { visibility: hidden; }
 }
 
 @media (max-width: 360px) {

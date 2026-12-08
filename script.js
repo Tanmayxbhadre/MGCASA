@@ -11,6 +11,17 @@ document.addEventListener('DOMContentLoaded', () => {
   const yearEl = document.getElementById('footer-year');
   if (yearEl) yearEl.textContent = String(new Date().getFullYear());
 
+  const marquee = document.querySelector('.country-marquee');
+  const marqueeToggle = marquee?.querySelector('.marquee-toggle');
+  if (marquee && marqueeToggle) {
+    marqueeToggle.addEventListener('click', () => {
+      const paused = marquee.toggleAttribute('data-paused');
+      marqueeToggle.setAttribute('aria-label', paused ? 'Resume country scrolling' : 'Pause country scrolling');
+    });
+    marqueeToggle.hidden = false;
+    marquee.setAttribute('data-marquee-ready', '');
+  }
+
   /* ------------------------------------------------------------------------
      2. Theme Toggle with View Transitions API Circular Reveal
      ------------------------------------------------------------------------ */
@@ -192,11 +203,41 @@ document.addEventListener('DOMContentLoaded', () => {
   const contactSection = document.getElementById('contact');
   let contactInView = false;
   let scrollRaf = null;
+  const mobileDockMQ = matchMedia('(max-width: 768px)');
+  let dockHiddenForReading = false;
+  let dockScrollAnchor = Math.max(0, window.scrollY);
+
+  function updateDockScrollState(position) {
+    const y = Math.max(0, position);
+    if (!mobileDockMQ.matches || y < 96) {
+      dockHiddenForReading = false;
+      dockScrollAnchor = y;
+    } else if (dockHiddenForReading) {
+      dockScrollAnchor = Math.max(dockScrollAnchor, y);
+      if (dockScrollAnchor - y >= 24) {
+        dockHiddenForReading = false;
+        dockScrollAnchor = y;
+      }
+    } else {
+      dockScrollAnchor = Math.min(dockScrollAnchor, y);
+      if (y - dockScrollAnchor >= 52) {
+        dockHiddenForReading = true;
+        dockScrollAnchor = y;
+      }
+    }
+  }
+  mobileDockMQ.addEventListener('change', () => {
+    dockHiddenForReading = false;
+    dockScrollAnchor = Math.max(0, window.scrollY);
+    updateMobileBarVisibility();
+  });
+
 
   function updateMobileBarVisibility() {
     if (!mobileBar) return;
     const editing = document.activeElement?.matches('#consultation-form input, #consultation-form select, #consultation-form textarea');
-    const hide = contactInView || menuIsOpen() || editing;
+    const reading = dockHiddenForReading && !mobileBar.contains(document.activeElement);
+    const hide = contactInView || menuIsOpen() || editing || reading;
     mobileBar.classList.toggle('is-hidden', hide);
     mobileBar.inert = hide;
   }
@@ -207,12 +248,14 @@ document.addEventListener('DOMContentLoaded', () => {
       updateMobileBarVisibility();
     }, { threshold: 0 }).observe(contactSection);
   }
+  mobileBar?.addEventListener('focusout', () => requestAnimationFrame(updateMobileBarVisibility));
   contactSection?.addEventListener('focusin', updateMobileBarVisibility);
   contactSection?.addEventListener('focusout', () => requestAnimationFrame(updateMobileBarVisibility));
 
   const handleScrollFrame = () => {
     scrollRaf = null;
     const y = window.scrollY;
+    updateDockScrollState(y);
     const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
     root.style.setProperty('--scroll-progress', String(Math.min(1, Math.max(0, y / maxScroll))));
     header?.classList.toggle('scrolled', y > 24);
