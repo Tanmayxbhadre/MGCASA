@@ -31,8 +31,9 @@
   --gold-gradient: linear-gradient(135deg, #d4af37 0%, #c59b49 100%);
   --gold-gradient-subtle: linear-gradient(135deg, rgba(197, 155, 73, 0.08) 0%, rgba(197, 155, 73, 0.02) 100%);
   --gold-glow: 0 0 20px rgba(197, 155, 73, 0.1);
-  --card-shadow: none;
-  --card-shadow-hover: 0 4px 12px rgba(0, 0, 0, 0.15);
+  --card-shadow: 0 1px 3px rgba(0, 0, 0, 0.12), 0 1px 2px rgba(0, 0, 0, 0.08);
+  --card-shadow-hover: 0 8px 24px rgba(0, 0, 0, 0.15), 0 4px 8px rgba(0, 0, 0, 0.1);
+  --shadow-luxury: 0 20px 60px rgba(0, 0, 0, 0.3), 0 8px 24px rgba(0, 0, 0, 0.2);
 
   --hero-overlay: linear-gradient(180deg, rgba(10, 11, 13, 0.92) 0%, rgba(10, 11, 13, 0.96) 100%);
   --pillar-img-overlay: linear-gradient(180deg, rgba(15, 17, 20, 0.3) 0%, #131618 100%);
@@ -73,8 +74,9 @@
   --gold-gradient: linear-gradient(135deg, #9d7f42 0%, #b8956a 100%);
   --gold-gradient-subtle: linear-gradient(135deg, rgba(157, 127, 66, 0.06) 0%, rgba(157, 127, 66, 0.02) 100%);
   --gold-glow: 0 0 12px rgba(157, 127, 66, 0.08);
-  --card-shadow: none;
-  --card-shadow-hover: 0 2px 8px rgba(0, 0, 0, 0.06);
+  --card-shadow: 0 1px 3px rgba(0, 0, 0, 0.08), 0 1px 2px rgba(0, 0, 0, 0.04);
+  --card-shadow-hover: 0 8px 24px rgba(0, 0, 0, 0.12), 0 4px 8px rgba(0, 0, 0, 0.06);
+  --shadow-luxury: 0 20px 60px rgba(0, 0, 0, 0.15), 0 8px 24px rgba(0, 0, 0, 0.08);
 
   --hero-overlay: linear-gradient(180deg, rgba(250, 251, 252, 0.92) 0%, rgba(250, 251, 252, 0.96) 100%);
   --pillar-img-overlay: linear-gradient(180deg, rgba(255, 255, 255, 0.2) 0%, #ffffff 100%);
@@ -4219,5 +4221,302 @@ select:focus {
   }
   100% {
     outline-width: 2.5px;
+  }
+}
+
+/* ========================================================================
+   LUXURY E-COMMERCE REFINEMENTS
+   Inspired by premium fashion & advisory aesthetics
+   ========================================================================== */
+
+/* Enhanced serif typography for luxury feel */
+.hero-title,
+.section-title,
+.about-text-side h2,
+.why-headline {
+  font-family: 'Playfair Display', 'Cinzel', Georgia, serif;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+}
+
+/* Large luxury numerals for stats */
+.stat-num {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  font-feature-settings: 'lnum' 1, 'tnum' 1;
+}
+
+/* Refined card depth with luxury shadows */
+.service-card,
+.pillar-card,
+.platform-card,
+.workflow-card,
+.testimonial-card,
+.diff-card,
+.industry-card,
+.about-floating-card,
+.consultation-form-card,
+.contact-info-card {
+  box-shadow: var(--card-shadow);
+  border: 1px solid var(--border-card);
+  transition: all 0.4s var(--ease-fluid);
+}
+
+.service-card:hover,
+.pillar-card:hover,
+.platform-card:hover,
+.workflow-card:hover,
+.testimonial-card:hover,
+.diff-card:hover,
+.industry-card:hover {
+  box-shadow: var(--card-shadow-hover);
+  transform: translateY(-6px) scale(1.01);
+  border-color: var(--border-card-hover);
+}
+
+/* Premium hover effect with scale + opacity */
+@media (hover: hover) and (pointer: fine) {
+  .service-card:hover,
+  .pillar-card:hover,
+  .platform-card:hover,
+  .diff-card:hover,
+  .testimonial-card:hover {
+    transform: translateY(-8px) scale(1.015);
+  }
+  
+  /* Sophisticated image scale on hover */
+  .about-img-box:hover img,
+  .why-img-card:hover img,
+  .pillar-img-header:hover img {
+    transform: scale(1.08);
+    transition: transform 0.6s var(--ease-fluid);
+  }
+  
+  /* Button luxury hover with lift + glow */
+  .btn-primary:hover,
+  .btn-nav-cta:hover {
+    transform: translateY(-2px) scale(1.02);
+    box-shadow: var(--shadow-luxury);
+  }
+}
+
+/* Enhanced spacing for luxury feel */
+.section {
+  padding: 120px 0;
+}
+
+@media (min-width: 1440px) {
+  .section {
+    padding: 140px 0;
+  }
+  
+  .container {
+    max-width: 1280px;
+    padding: 0 32px;
+  }
+}
+
+/* Refined kicker badge with luxury aesthetic */
+.kicker-badge {
+  padding: 8px 18px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  border-radius: 9999px;
+  background: rgba(197, 155, 73, 0.06);
+  border: 1px solid rgba(197, 155, 73, 0.2);
+  box-shadow: inset 0 1px 2px rgba(197, 155, 73, 0.1);
+}
+
+[data-theme="light"] .kicker-badge {
+  background: rgba(157, 127, 66, 0.04);
+  border-color: rgba(157, 127, 66, 0.15);
+  box-shadow: inset 0 1px 2px rgba(157, 127, 66, 0.08);
+}
+
+/* Sophisticated gradient text for luxury */
+.gold-text {
+  background: linear-gradient(135deg, #d4af37 0%, #c59b49 50%, #e8d5b7 100%);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  display: inline;
+  font-weight: 600;
+}
+
+[data-theme="light"] .gold-text {
+  background: linear-gradient(135deg, #9d7f42 0%, #b8956a 50%, #d4af37 100%);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Premium stats grid */
+.stats-grid {
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  box-shadow: var(--card-shadow);
+  border: 1px solid var(--border-card);
+}
+
+.stats-grid:hover {
+  box-shadow: var(--card-shadow-hover);
+  transform: translateY(-3px);
+}
+
+/* Luxury number typography */
+.hero-title {
+  font-size: clamp(2.2rem, 5.5vw, 4rem);
+  line-height: 1.1;
+  margin-bottom: 24px;
+}
+
+.section-title {
+  font-size: clamp(2rem, 4.5vw, 3.2rem);
+  line-height: 1.18;
+  margin-bottom: 20px;
+}
+
+/* Enhanced about floating card */
+.about-floating-card {
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  box-shadow: var(--shadow-luxury);
+}
+
+/* Refined image containers */
+.about-img-box,
+.why-img-card {
+  overflow: hidden;
+  border-radius: 16px;
+  box-shadow: var(--card-shadow);
+  border: 1px solid var(--border-card);
+}
+
+.about-img-box img,
+.why-img-card img {
+  transition: transform 0.6s var(--ease-fluid);
+}
+
+/* Premium button refinements */
+.btn-primary,
+.btn-nav-cta {
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  box-shadow: 0 4px 12px rgba(197, 155, 73, 0.25);
+}
+
+[data-theme="light"] .btn-primary,
+[data-theme="light"] .btn-nav-cta {
+  box-shadow: 0 4px 12px rgba(157, 127, 66, 0.2);
+}
+
+/* Sophisticated hover states for links */
+.nav-links a {
+  position: relative;
+  transition: color 0.3s ease;
+}
+
+.nav-links a::after {
+  content: '';
+  position: absolute;
+  bottom: -4px;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: var(--gold-gradient);
+  transition: width 0.4s var(--ease-fluid);
+}
+
+.nav-links a:hover::after,
+.nav-links a:focus-visible::after {
+  width: 100%;
+}
+
+/* Enhanced testimonial cards */
+.testimonial-card {
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.testimonial-card:hover {
+  transform: translateY(-6px) scale(1.01);
+  box-shadow: var(--shadow-luxury);
+}
+
+/* Premium form styling */
+.consultation-form-card,
+.contact-info-card {
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+
+/* Refined country marquee */
+.country-marquee {
+  border-top: 1px solid var(--border-subtle);
+  border-bottom: 1px solid var(--border-subtle);
+  background: linear-gradient(
+    90deg,
+    rgba(197, 155, 73, 0.02) 0%,
+    rgba(197, 155, 73, 0.05) 50%,
+    rgba(197, 155, 73, 0.02) 100%
+  );
+}
+
+[data-theme="light"] .country-marquee {
+  background: linear-gradient(
+    90deg,
+    rgba(157, 127, 66, 0.015) 0%,
+    rgba(157, 127, 66, 0.035) 50%,
+    rgba(157, 127, 66, 0.015) 100%
+  );
+}
+
+/* Luxury footer refinements */
+.footer {
+  border-top: 2px solid var(--gold-accent);
+  box-shadow: inset 0 1px 0 rgba(197, 155, 73, 0.2);
+}
+
+/* Refined mobile responsiveness */
+@media (max-width: 768px) {
+  .section {
+    padding: 80px 0;
+  }
+  
+  .hero-title {
+    font-size: clamp(1.8rem, 7vw, 2.4rem);
+  }
+  
+  .section-title {
+    font-size: clamp(1.6rem, 6vw, 2rem);
+  }
+  
+  .service-card:hover,
+  .pillar-card:hover,
+  .platform-card:hover {
+    transform: translateY(-4px) scale(1.005);
+  }
+}
+
+/* Luxury smooth scroll with easing */
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+  
+  /* Sophisticated fade-in for sections */
+  .reveal-on-scroll {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity 0.8s var(--ease-fluid), transform 0.8s var(--ease-fluid);
+  }
+  
+  .reveal-on-scroll.reveal-visible {
+    opacity: 1;
+    transform: translateY(0);
   }
 }
