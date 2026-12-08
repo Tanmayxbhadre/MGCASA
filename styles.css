@@ -3,95 +3,87 @@
    Enterprise Financial Advisory Architecture
    ========================================================================== */
 
-/* DARK MODE (DEFAULT) */
+/* DARK MODE (DEFAULT) — Premium fintech dashboard aesthetic */
 :root,
 [data-theme="dark"] {
-  --bg-page: #08090b;
-  --bg-section-alt: #0d0f14;
-  --bg-card: #13161c;
-  --bg-card-hover: #191c24;
-  --bg-elevated: #1a1e27;
-  --bg-input: #090a0d;
-  --bg-nav: rgba(8, 9, 12, 0.92);
-  --bg-topbar: #050608;
-  --bg-stats: rgba(19, 22, 28, 0.75);
+  --bg-page: #0a0b0d;
+  --bg-section-alt: #0f1114;
+  --bg-card: #131618;
+  --bg-card-hover: #17191e;
+  --bg-elevated: #1a1d24;
+  --bg-input: #0d0e11;
+  --bg-nav: rgba(10, 11, 13, 0.95);
+  --bg-topbar: #06070a;
+  --bg-stats: rgba(19, 22, 24, 0.5);
 
   --text-title: #ffffff;
-  --text-body: #a0a6b5;
-  --text-muted: #646c7c;
-  --text-kicker: #dfb76c;
+  --text-body: #9fa5b0;
+  --text-muted: #6b7280;
+  --text-kicker: #c59b49;
 
-  --border-subtle: rgba(255, 255, 255, 0.08);
-  --border-card: rgba(197, 155, 73, 0.28);
-  --border-card-hover: rgba(197, 155, 73, 0.65);
-  --border-input: rgba(255, 255, 255, 0.12);
+  --border-subtle: rgba(255, 255, 255, 0.06);
+  --border-card: rgba(255, 255, 255, 0.1);
+  --border-card-hover: rgba(197, 155, 73, 0.3);
+  --border-input: rgba(255, 255, 255, 0.08);
 
   --gold-accent: #c59b49;
-  --gold-light: #f7e8c3;
-  --gold-gradient: linear-gradient(135deg, #e8cf92 0%, #fff6db 25%, #c59b49 60%, #9e7529 100%);
-  --gold-gradient-subtle: linear-gradient(135deg, rgba(232, 207, 146, 0.15) 0%, rgba(197, 155, 73, 0.05) 100%);
-  --gold-glow: 0 0 35px rgba(197, 155, 73, 0.18);
-  --card-shadow: 0 16px 36px rgba(0, 0, 0, 0.5);
-  --card-shadow-hover: 0 22px 50px rgba(0, 0, 0, 0.7);
+  --gold-light: #e8d5b7;
+  --gold-gradient: linear-gradient(135deg, #d4af37 0%, #c59b49 100%);
+  --gold-gradient-subtle: linear-gradient(135deg, rgba(197, 155, 73, 0.08) 0%, rgba(197, 155, 73, 0.02) 100%);
+  --gold-glow: 0 0 20px rgba(197, 155, 73, 0.1);
+  --card-shadow: none;
+  --card-shadow-hover: 0 4px 12px rgba(0, 0, 0, 0.15);
 
-  --hero-overlay: linear-gradient(180deg, rgba(8, 9, 11, 0.90) 0%, rgba(8, 9, 11, 0.96) 100%);
-  --pillar-img-overlay: linear-gradient(180deg, rgba(14, 16, 20, 0.2) 0%, #13161c 100%);
+  --hero-overlay: linear-gradient(180deg, rgba(10, 11, 13, 0.92) 0%, rgba(10, 11, 13, 0.96) 100%);
+  --pillar-img-overlay: linear-gradient(180deg, rgba(15, 17, 20, 0.3) 0%, #131618 100%);
 
-  /* Physics & Smooth Motion Engine */
+  /* Motion */
   --ease-fluid: cubic-bezier(0.16, 1, 0.3, 1);
-  --ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
-  --transition-fast: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
-  --transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
-  --transition-smooth: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
-  --transition-card: transform 0.42s cubic-bezier(0.16, 1, 0.3, 1),
-    box-shadow 0.42s cubic-bezier(0.16, 1, 0.3, 1),
-    border-color 0.35s ease,
-    background-color 0.35s ease;
+  --ease-out: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  --transition-fast: all 0.15s var(--ease-out);
+  --transition: all 0.25s var(--ease-out);
+  --transition-smooth: all 0.35s var(--ease-fluid);
 }
 
-/* LIGHT MODE */
+/* LIGHT MODE — Institutional, paper-like aesthetic */
 [data-theme="light"] {
-  --bg-page: #f8f9fb;
-  --bg-section-alt: #f0f2f6;
+  --bg-page: #fafbfc;
+  --bg-section-alt: #f4f6f8;
   --bg-card: #ffffff;
   --bg-card-hover: #ffffff;
-  --bg-elevated: #e9ecef;
+  --bg-elevated: #eef1f5;
   --bg-input: #ffffff;
-  --bg-nav: rgba(255, 255, 255, 0.95);
-  --bg-topbar: #edf0f5;
-  --bg-stats: rgba(255, 255, 255, 0.98);
+  --bg-nav: rgba(255, 255, 255, 0.98);
+  --bg-topbar: #f0f2f5;
+  --bg-stats: rgba(255, 255, 255, 0.6);
 
-  --text-title: #0e1118;
-  --text-body: #374151;
+  --text-title: #111318;
+  --text-body: #3c4150;
   --text-muted: #6b7280;
-  --text-kicker: #8c6015;
+  --text-kicker: #8b6f47;
 
-  --border-subtle: rgba(0, 0, 0, 0.07);
-  --border-card: rgba(184, 134, 40, 0.28);
-  --border-card-hover: rgba(184, 134, 40, 0.7);
-  --border-input: #d1d5db;
+  --border-subtle: rgba(0, 0, 0, 0.05);
+  --border-card: rgba(0, 0, 0, 0.08);
+  --border-card-hover: rgba(0, 0, 0, 0.12);
+  --border-input: rgba(0, 0, 0, 0.1);
 
-  --gold-accent: #a0741c;
-  --gold-light: #7d5914;
-  --gold-gradient: linear-gradient(135deg, #a0741c 0%, #c59432 40%, #875d11 100%);
-  --gold-gradient-subtle: linear-gradient(135deg, rgba(184, 134, 40, 0.12) 0%, rgba(184, 134, 40, 0.04) 100%);
-  --gold-glow: 0 4px 20px rgba(184, 134, 40, 0.12);
-  --card-shadow: 0 4px 20px rgba(0, 0, 0, 0.06), 0 1px 3px rgba(0, 0, 0, 0.04);
-  --card-shadow-hover: 0 12px 30px rgba(0, 0, 0, 0.1);
+  --gold-accent: #9d7f42;
+  --gold-light: #d4af37;
+  --gold-gradient: linear-gradient(135deg, #9d7f42 0%, #b8956a 100%);
+  --gold-gradient-subtle: linear-gradient(135deg, rgba(157, 127, 66, 0.06) 0%, rgba(157, 127, 66, 0.02) 100%);
+  --gold-glow: 0 0 12px rgba(157, 127, 66, 0.08);
+  --card-shadow: none;
+  --card-shadow-hover: 0 2px 8px rgba(0, 0, 0, 0.06);
 
-  --hero-overlay: linear-gradient(180deg, rgba(248, 249, 251, 0.90) 0%, rgba(248, 249, 251, 0.97) 100%);
-  --pillar-img-overlay: linear-gradient(180deg, rgba(255, 255, 255, 0.15) 0%, #ffffff 100%);
+  --hero-overlay: linear-gradient(180deg, rgba(250, 251, 252, 0.92) 0%, rgba(250, 251, 252, 0.96) 100%);
+  --pillar-img-overlay: linear-gradient(180deg, rgba(255, 255, 255, 0.2) 0%, #ffffff 100%);
 
-  /* Physics & Smooth Motion Engine */
+  /* Motion */
   --ease-fluid: cubic-bezier(0.16, 1, 0.3, 1);
-  --ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
-  --transition-fast: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
-  --transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
-  --transition-smooth: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
-  --transition-card: transform 0.42s cubic-bezier(0.16, 1, 0.3, 1),
-    box-shadow 0.42s cubic-bezier(0.16, 1, 0.3, 1),
-    border-color 0.35s ease,
-    background-color 0.35s ease;
+  --ease-out: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  --transition-fast: all 0.15s var(--ease-out);
+  --transition: all 0.25s var(--ease-out);
+  --transition-smooth: all 0.35s var(--ease-fluid);
 }
 
 /* Global Reset */
@@ -146,7 +138,7 @@ section { scroll-margin-top: 88px; }
   color: var(--text-kicker);
   font-size: 0.76rem;
   font-weight: 700;
-  letter-spacing: 1.2px;
+  letter-spacing: 1.4px;
   text-transform: uppercase;
   margin-bottom: 20px;
   max-width: 100%;
@@ -445,8 +437,8 @@ section { scroll-margin-top: 88px; }
 }
 
 .btn-nav-cta:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 8px 26px rgba(223, 183, 108, 0.55);
+  transform: translateY(-1px);
+  box-shadow: 0 6px 16px rgba(197, 155, 73, 0.2);
 }
 
 .btn-nav-cta:hover::after {
@@ -531,8 +523,8 @@ section { scroll-margin-top: 88px; }
 }
 
 .btn-primary:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 10px 32px rgba(232, 207, 146, 0.5);
+  transform: translateY(-1px);
+  box-shadow: 0 6px 16px rgba(197, 155, 73, 0.2);
 }
 
 .btn-primary:hover::after {
@@ -544,6 +536,10 @@ section { scroll-margin-top: 88px; }
   transform: translateY(0) scale(0.98);
 }
 
+.btn-primary {
+  transition: transform 0.2s var(--ease-out), box-shadow 0.2s var(--ease-out), background 0.3s ease, border-color 0.3s ease;
+}
+
 .btn-secondary {
   padding: 13px 26px;
   background: var(--bg-card);
@@ -552,10 +548,10 @@ section { scroll-margin-top: 88px; }
 }
 
 .btn-secondary:hover {
-  background: rgba(197, 155, 73, 0.12);
+  background: rgba(197, 155, 73, 0.08);
   border-color: var(--gold-accent);
-  transform: translateY(-3px);
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
 }
 
 .btn-secondary:active {
@@ -594,7 +590,7 @@ section { scroll-margin-top: 88px; }
 .hero-title {
   font-family: 'Cinzel', 'Playfair Display', Georgia, serif;
   font-size: clamp(2rem, 5.2vw, 3.8rem);
-  line-height: 1.18;
+  line-height: 1.1;
   font-weight: 700;
   margin-bottom: 22px;
   letter-spacing: -0.5px;
@@ -622,7 +618,7 @@ section { scroll-margin-top: 88px; }
 /* STATS METRICS BAR */
 .stats-grid {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(3, 1fr);
   gap: 20px;
   padding: 28px 32px;
   background: var(--bg-stats);
@@ -639,8 +635,8 @@ section { scroll-margin-top: 88px; }
 
 .stats-grid:hover {
   border-color: var(--border-card-hover);
-  box-shadow: var(--card-shadow-hover), 0 0 25px rgba(197, 155, 73, 0.12);
-  transform: translateY(-3px);
+  box-shadow: 0 4px 12px rgba(197, 155, 73, 0.08);
+  transform: translateY(-2px);
 }
 
 .stat-item {
@@ -971,9 +967,9 @@ section { scroll-margin-top: 88px; }
 }
 
 .pillar-card:hover {
-  transform: translateY(-6px);
+  transform: translateY(-2px);
   border-color: var(--border-card-hover);
-  box-shadow: var(--card-shadow-hover), 0 0 35px rgba(197, 155, 73, 0.16);
+  box-shadow: 0 4px 12px rgba(197, 155, 73, 0.08);
 }
 
 .pillar-top {
@@ -1119,8 +1115,8 @@ section { scroll-margin-top: 88px; }
 
 .service-card:hover {
   border-color: var(--border-card-hover);
-  transform: translateY(-6px) translateZ(0);
-  box-shadow: var(--card-shadow-hover), 0 0 25px rgba(197, 155, 73, 0.15);
+  transform: translateY(-2px) translateZ(0);
+  box-shadow: 0 4px 12px rgba(197, 155, 73, 0.08);
 }
 
 .service-num {
@@ -1221,8 +1217,8 @@ section { scroll-margin-top: 88px; }
 
 .industry-card:hover {
   border-color: var(--border-card-hover);
-  transform: translateY(-5px);
-  box-shadow: var(--card-shadow-hover), 0 0 20px rgba(197, 155, 73, 0.12);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(197, 155, 73, 0.08);
 }
 
 .industry-svg {
@@ -1347,9 +1343,9 @@ section { scroll-margin-top: 88px; }
 }
 
 .platform-card:hover {
-  transform: translateY(-5px) scale(1.015);
+  transform: translateY(-2px) scale(1.008);
   border-color: var(--border-card-hover);
-  box-shadow: var(--card-shadow-hover), 0 0 25px rgba(197, 155, 73, 0.12);
+  box-shadow: 0 4px 12px rgba(197, 155, 73, 0.08);
 }
 
 .platform-logo {
@@ -1419,8 +1415,8 @@ section { scroll-margin-top: 88px; }
 
 .workflow-card:hover {
   border-color: var(--border-card-hover);
-  transform: translateY(-6px);
-  box-shadow: var(--card-shadow-hover), 0 0 25px rgba(197, 155, 73, 0.15);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(197, 155, 73, 0.08);
 }
 
 .workflow-step {
@@ -1680,9 +1676,9 @@ section { scroll-margin-top: 88px; }
 }
 
 .testimonial-card:hover {
-  transform: translateY(-6px);
+  transform: translateY(-2px);
   border-color: var(--border-card-hover);
-  box-shadow: var(--card-shadow-hover), 0 0 25px rgba(197, 155, 73, 0.12);
+  box-shadow: 0 4px 12px rgba(197, 155, 73, 0.08);
 }
 
 .testimonial-stars {
@@ -1832,12 +1828,13 @@ section { scroll-margin-top: 88px; }
 .faq-body {
   max-height: 0;
   overflow: hidden;
-  transition: max-height 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  transition: max-height 0.35s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.35s ease;
+  opacity: 0;
 }
 
 .faq-item.active .faq-body {
-  max-height: 350px;
   max-height: 650px;
+  opacity: 1;
 }
 
 .faq-answer {
@@ -2140,6 +2137,73 @@ textarea.form-control {
 }
 
 /* RESPONSIVE MEDIA QUERIES */
+
+/* Extra small devices (360px - 420px) */
+@media (max-width: 420px) {
+  :root {
+    font-size: 15px;
+  }
+
+  .container {
+    padding: 0 12px;
+  }
+
+  .btn {
+    font-size: 0.85rem;
+    padding: 11px 16px;
+    border-radius: 6px;
+  }
+
+  .btn-primary,
+  .btn-secondary {
+    min-height: 44px;
+  }
+
+  .hero-title {
+    font-size: clamp(1.25rem, 5vw, 1.5rem);
+  }
+
+  .section-title {
+    font-size: clamp(1.25rem, 4.5vw, 1.4rem);
+  }
+
+  .stats-grid {
+    grid-template-columns: 1fr;
+    padding: 12px 10px;
+    gap: 10px;
+  }
+
+  .stat-item {
+    padding: 8px;
+    border: none;
+    text-align: center;
+  }
+
+  .stat-num {
+    font-size: 1.25rem;
+  }
+
+  .stat-desc {
+    font-size: 0.6rem;
+  }
+}
+
+/* Small devices (540px) */
+@media (max-width: 540px) {
+  .industries-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+  }
+
+  .platforms-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .about-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
 @media (max-width: 1080px) {
   .services-grid {
     grid-template-columns: repeat(2, 1fr);
