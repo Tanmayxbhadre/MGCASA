@@ -4,6 +4,8 @@ document.addEventListener('DOMContentLoaded', () => {
   const root = document.documentElement;
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const finePointer = matchMedia('(hover: hover) and (pointer: fine)').matches;
+  const mobileNavMQ = matchMedia('(max-width: 1024px)');
+  const mobileDockMQ = matchMedia('(max-width: 768px)');
 
   /* ------------------------------------------------------------------------
      1. Footer Year
@@ -20,10 +22,16 @@ document.addEventListener('DOMContentLoaded', () => {
     });
     marqueeToggle.hidden = false;
     marquee.setAttribute('data-marquee-ready', '');
+    if ('IntersectionObserver' in window) {
+      marquee.classList.add('offscreen');
+      new IntersectionObserver(([entry]) => {
+        marquee.classList.toggle('offscreen', !entry.isIntersecting);
+      }).observe(marquee);
+    }
   }
 
   /* ------------------------------------------------------------------------
-     2. Theme Toggle with View Transitions API Circular Reveal
+     2. Immediate Theme Toggle
      ------------------------------------------------------------------------ */
   const themeToggleBtn = document.getElementById('theme-toggle');
   const setTheme = (value, save = false) => {
@@ -37,19 +45,8 @@ document.addEventListener('DOMContentLoaded', () => {
   };
   setTheme(root.dataset.theme || 'dark');
 
-  themeToggleBtn?.addEventListener('click', event => {
-    const next = root.dataset.theme === 'dark' ? 'light' : 'dark';
-    const rect = themeToggleBtn.getBoundingClientRect();
-    const x = event.clientX || (rect.left + rect.width / 2);
-    const y = event.clientY || (rect.top + rect.height / 2);
-    root.style.setProperty('--tx', `${Math.round(x)}px`);
-    root.style.setProperty('--ty', `${Math.round(y)}px`);
-
-    if (!reducedMotion && typeof document.startViewTransition === 'function') {
-      document.startViewTransition(() => setTheme(next, true));
-    } else {
-      setTheme(next, true);
-    }
+  themeToggleBtn?.addEventListener('click', () => {
+    setTheme(root.dataset.theme === 'dark' ? 'light' : 'dark', true);
   });
 
   /* ------------------------------------------------------------------------
@@ -78,7 +75,6 @@ document.addEventListener('DOMContentLoaded', () => {
   const menuBtn = document.querySelector('.mobile-toggle');
   const closeNavBtn = document.getElementById('nav-close');
   const backdrop = document.getElementById('nav-backdrop');
-  const mobileNavMQ = matchMedia('(max-width: 1024px)');
   let returnFocus = null;
 
   const isMobileNav = () => mobileNavMQ.matches;
@@ -109,7 +105,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   const openMenu = () => {
     if (!nav || !menuBtn) return;
-    returnFocus = document.activeElement;
+    returnFocus = menuBtn;
     nav.hidden = false;
     nav.inert = false;
     nav.classList.add('active');
@@ -117,7 +113,8 @@ document.addEventListener('DOMContentLoaded', () => {
     document.body.classList.add('menu-open');
     menuBtn.setAttribute('aria-expanded', 'true');
     menuBtn.setAttribute('aria-label', 'Close mobile navigation');
-    closeNavBtn?.focus();
+    closeNavBtn?.focus({ preventScroll: true });
+    nav.scrollTop = 0;
     setDrawerBackground(true);
     updateMobileBarVisibility();
   };
@@ -152,12 +149,16 @@ document.addEventListener('DOMContentLoaded', () => {
   nav?.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
     if (isMobileNav()) closeMenu(false);
   }));
-  document.querySelectorAll('a[href^="#"]').forEach(link => link.addEventListener('click', () => {
+  document.addEventListener('click', event => {
+    const link = event.target.closest?.('a[href^="#"]');
+    if (!link || event.defaultPrevented || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    // Pointer navigation should scroll, not flash a focus ring around a whole section.
+    if (event.detail && !link.classList.contains('skip-link')) return;
     const target = document.getElementById(link.hash.slice(1));
     if (!target) return;
     if (!target.hasAttribute('tabindex')) target.tabIndex = -1;
     target.focus({ preventScroll: true });
-  }));
+  });
 
   // Swipe-right gesture to dismiss mobile drawer
   let touchStartX = 0;
@@ -203,7 +204,12 @@ document.addEventListener('DOMContentLoaded', () => {
   const contactSection = document.getElementById('contact');
   let contactInView = false;
   let scrollRaf = null;
-  const mobileDockMQ = matchMedia('(max-width: 768px)');
+  const progress = document.getElementById('scroll-progress');
+  const heroTrace = document.querySelector('.hero-market-lines');
+  const drawHeroTrace = !reducedMotion && finePointer;
+  let maxScroll = 1;
+  let previousDrift = -1;
+  let previousDockVisibility = null;
   let dockHiddenForReading = false;
   let dockScrollAnchor = Math.max(0, window.scrollY);
 
@@ -238,6 +244,8 @@ document.addEventListener('DOMContentLoaded', () => {
     const editing = document.activeElement?.matches('#consultation-form input, #consultation-form select, #consultation-form textarea');
     const reading = dockHiddenForReading && !mobileBar.contains(document.activeElement);
     const hide = contactInView || menuIsOpen() || editing || reading;
+    if (hide === previousDockVisibility) return;
+    previousDockVisibility = hide;
     mobileBar.classList.toggle('is-hidden', hide);
     mobileBar.inert = hide;
   }
@@ -256,19 +264,34 @@ document.addEventListener('DOMContentLoaded', () => {
     scrollRaf = null;
     const y = window.scrollY;
     updateDockScrollState(y);
-    const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
-    root.style.setProperty('--scroll-progress', String(Math.min(1, Math.max(0, y / maxScroll))));
+    progress?.style.setProperty('--scroll-progress', String(Math.min(1, Math.max(0, y / maxScroll))));
     header?.classList.toggle('scrolled', y > 24);
 
-    if (backToTopBtn) backToTopBtn.hidden = y < 480;
+    if (backToTopBtn && !mobileDockMQ.matches && backToTopBtn.hidden !== (y < 480)) {
+      backToTopBtn.hidden = y < 480;
+    }
+    if (drawHeroTrace && !mobileDockMQ.matches && heroTrace) {
+      const drift = Math.min(54, Math.max(0, Math.round(y * .16)));
+      if (drift !== previousDrift) {
+        heroTrace.style.setProperty('--hero-drift', `${drift}px`);
+        previousDrift = drift;
+      }
+    }
 
     updateMobileBarVisibility();
   };
 
-  handleScrollFrame();
-  window.addEventListener('scroll', () => {
+  const queueScrollFrame = () => {
     if (!scrollRaf) scrollRaf = requestAnimationFrame(handleScrollFrame);
-  }, { passive: true });
+  };
+  const measureScroll = () => {
+    maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+    queueScrollFrame();
+  };
+  measureScroll();
+  window.addEventListener('resize', measureScroll, { passive: true });
+  window.addEventListener('scroll', queueScrollFrame, { passive: true });
+  if ('ResizeObserver' in window) new ResizeObserver(measureScroll).observe(document.body);
 
   backToTopBtn?.addEventListener('click', () => {
     window.scrollTo({ top: 0, behavior: reducedMotion ? 'auto' : 'smooth' });
@@ -283,7 +306,12 @@ document.addEventListener('DOMContentLoaded', () => {
       entries.forEach(entry => {
         if (!entry.isIntersecting) return;
         const id = entry.target.id;
-        spyLinks.forEach(link => link.classList.toggle('is-current', link.dataset.spy === id));
+        spyLinks.forEach(link => {
+          const current = link.dataset.spy === id;
+          link.classList.toggle('is-current', current);
+          if (current) link.setAttribute('aria-current', 'location');
+          else link.removeAttribute('aria-current');
+        });
       });
     }, { rootMargin: '-30% 0px -55% 0px', threshold: 0.01 });
     document.querySelectorAll('main section[id]').forEach(sec => spyObserver.observe(sec));
@@ -297,6 +325,27 @@ document.addEventListener('DOMContentLoaded', () => {
     }, { threshold: 0.05 }).observe(heroSec);
   }
 
+  /* First-screen entrance, scroll-linked backdrop, and one-time reveals. */
+  if (heroSec && !reducedMotion) {
+    if (window.scrollY < 32 && (!location.hash || location.hash === '#home')) {
+      heroSec.classList.add('is-opening');
+    }
+
+    if ('IntersectionObserver' in window) {
+      const openingObserver = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          const block = entry.target;
+          const minVisible = block.classList.contains('hero-visual') ? .36 : .12;
+          if (entry.intersectionRatio < minVisible) return;
+          block.classList.add('is-entering');
+          block.querySelector('.hero-visual-stage')?.classList.add('is-in-view');
+          openingObserver.unobserve(block);
+        });
+      }, { threshold: [.12, .36] });
+      document.querySelectorAll('.opening-rise').forEach(block => openingObserver.observe(block));
+    }
+  }
+
   const workflowSec = document.getElementById('workflow');
   const connectorFill = document.getElementById('workflow-connector-fill');
   if (workflowSec && connectorFill && 'IntersectionObserver' in window) {
@@ -308,7 +357,7 @@ document.addEventListener('DOMContentLoaded', () => {
   /* ------------------------------------------------------------------------
      6. Staggered Scroll Reveals (IntersectionObserver Fallback)
      ------------------------------------------------------------------------ */
-  if (!reducedMotion && 'IntersectionObserver' in window) {
+  if (finePointer && !mobileNavMQ.matches && !reducedMotion && 'IntersectionObserver' in window && !window.CSS?.supports('animation-timeline: view()')) {
     const revealObserver = new IntersectionObserver(entries => {
       entries.forEach(entry => {
         if (!entry.isIntersecting) return;
@@ -332,6 +381,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const cadenceReadout = document.getElementById('cadence-readout');
   const cadenceTabs = [...document.querySelectorAll('.cadence-tab')];
   const dashboard = document.querySelector('.hero-visual-stage');
+  const compactChart = document.querySelector('.cadence-mini-chart');
   const setCadence = btn => {
     cadenceTabs.forEach(tab => {
       const active = tab === btn;
@@ -345,6 +395,7 @@ document.addEventListener('DOMContentLoaded', () => {
       cadenceReadout.setAttribute('aria-labelledby', btn.id);
     }
     if (dashboard) dashboard.dataset.desk = desk;
+    if (compactChart) compactChart.dataset.desk = desk;
   };
   cadenceTabs.forEach((btn, index) => {
     btn.addEventListener('click', () => setCadence(btn));
@@ -531,12 +582,16 @@ document.addEventListener('DOMContentLoaded', () => {
   const faqItems = [...document.querySelectorAll('.faq-item')];
   faqItems.forEach(item => {
     const headerBtn = item.querySelector('.faq-header');
+    const answer = item.querySelector('.faq-body');
+    if (answer) answer.inert = !item.classList.contains('active');
     headerBtn?.addEventListener('click', () => {
       const opening = !item.classList.contains('active');
       faqItems.forEach(other => {
         const active = other === item && opening;
         other.classList.toggle('active', active);
         other.querySelector('.faq-header')?.setAttribute('aria-expanded', String(active));
+        const panel = other.querySelector('.faq-body');
+        if (panel) panel.inert = !active;
       });
     });
   });
@@ -544,9 +599,10 @@ document.addEventListener('DOMContentLoaded', () => {
   /* ------------------------------------------------------------------------
      13. Desktop Subtle Pointer Glow, Magnetic CTA & 3D Card Tilt (rAF)
      ------------------------------------------------------------------------ */
-  if (finePointer && !reducedMotion) {
+  if (finePointer && !mobileNavMQ.matches && !reducedMotion) {
     let hoverRaf = null;
     document.addEventListener('pointermove', e => {
+      if (e.pointerType !== 'mouse' || mobileDockMQ.matches) return;
       if (hoverRaf) return;
       hoverRaf = requestAnimationFrame(() => {
         hoverRaf = null;
@@ -561,6 +617,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     document.querySelectorAll('.magnetic-target').forEach(btn => {
       btn.addEventListener('pointermove', e => {
+        if (e.pointerType !== 'mouse' || mobileDockMQ.matches) return;
         const r = btn.getBoundingClientRect();
         const x = ((e.clientX - r.left) / r.width - 0.5) * 8;
         const y = ((e.clientY - r.top) / r.height - 0.5) * 8;
@@ -571,6 +628,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     document.querySelectorAll('.tilt-card').forEach(card => {
       card.addEventListener('pointermove', e => {
+        if (e.pointerType !== 'mouse' || mobileDockMQ.matches) return;
         const r = card.getBoundingClientRect();
         const rx = (((e.clientY - r.top) / r.height) - 0.5) * -3;
         const ry = (((e.clientX - r.left) / r.width) - 0.5) * 3;
@@ -589,6 +647,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const formStatus = document.getElementById('form-status');
   const submitBtn = document.getElementById('form-submit-btn');
   const submitLabel = submitBtn?.querySelector('.btn-label');
+  const submitIdleLabel = submitLabel?.textContent.trim() || 'Send enquiry';
   const whatsappFallbackBtn = document.getElementById('whatsapp-fallback-btn');
   const fields = {
     name: document.getElementById('client-name'),
@@ -700,7 +759,7 @@ document.addEventListener('DOMContentLoaded', () => {
     submitBtn.disabled = true;
     submitBtn.classList.remove('is-sent');
     submitBtn.classList.add('is-sending');
-    if (submitLabel) submitLabel.textContent = 'Sending consultation request...';
+    if (submitLabel) submitLabel.textContent = 'Sending enquiry…';
     formStatus.dataset.state = '';
     formStatus.textContent = '';
 
@@ -729,7 +788,7 @@ document.addEventListener('DOMContentLoaded', () => {
       // The current Apps Script response is opaque: dispatch is not proof of receipt.
       if (response.type === 'opaque') {
         submitBtn.classList.remove('is-sending');
-        if (submitLabel) submitLabel.textContent = 'Submit Consultation Request';
+        if (submitLabel) submitLabel.textContent = submitIdleLabel;
         formStatus.dataset.state = 'pending';
         formStatus.textContent = 'We couldn’t confirm receipt. Your details are still here. Use WhatsApp or email if you need to contact us directly.';
         return;
@@ -749,11 +808,11 @@ document.addEventListener('DOMContentLoaded', () => {
       try { sessionStorage.removeItem(DRAFT_KEY); } catch (_) {}
       setTimeout(() => {
         submitBtn.classList.remove('is-sent');
-        if (submitLabel) submitLabel.textContent = 'Submit Consultation Request';
+        if (submitLabel) submitLabel.textContent = submitIdleLabel;
       }, 4500);
     } catch (err) {
       submitBtn.classList.remove('is-sending', 'is-sent');
-      if (submitLabel) submitLabel.textContent = 'Submit Consultation Request';
+      if (submitLabel) submitLabel.textContent = submitIdleLabel;
       formStatus.dataset.state = 'error';
       formStatus.textContent = err.name === 'AbortError'
         ? 'The request timed out after 10 seconds. Your details are still saved—please tap "Send on WhatsApp instead" below for direct delivery.'

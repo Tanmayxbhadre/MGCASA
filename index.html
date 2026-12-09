@@ -55,7 +55,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600..700&amp;family=Plus+Jakarta+Sans:wght@400..800&amp;display=swap"
     rel="stylesheet" />
 
   <!-- Critical Above-the-Fold Skeleton Styles -->
@@ -117,9 +117,8 @@
 
   </style>
 
-  <!-- Preload Hero Visual & Main Stylesheet -->
-  <link rel="preload" as="image" href="assets/finance-dashboard.svg?v=20261208-1" type="image/svg+xml" />
-  <link rel="stylesheet" href="styles.css?v=20261208-7" />
+  <!-- Main stylesheet -->
+  <link rel="stylesheet" href="styles.css?v=20261209-3" />
 
   <!-- Structured Data: AccountingService & FAQPage -->
   <script type="application/ld+json">
@@ -475,9 +474,11 @@
           <li><a href="#services" data-spy="services">Services</a></li>
           <li><a href="#pillars" data-spy="pillars">Practice Desks</a></li>
           <li class="mobile-only-link"><a href="#industries" data-spy="industries">Industries</a></li>
+          <li class="mobile-only-link"><a href="#stack" data-spy="stack">Platforms</a></li>
           <li class="mobile-nav-label" aria-hidden="true">Working with us</li>
           <li><a href="#about" data-spy="about">About</a></li>
           <li><a href="#workflow" data-spy="workflow">How We Work</a></li>
+          <li class="mobile-only-link"><a href="#why-us" data-spy="why-us">Why MGCASA</a></li>
           <li><a href="#faqs" data-spy="faqs">FAQs</a></li>
           <li class="nav-dropdown">
             <button type="button" class="nav-dropdown-btn" aria-expanded="false" aria-controls="nav-more-menu">
@@ -492,8 +493,6 @@
               <li><a href="#why-us" data-spy="why-us">Why MGCASA</a></li>
             </ul>
           </li>
-          <li class="mobile-only-link"><a href="#stack" data-spy="stack">Platforms</a></li>
-          <li class="mobile-only-link"><a href="#why-us" data-spy="why-us">Why MGCASA</a></li>
           <li class="mobile-only-link mobile-only-cta">
             <a href="#consultation" class="btn btn-primary btn-block">Request a Consultation</a>
           </li>
@@ -539,6 +538,12 @@
       </div>
       <div class="bg-orb bg-orb--gold" aria-hidden="true"></div>
 
+      <svg class="hero-market-lines" viewBox="0 0 560 430" fill="none" aria-hidden="true" focusable="false">
+        <path class="hero-market-grid" d="M40 95h500M40 160h500M40 225h500M40 290h500M40 355h500M105 48v340M200 48v340M295 48v340M390 48v340M485 48v340"/>
+        <path class="hero-market-trace" d="M42 345c58-12 73-64 117-67s61 26 109 2 58-79 102-91 58 4 91-24 42-47 74-70"/>
+        <circle class="hero-market-point" cx="535" cy="95" r="4"/>
+      </svg>
+
       <div class="container hero-content">
         <div class="hero-layout">
           <div class="hero-copy">
@@ -548,7 +553,7 @@
             </div>
 
             <h1 class="hero-title hero-stagger">
-              Outsourced Accounting<br />
+              Outsourced Accounting
               <span class="gold-text">&amp; Indian Tax Advisory</span>
             </h1>
 
@@ -567,7 +572,8 @@
             </div>
 
             <!-- Interactive Hero Desk Router Pill -->
-            <div class="hero-cadence-bar hero-stagger" aria-label="Operating cadence focus">
+            <div class="hero-cadence-bar hero-stagger">
+              <div class="cadence-label"><span aria-hidden="true"></span> Practice desk preview</div>
               <div class="cadence-tabs" role="tablist" aria-label="Focus desk preview">
                 <button type="button" class="cadence-tab active" role="tab" aria-selected="true" aria-controls="cadence-readout" id="cadence-global"
                   data-cadence="global">Global Close</button>
@@ -578,6 +584,23 @@
               <div class="cadence-readout" id="cadence-readout" role="tabpanel" aria-labelledby="cadence-global" tabindex="0">
                 Month-end close, invoices and multi-currency reconciliations for global firms.
               </div>
+              <svg class="cadence-mini-chart" data-desk="global" viewBox="0 0 280 52" preserveAspectRatio="none" aria-hidden="true">
+                <defs>
+                  <linearGradient id="cadence-chart-fill" x2="0" y2="1">
+                    <stop stop-color="currentColor" stop-opacity=".24" />
+                    <stop offset="1" stop-color="currentColor" stop-opacity="0" />
+                  </linearGradient>
+                </defs>
+                <path class="cadence-chart-grid" d="M2 17h276M2 32h276M2 47h276" />
+                <g class="cadence-mini-global">
+                  <path class="cadence-chart-area" d="M2 44C41 41 51 39 76 30S125 34 161 22 210 20 235 12 258 10 278 6V52H2Z"/>
+                  <path class="cadence-chart-line" pathLength="1" d="M2 44C41 41 51 39 76 30S125 34 161 22 210 20 235 12 258 10 278 6"/>
+                </g>
+                <g class="cadence-mini-india">
+                  <path class="cadence-chart-area" d="M2 44H58V36H107V30H166V19H223V10H278V52H2Z"/>
+                  <path class="cadence-chart-line" pathLength="1" d="M2 44H58V36H107V30H166V19H223V10H278"/>
+                </g>
+              </svg>
             </div>
 
             <p class="hero-trust-note hero-stagger">
@@ -590,14 +613,9 @@
             </p>
           </div>
 
-          <div class="hero-visual">
-            <div class="hero-visual-stage" data-desk="global">
-              <img src="assets/finance-dashboard.svg?v=20261208-1" class="theme-img--dark"
-                alt="Illustrative finance dashboard, not actual client data."
-                width="760" height="620" fetchpriority="high" decoding="async" />
-              <img src="assets/finance-dashboard-light.svg?v=20261208-1" class="theme-img--light"
-                alt="Illustrative finance dashboard, not actual client data."
-                width="760" height="620" fetchpriority="high" decoding="async" />
+          <div class="hero-visual opening-rise">
+            <div class="hero-visual-stage" data-desk="global" role="img"
+              aria-label="Illustrative finance dashboard, not actual client data.">
               <svg class="dashboard-chart" viewBox="0 0 760 620" aria-hidden="true">
                 <defs>
                   <linearGradient id="hero-chart-fill" x2="0" y2="1">
@@ -712,9 +730,9 @@
       <div class="container">
         <div class="about-grid">
           <div class="about-text-side">
-            <div class="kicker-badge"><span class="pulse-dot" aria-hidden="true"></span> About The Firm</div>
-            <h2>Chartered Accountant Leadership.<br /><span class="gold-text">Institutional Precision.</span></h2>
-            <p class="about-lead">
+            <div class="kicker-badge opening-rise"><span class="pulse-dot" aria-hidden="true"></span> About The Firm</div>
+            <h2 class="opening-rise">Chartered Accountant Leadership.<br /><span class="gold-text">Institutional Precision.</span></h2>
+            <p class="about-lead opening-rise">
               Founded by <strong>CA Ankush</strong>, MGCASA ADVISORY LLP combines Indian regulatory rigor with dedicated
               offshore finance operations.
             </p>
@@ -770,14 +788,14 @@
             </a>
           </div>
 
-          <div class="about-visual-side">
+          <div class="about-visual-side opening-rise">
             <div class="about-img-box">
-              <img src="assets/photos/team-operations.jpg" class="img-pos-top"
+              <img src="assets/photos/team-operations-480.webp" srcset="assets/photos/team-operations-480.webp 480w, assets/photos/team-operations-628.webp 628w" sizes="(max-width: 768px) 92vw, 640px" class="img-pos-top"
                 alt="MGCASA Advisory LLP accounting professionals collaborating across workstations" width="628"
                 height="498" loading="lazy" decoding="async" />
             </div>
             <div class="about-floating-card spotlight-surface">
-              <img src="assets/team/ca-ankush-portrait.jpg" alt="CA Ankush, Founder of MGCASA Advisory LLP"
+              <img src="assets/team/ca-ankush-portrait-240.webp" alt="CA Ankush, Founder of MGCASA Advisory LLP"
                 class="founder-portrait" width="80" height="80" loading="lazy" decoding="async" />
               <div class="founder-tag">Principal Leadership</div>
               <div class="founder-name">CA Ankush</div>
@@ -790,7 +808,7 @@
         <div class="practice-gallery" aria-label="MGCASA practice environment">
           <figure class="gallery-card spotlight-surface">
             <div class="gallery-media">
-              <img src="assets/photos/team-workspace.jpg"
+              <img src="assets/photos/team-workspace-480.webp" srcset="assets/photos/team-workspace-480.webp 480w, assets/photos/team-workspace-960.webp 960w" sizes="(max-width: 768px) 100px, 380px"
                 alt="Dedicated finance specialists collaborating on cloud ledgers" width="1200" height="800"
                 loading="lazy" decoding="async" />
             </div>
@@ -801,7 +819,7 @@
           </figure>
           <figure class="gallery-card spotlight-surface">
             <div class="gallery-media">
-              <img src="assets/photos/office-background.jpg" alt="Modern MGCASA Advisory corporate office interior"
+              <img src="assets/photos/office-background-480.webp" srcset="assets/photos/office-background-480.webp 480w, assets/photos/office-background-960.webp 960w" sizes="(max-width: 768px) 100px, 380px" alt="Modern MGCASA Advisory corporate office interior"
                 width="1920" height="1080" loading="lazy" decoding="async" />
             </div>
             <figcaption class="gallery-caption">
@@ -811,7 +829,7 @@
           </figure>
           <figure class="gallery-card spotlight-surface">
             <div class="gallery-media">
-              <img src="assets/photos/team-meeting.jpg"
+              <img src="assets/photos/team-meeting-480.webp" srcset="assets/photos/team-meeting-480.webp 480w, assets/photos/team-meeting-960.webp 960w" sizes="(max-width: 768px) 100px, 380px"
                 alt="Controlled IT environment and secure workstation infrastructure" width="1200" height="800"
                 loading="lazy" decoding="async" />
             </div>
@@ -857,7 +875,7 @@
           <!-- Pillar 1: Global Outsourcing -->
           <article class="pillar-card active-mobile-pillar spotlight-surface tilt-card" id="global-pillar">
             <div class="pillar-img-header pillar-img-header--photo">
-              <img src="assets/photos/global-business.jpg"
+              <img src="assets/photos/global-business-480.webp" srcset="assets/photos/global-business-480.webp 480w, assets/photos/global-business-960.webp 960w" sizes="(max-width: 768px) 92vw, 640px"
                 alt="Cloud accounting workstation supporting US, UK, Canadian and Australian operations" width="1200"
                 height="800" loading="lazy" decoding="async" />
               <span class="photo-tag">US &bull; UK &bull; CA &bull; AU</span>
@@ -918,7 +936,7 @@
           <!-- Pillar 2: Indian Compliance -->
           <article class="pillar-card spotlight-surface tilt-card" id="domestic-pillar">
             <div class="pillar-img-header pillar-img-header--photo">
-              <img src="assets/photos/finance-work.jpg"
+              <img src="assets/photos/finance-work-480.webp" srcset="assets/photos/finance-work-480.webp 480w, assets/photos/finance-work-960.webp 960w" sizes="(max-width: 768px) 92vw, 640px"
                 alt="Chartered Accountants reviewing Indian tax and financial schedules" width="1200" height="800"
                 loading="lazy" decoding="async" />
               <span class="photo-tag">GST &bull; TDS &bull; MCA</span>
@@ -1380,7 +1398,7 @@
           <div class="why-photo-side">
             <div class="why-img-card">
               <div class="why-photo-frame">
-                <img src="assets/photos/finance-work.jpg"
+                <img src="assets/photos/finance-work-480.webp" srcset="assets/photos/finance-work-480.webp 480w, assets/photos/finance-work-960.webp 960w" sizes="(max-width: 768px) 92vw, 640px"
                   alt="Chartered Accountants verifying financial ledgers and reporting schedules" width="1200"
                   height="800" loading="lazy" decoding="async" />
               </div>
@@ -1535,13 +1553,13 @@
 
         <div class="faq-accordion-wrap">
           <div class="faq-item spotlight-surface">
-            <button type="button" class="faq-header" aria-expanded="false">
+            <button type="button" class="faq-header" aria-expanded="false" aria-controls="faq-answer-1">
               <span class="faq-question">What does MGCASA Advisory LLP specialize in?</span>
               <span class="faq-toggle-icon" aria-hidden="true"><svg class="icon icon-xs">
                   <use href="#i-plus" />
                 </svg></span>
             </button>
-            <div class="faq-body">
+            <div class="faq-body" id="faq-answer-1">
               <div class="faq-answer">
                 We operate two desks: offshore bookkeeping, AP/AR, and reporting for US, UK, Canadian, and Australian
                 firms; plus Indian GST, TDS, direct tax, audits, and MCA/ROC compliance.
@@ -1550,13 +1568,13 @@
           </div>
 
           <div class="faq-item spotlight-surface">
-            <button type="button" class="faq-header" aria-expanded="false">
+            <button type="button" class="faq-header" aria-expanded="false" aria-controls="faq-answer-2">
               <span class="faq-question">How does outsourced accounting work day to day?</span>
               <span class="faq-toggle-icon" aria-hidden="true"><svg class="icon icon-xs">
                   <use href="#i-plus" />
                 </svg></span>
             </button>
-            <div class="faq-body">
+            <div class="faq-body" id="faq-answer-2">
               <div class="faq-answer">
                 We work directly inside your cloud software. Our team processes entries, clears reconciliations, and
                 submits month-end packs for Chartered Accountant review.
@@ -1565,13 +1583,13 @@
           </div>
 
           <div class="faq-item spotlight-surface">
-            <button type="button" class="faq-header" aria-expanded="false">
+            <button type="button" class="faq-header" aria-expanded="false" aria-controls="faq-answer-3">
               <span class="faq-question">How are confidentiality and access handled?</span>
               <span class="faq-toggle-icon" aria-hidden="true"><svg class="icon icon-xs">
                   <use href="#i-plus" />
                 </svg></span>
             </button>
-            <div class="faq-body">
+            <div class="faq-body" id="faq-answer-3">
               <div class="faq-answer">
                 Confidentiality terms and role-based system access are agreed upfront before engagement kick-off to
                 match your firm's data governance standards.
@@ -1580,13 +1598,13 @@
           </div>
 
           <div class="faq-item spotlight-surface">
-            <button type="button" class="faq-header" aria-expanded="false">
+            <button type="button" class="faq-header" aria-expanded="false" aria-controls="faq-answer-4">
               <span class="faq-question">Who reviews deliverables before submission?</span>
               <span class="faq-toggle-icon" aria-hidden="true"><svg class="icon icon-xs">
                   <use href="#i-plus" />
                 </svg></span>
             </button>
-            <div class="faq-body">
+            <div class="faq-body" id="faq-answer-4">
               <div class="faq-answer">
                 Work prepared by your assigned desk is reviewed by a qualified Chartered Accountant prior to final
                 delivery against agreed approval checkpoints.
@@ -1595,13 +1613,13 @@
           </div>
 
           <div class="faq-item spotlight-surface">
-            <button type="button" class="faq-header" aria-expanded="false">
+            <button type="button" class="faq-header" aria-expanded="false" aria-controls="faq-answer-5">
               <span class="faq-question">How does onboarding integrate with our workflow?</span>
               <span class="faq-toggle-icon" aria-hidden="true"><svg class="icon icon-xs">
                   <use href="#i-plus" />
                 </svg></span>
             </button>
-            <div class="faq-body">
+            <div class="faq-body" id="faq-answer-5">
               <div class="faq-answer">
                 We start by reviewing your chart of accounts and reporting tools, then align SLAs and communication
                 channels so operations transition smoothly.
@@ -1619,72 +1637,35 @@
         <div class="contact-layout">
           <div class="contact-info-card spotlight-surface">
             <div class="contact-photo-banner">
-              <img src="assets/photos/office-background.jpg" alt="MGCASA Advisory workspace corridor" width="1920"
+              <img src="assets/photos/office-background-480.webp" srcset="assets/photos/office-background-480.webp 480w, assets/photos/office-background-960.webp 960w" sizes="(max-width: 768px) 92vw, 640px" alt="MGCASA Advisory workspace corridor" width="1920"
                 height="1080" loading="lazy" decoding="async" />
             </div>
-            <div class="kicker-badge"><span class="pulse-dot" aria-hidden="true"></span> Direct Partner Access</div>
-            <h2 class="contact-lead-title">
-              Discuss Your<br /><span class="gold-text">Financial Operations</span>
-            </h2>
-            <p class="contact-lead-desc">
-              Connect directly with CA Ankush for offshore accounting support or Indian corporate tax advisory.
-            </p>
+            <div class="kicker-badge">Direct Partner Access</div>
+            <h2 class="contact-lead-title">Talk to <span class="gold-text">CA Ankush</span></h2>
+            <p class="contact-lead-desc">Connect with MGCASA’s founder about outsourced accounting or Indian tax advisory.</p>
 
-            <ul class="contact-info-list">
-              <li class="contact-info-item">
-                <div class="contact-icon-box"><svg class="icon" aria-hidden="true">
-                    <use href="#i-user" />
-                  </svg></div>
-                <div>
-                  <div class="contact-item-title">Principal Contact</div>
-                  <div class="contact-item-val">CA Ankush, Founder</div>
-                </div>
-              </li>
-              <li class="contact-info-item">
-                <div class="contact-icon-box"><svg class="icon" aria-hidden="true">
-                    <use href="#i-phone" />
-                  </svg></div>
-                <div>
-                  <div class="contact-item-title">Telephone / WhatsApp</div>
-                  <div class="contact-item-val"><a href="tel:+918657564492">+91 86575 64492</a></div>
-                </div>
-              </li>
-              <li class="contact-info-item">
-                <div class="contact-icon-box"><svg class="icon" aria-hidden="true">
-                    <use href="#i-mail" />
-                  </svg></div>
-                <div>
-                  <div class="contact-item-title">Official Email</div>
-                  <div class="contact-item-val"><a
-                      href="mailto:CA.ankush@mgcasaadvisory.com">CA.ankush@mgcasaadvisory.com</a></div>
-                </div>
-              </li>
-              <li class="contact-info-item">
-                <div class="contact-icon-box"><svg class="icon" aria-hidden="true">
-                    <use href="#i-pin" />
-                  </svg></div>
-                <div>
-                  <div class="contact-item-title">Jurisdiction Hub</div>
-                  <div class="contact-item-val">India &bull; Serving Domestic &amp; Global Clients</div>
-                </div>
-              </li>
+            <ul class="contact-quick-links" aria-label="Direct contact options">
+              <li><a href="tel:+918657564492" aria-label="Call CA Ankush">
+                <svg class="icon" aria-hidden="true"><use href="#i-phone" /></svg><span>Call</span>
+              </a></li>
+              <li><a href="https://wa.me/918657564492?text=Hello%20CA%20Ankush,%20I'd%20like%20to%20discuss%20a%20consultation"
+                target="_blank" rel="noopener noreferrer" aria-label="Message CA Ankush on WhatsApp">
+                <svg class="icon" aria-hidden="true"><use href="#i-whatsapp" /></svg><span>WhatsApp</span>
+              </a></li>
+              <li><a href="mailto:CA.ankush@mgcasaadvisory.com" aria-label="Email CA Ankush">
+                <svg class="icon" aria-hidden="true"><use href="#i-mail" /></svg><span>Email</span>
+              </a></li>
             </ul>
 
-            <a href="https://wa.me/918657564492?text=Hello%20CA%20Ankush,%20I'd%20like%20to%20discuss%20a%20consultation"
-              target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-block">
-              <svg class="icon icon-xs" aria-hidden="true">
-                <use href="#i-whatsapp" />
-              </svg>
-              <span>Direct WhatsApp Enquiry</span>
-              <svg class="icon icon-xs" aria-hidden="true">
-                <use href="#i-arrow-right" />
-              </svg>
+            <a class="contact-form-jump" href="#consultation">
+              Jump to the enquiry form
+              <svg class="icon icon-xs" aria-hidden="true"><use href="#i-chevron-down" /></svg>
             </a>
           </div>
 
           <div class="consultation-form-card spotlight-surface" id="consultation" tabindex="-1" aria-labelledby="consultation-title">
             <h3 class="form-title" id="consultation-title">Request a Consultation</h3>
-            <p class="form-subtitle">Tell us what you need help with. Fields marked * are required. Your draft stays in this tab until receipt is confirmed.</p>
+            <p class="form-subtitle">Tell us how we can help. Fields marked * are required.</p>
 
             <form id="consultation-form" novalidate>
               <!-- Honeypot Spam Filter -->
@@ -1695,65 +1676,74 @@
 
               <div id="form-status" class="form-status" role="alert" aria-live="polite" tabindex="-1"></div>
 
-              <div class="form-grid">
-                <div class="form-group">
-                  <label for="client-name">Full Name *</label>
-                  <input type="text" id="client-name" name="name" autocomplete="name" class="form-control"
-                    placeholder="Your full name" required aria-describedby="client-name-error" />
-                  <span id="client-name-error" class="field-error"></span>
-                </div>
+              <fieldset class="form-section">
+                <legend><span class="form-step" aria-hidden="true">01</span> Your contact details</legend>
+                <div class="form-grid">
+                  <div class="form-group">
+                    <label for="client-name">Full Name *</label>
+                    <input type="text" id="client-name" name="name" autocomplete="name" class="form-control"
+                      placeholder="Your full name" required aria-describedby="client-name-error" />
+                    <span id="client-name-error" class="field-error"></span>
+                  </div>
 
-                <div class="form-group">
-                  <label for="client-company">Company / Entity</label>
-                  <input type="text" id="client-company" name="organization" autocomplete="organization"
-                    class="form-control" placeholder="Company Name" />
-                </div>
+                  <div class="form-group">
+                    <label for="client-email">Email Address *</label>
+                    <input type="email" id="client-email" name="email" autocomplete="email" inputmode="email"
+                      class="form-control" placeholder="name@company.com" required
+                      aria-describedby="client-email-error" />
+                    <span id="client-email-error" class="field-error"></span>
+                  </div>
 
-                <div class="form-group">
-                  <label for="client-email">Email Address *</label>
-                  <input type="email" id="client-email" name="email" autocomplete="email" inputmode="email"
-                    class="form-control" placeholder="name@company.com" required
-                    aria-describedby="client-email-error" />
-                  <span id="client-email-error" class="field-error"></span>
-                </div>
+                  <div class="form-group">
+                    <label for="client-phone">Phone / WhatsApp *</label>
+                    <input type="tel" id="client-phone" name="tel" autocomplete="tel" inputmode="tel" class="form-control"
+                      placeholder="+91 98765 43210" required aria-describedby="client-phone-error" />
+                    <span id="client-phone-error" class="field-error"></span>
+                  </div>
 
-                <div class="form-group">
-                  <label for="client-phone">Phone / WhatsApp *</label>
-                  <input type="tel" id="client-phone" name="tel" autocomplete="tel" inputmode="tel" class="form-control"
-                    placeholder="+91 98765 43210" required aria-describedby="client-phone-error" />
-                  <span id="client-phone-error" class="field-error"></span>
-                </div>
+                  <div class="form-group">
+                    <label for="client-company">Company (optional)</label>
+                    <input type="text" id="client-company" name="organization" autocomplete="organization"
+                      class="form-control" placeholder="Company name" />
+                  </div>
 
-                <div class="form-group">
-                  <label for="client-desk">Primary Desk</label>
-                  <select id="client-desk" name="desk" class="form-control">
-                    <option value="International Outsourced Accounting">International Outsourced Accounting</option>
-                    <option value="Indian Accounting & Tax Compliance">Indian Accounting &amp; Tax Compliance</option>
-                  </select>
                 </div>
+              </fieldset>
 
-                <div class="form-group">
-                  <label for="client-service">Primary Requirement</label>
-                  <select id="client-service" name="service" class="form-control">
-                    <option value="Bookkeeping & Reconciliation">Bookkeeping &amp; Reconciliation</option>
-                    <option value="GST Advisory & Compliance">GST Advisory &amp; Compliance</option>
-                    <option value="Direct Tax & Income Tax">Direct Tax &amp; Income Tax</option>
-                    <option value="Audit & Assurance Support">Audit &amp; Assurance Support</option>
-                    <option value="Internal Audit & Risk Advisory">Internal Audit &amp; Risk Advisory</option>
-                    <option value="Corporate / LLP Secretarial">Corporate / LLP Secretarial</option>
-                    <option value="Startup & MSME Advisory">Startup &amp; MSME Advisory</option>
-                    <option value="Virtual CFO / MIS Reporting">Virtual CFO / MIS Reporting</option>
-                  </select>
-                </div>
+              <fieldset class="form-section">
+                <legend><span class="form-step" aria-hidden="true">02</span> What you need</legend>
+                <div class="form-grid">
+                  <div class="form-group">
+                    <label for="client-desk">Practice desk</label>
+                    <select id="client-desk" name="desk" class="form-control">
+                      <option value="International Outsourced Accounting">Global Accounting</option>
+                      <option value="Indian Accounting & Tax Compliance">Indian Tax &amp; Compliance</option>
+                    </select>
+                  </div>
 
-                <div class="form-group full-width">
-                  <label for="client-message">What can we help with? *</label>
-                  <textarea id="client-message" name="message" class="form-control" rows="4"
-                    placeholder="For example: monthly bookkeeping or help with GST filing"
-                    required aria-describedby="client-message-error"></textarea>
-                  <span id="client-message-error" class="field-error"></span>
+                  <div class="form-group">
+                    <label for="client-service">Service</label>
+                    <select id="client-service" name="service" class="form-control">
+                      <option value="Bookkeeping & Reconciliation">Bookkeeping &amp; Reconciliation</option>
+                      <option value="GST Advisory & Compliance">GST Advisory &amp; Compliance</option>
+                      <option value="Direct Tax & Income Tax">Direct Tax &amp; Income Tax</option>
+                      <option value="Audit & Assurance Support">Audit &amp; Assurance</option>
+                      <option value="Internal Audit & Risk Advisory">Internal Audit &amp; Risk</option>
+                      <option value="Corporate / LLP Secretarial">Corporate / LLP Secretarial</option>
+                      <option value="Startup & MSME Advisory">Startup &amp; MSME Advisory</option>
+                      <option value="Virtual CFO / MIS Reporting">Virtual CFO / MIS Reporting</option>
+                    </select>
+                  </div>
+
+                  <div class="form-group full-width">
+                    <label for="client-message">Briefly describe your needs *</label>
+                    <textarea id="client-message" name="message" class="form-control" rows="3"
+                      placeholder="For example: monthly bookkeeping or help with GST filing"
+                      required aria-describedby="client-message-error"></textarea>
+                    <span id="client-message-error" class="field-error"></span>
+                  </div>
                 </div>
-              </div>
+              </fieldset>
 
               <div class="form-actions-stack">
                 <button type="submit" id="form-submit-btn" class="btn btn-primary btn-block magnetic-target">
@@ -1762,7 +1752,7 @@
                     stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                     <polyline points="20 6 9 17 4 12" />
                   </svg>
-                  <span class="btn-label">Submit Consultation Request</span>
+                  <span class="btn-label">Send enquiry</span>
                   <svg class="icon btn-arrow" aria-hidden="true">
                     <use href="#i-arrow-right" />
                   </svg>
@@ -1772,9 +1762,10 @@
                   <svg class="icon icon-xs" aria-hidden="true">
                     <use href="#i-whatsapp" />
                   </svg>
-                  <span>Send on WhatsApp instead</span>
+                  <span>Continue on WhatsApp</span>
                 </button>
               </div>
+              <p class="form-note">Your draft stays in this tab until receipt is confirmed.</p>
             </form>
           </div>
         </div>
@@ -1868,7 +1859,7 @@
     </svg>
   </button>
 
-  <script src="script.js?v=20261208-7" defer></script>
+  <script src="script.js?v=20261209-3" defer></script>
 </body>
 
 </html>
