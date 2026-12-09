@@ -32,6 +32,7 @@ All visual assets stored under `/assets` are documented below. Replace any place
 
 | Asset | Vendor source |
 | --- | --- |
+| `whatsapp.svg` | [WhatsApp’s official standalone mark](https://static.whatsapp.net/rsrc.php/y1/r/FJbTMJqMap7.svg), referenced by [whatsapp.com](https://www.whatsapp.com/). Used only to identify WhatsApp contact actions. |
 | `quickbooks.svg` | [QuickBooks](https://digitalasset.intuit.com/render/content/dam/intuit/ic/en_us/logos/quickbooks-signature-light-tally-logo-icom.svg) |
 | `xero.svg` | [Xero](https://www.xero.com/content/dam/xero/pilot-images/admin/icons/favicon/favicon.svg) |
 | `sage.svg` | [Sage](https://www.sage.com/en-gb/company/digital-newsroom/resources/) |

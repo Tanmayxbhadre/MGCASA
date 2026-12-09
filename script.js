@@ -22,6 +22,14 @@ document.addEventListener('DOMContentLoaded', () => {
     });
     marqueeToggle.hidden = false;
     marquee.setAttribute('data-marquee-ready', '');
+    const marketGroup = marquee.querySelector('.marquee-group');
+    if (marketGroup && 'ResizeObserver' in window && !reducedMotion) {
+      new ResizeObserver(([entry]) => {
+        const rate = mobileDockMQ.matches ? 36 : 48;
+        const width = entry.borderBoxSize?.[0]?.inlineSize ?? marketGroup.offsetWidth;
+        if (width > 0) marquee.style.setProperty('--marquee-speed', `${width / rate}s`);
+      }).observe(marketGroup, { box: 'border-box' });
+    }
     if ('IntersectionObserver' in window) {
       marquee.classList.add('offscreen');
       new IntersectionObserver(([entry]) => {
@@ -318,11 +326,90 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   const heroSec = document.getElementById('home');
-  const heroParticles = document.querySelector('.hero-particles');
-  if (heroSec && heroParticles && 'IntersectionObserver' in window) {
-    new IntersectionObserver(entries => {
-      heroParticles.classList.toggle('is-paused', !entries[0].isIntersecting);
-    }, { threshold: 0.05 }).observe(heroSec);
+  const heroBackdrop = document.getElementById('hero-backdrop');
+  const photoControls = heroSec?.querySelector('.hero-background-controls');
+  if (heroBackdrop && photoControls) {
+    const slides = [...heroBackdrop.querySelectorAll('.hero-slide')];
+    const dots = [...photoControls.querySelectorAll('.hero-photo-dot')];
+    const toggle = photoControls.querySelector('.hero-photo-play');
+    const motionPreference = matchMedia('(prefers-reduced-motion: reduce)');
+    const readyImages = new Map();
+    let index = 0;
+    let selection = 0;
+    let paused = motionPreference.matches;
+    let heroVisible = false;
+    let photoTimer;
+
+    const canRotate = () => !paused && !motionPreference.matches && heroVisible && !document.hidden;
+    const setPauseLabel = () => {
+      toggle.hidden = motionPreference.matches;
+      toggle.toggleAttribute('data-paused', paused);
+      toggle.setAttribute('aria-label', paused ? 'Resume background slideshow' : 'Pause background slideshow');
+    };
+    const loadPhoto = slide => {
+      if (!slide.dataset.photo) return Promise.resolve(true);
+      if (!readyImages.has(slide)) {
+        const img = new Image();
+        img.alt = '';
+        img.decoding = 'async';
+        img.sizes = '100vw';
+        img.srcset = slide.dataset.photoSet;
+        img.src = slide.dataset.photo;
+        slide.replaceChildren(img);
+        const ready = img.decode().then(() => true, () => {
+          readyImages.delete(slide);
+          return false;
+        });
+        readyImages.set(slide, ready);
+      }
+      return readyImages.get(slide);
+    };
+    const showPhoto = async (next, automatic = false) => {
+      const pending = ++selection;
+      const ready = await loadPhoto(slides[next]);
+      if (!ready || selection !== pending || (automatic && !canRotate())) return false;
+      slides[index].classList.remove('is-active');
+      slides[next].classList.add('is-active');
+      dots[index].setAttribute('aria-pressed', 'false');
+      dots[next].setAttribute('aria-pressed', 'true');
+      index = next;
+      return true;
+    };
+    const schedulePhoto = () => {
+      clearTimeout(photoTimer);
+      if (!canRotate()) return;
+      photoTimer = setTimeout(async () => {
+        const next = (index + 1) % slides.length;
+        const changed = await showPhoto(next, true);
+        if (!changed && canRotate() && index !== next) {
+          await showPhoto((next + 1) % slides.length, true);
+        }
+        schedulePhoto();
+      }, 6500);
+    };
+    const setPaused = value => {
+      paused = value;
+      setPauseLabel();
+      schedulePhoto();
+    };
+    dots.forEach((dot, next) => dot.addEventListener('click', () => {
+      setPaused(true);
+      showPhoto(next);
+    }));
+    toggle.addEventListener('click', () => setPaused(!paused));
+    photoControls.addEventListener('focusin', event => {
+      if (event.target.matches(':focus-visible')) setPaused(true);
+    });
+    motionPreference.addEventListener('change', () => setPaused(motionPreference.matches));
+    document.addEventListener('visibilitychange', schedulePhoto);
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(([entry]) => {
+        heroVisible = entry.intersectionRatio >= .2;
+        schedulePhoto();
+      }, { threshold: .2 }).observe(heroBackdrop);
+    }
+    setPauseLabel();
+    photoControls.hidden = false;
   }
 
   /* First-screen entrance, scroll-linked backdrop, and one-time reveals. */
@@ -335,23 +422,34 @@ document.addEventListener('DOMContentLoaded', () => {
       const openingObserver = new IntersectionObserver(entries => {
         entries.forEach(entry => {
           const block = entry.target;
-          const minVisible = block.classList.contains('hero-visual') ? .36 : .12;
-          if (entry.intersectionRatio < minVisible) return;
+          if (entry.intersectionRatio < .12) return;
           block.classList.add('is-entering');
-          block.querySelector('.hero-visual-stage')?.classList.add('is-in-view');
           openingObserver.unobserve(block);
         });
-      }, { threshold: [.12, .36] });
-      document.querySelectorAll('.opening-rise').forEach(block => openingObserver.observe(block));
+      }, { threshold: .12 });
+      document.querySelectorAll('.opening-rise, .text-reveal:not(.hero-title)')
+        .forEach(block => openingObserver.observe(block));
+      const supportsWordTimeline = CSS.supports('view-timeline-name: --word-heading')
+        && CSS.supports('animation-range: cover 1% cover 2%');
+      if (!supportsWordTimeline) {
+        document.querySelectorAll('.word-reveal').forEach(block => openingObserver.observe(block));
+      }
     }
   }
 
   const workflowSec = document.getElementById('workflow');
-  const connectorFill = document.getElementById('workflow-connector-fill');
-  if (workflowSec && connectorFill && 'IntersectionObserver' in window) {
-    new IntersectionObserver(entries => {
-      if (entries[0].isIntersecting) root.style.setProperty('--connector-progress', '1');
-    }, { threshold: 0.28 }).observe(workflowSec);
+  if (workflowSec && !reducedMotion && 'IntersectionObserver' in window) {
+    const workflowObserver = new IntersectionObserver(entries => {
+      for (const entry of entries) {
+        if (entry.intersectionRatio < .45) continue;
+        entry.target.classList.add('is-in-view');
+        if (entry.target === workflowSec.querySelector('.workflow-card')) {
+          workflowSec.querySelector('.workflow-connector-fill')?.classList.add('is-in-view');
+        }
+        workflowObserver.unobserve(entry.target);
+      }
+    }, { threshold: .45 });
+    workflowSec.querySelectorAll('.workflow-card').forEach(card => workflowObserver.observe(card));
   }
 
   /* ------------------------------------------------------------------------
@@ -372,47 +470,8 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   /* ------------------------------------------------------------------------
-     7. Hero Cadence Switcher & 2-Question Quick Desk Finder (.audience-route)
+     7. Practice Desk & Service Enquiry Routing (.audience-route)
      ------------------------------------------------------------------------ */
-  const cadenceCopy = {
-    global: 'Month-end close, invoices and multi-currency reconciliations for global firms.',
-    india: 'GST filings, direct tax and company compliance for Indian businesses.'
-  };
-  const cadenceReadout = document.getElementById('cadence-readout');
-  const cadenceTabs = [...document.querySelectorAll('.cadence-tab')];
-  const dashboard = document.querySelector('.hero-visual-stage');
-  const compactChart = document.querySelector('.cadence-mini-chart');
-  const setCadence = btn => {
-    cadenceTabs.forEach(tab => {
-      const active = tab === btn;
-      tab.classList.toggle('active', active);
-      tab.setAttribute('aria-selected', String(active));
-      tab.tabIndex = active ? 0 : -1;
-    });
-    const desk = btn.dataset.cadence === 'india' ? 'india' : 'global';
-    if (cadenceReadout) {
-      cadenceReadout.textContent = cadenceCopy[desk];
-      cadenceReadout.setAttribute('aria-labelledby', btn.id);
-    }
-    if (dashboard) dashboard.dataset.desk = desk;
-    if (compactChart) compactChart.dataset.desk = desk;
-  };
-  cadenceTabs.forEach((btn, index) => {
-    btn.addEventListener('click', () => setCadence(btn));
-    btn.addEventListener('keydown', event => {
-      const last = cadenceTabs.length - 1;
-      const next = {
-        ArrowLeft: (index + last) % cadenceTabs.length,
-        ArrowRight: (index + 1) % cadenceTabs.length,
-        Home: 0, End: last
-      }[event.key];
-      if (next === undefined) return;
-      event.preventDefault();
-      cadenceTabs[next].focus();
-      setCadence(cadenceTabs[next]);
-    });
-  });
-
   const deskSelect = document.getElementById('client-desk');
   const serviceSelect = document.getElementById('client-service');
   const routeDesk = (deskVal, serviceVal) => {
@@ -462,6 +521,7 @@ document.addEventListener('DOMContentLoaded', () => {
   /* ------------------------------------------------------------------------
      8. Mobile Pillar Segmented Switcher
      ------------------------------------------------------------------------ */
+  document.querySelector('.pillars-section')?.setAttribute('data-desk-ready', '');
   document.querySelectorAll('.pillar-toggle-btn').forEach(button => {
     button.addEventListener('click', () => {
       document.querySelectorAll('.pillar-toggle-btn').forEach(b => {
@@ -474,6 +534,28 @@ document.addEventListener('DOMContentLoaded', () => {
       });
     });
   });
+
+  const gallery = document.getElementById('practice-gallery');
+  const galleryActions = document.querySelector('.practice-gallery-actions');
+  if (gallery && galleryActions) {
+    const [prev, next] = galleryActions.querySelectorAll('button');
+    const syncGallery = () => {
+      prev.setAttribute('aria-disabled', String(gallery.scrollLeft <= 2));
+      next.setAttribute('aria-disabled', String(gallery.scrollLeft + gallery.clientWidth >= gallery.scrollWidth - 2));
+    };
+    for (const button of [prev, next]) {
+      button.addEventListener('click', () => {
+        if (button.getAttribute('aria-disabled') === 'true') return;
+        const [first, second] = gallery.children;
+        const increment = second.offsetLeft - first.offsetLeft;
+        gallery.scrollBy({ left: Number(button.dataset.galleryMove) * increment, behavior: 'auto' });
+      });
+    }
+    gallery.addEventListener('scroll', syncGallery, { passive: true });
+    if ('ResizeObserver' in window) new ResizeObserver(syncGallery).observe(gallery);
+    galleryActions.hidden = false;
+    syncGallery();
+  }
 
   /* ------------------------------------------------------------------------
      9. Services Accordion ONLY on Mobile (<= 768px) — Zero Carousel Conflict
@@ -544,6 +626,39 @@ document.addEventListener('DOMContentLoaded', () => {
   };
   syncServiceAccordion();
   mobileServicesMQ.addEventListener('change', syncServiceAccordion);
+
+  const serviceBrowse = document.querySelector('.service-browse');
+  if (serviceBrowse && serviceCards.length) {
+    const filterButtons = [...serviceBrowse.querySelectorAll('[data-service-filter]')];
+    const resultCount = serviceBrowse.querySelector('.service-result-count');
+    const serviceGrid = document.getElementById('services-grid');
+    filterButtons.forEach(button => button.addEventListener('click', () => {
+      if (button.getAttribute('aria-pressed') === 'true') return;
+      const category = button.dataset.serviceFilter;
+      let visible = 0;
+      filterButtons.forEach(option => option.setAttribute('aria-pressed', String(option === button)));
+      serviceCards.forEach(card => {
+        card.hidden = category !== 'all' && card.dataset.serviceCategory !== category;
+        if (!card.hidden) visible++;
+      });
+      syncServiceAccordion();
+      serviceGrid?.setAttribute('data-filtered', '');
+      resultCount.textContent = `${visible} ${visible === 1 ? 'service' : 'services'}`;
+    }));
+    serviceBrowse.hidden = false;
+  }
+
+  if (!reducedMotion && 'IntersectionObserver' in window) {
+    const scanObserver = new IntersectionObserver(entries => {
+      entries.forEach(({ target, intersectionRatio }) => {
+        if (intersectionRatio < .3) return;
+        target.classList.add('scan-enter');
+        scanObserver.unobserve(target);
+      });
+    }, { threshold: .3 });
+    document.querySelectorAll('.industry-card, .diff-card').forEach(card => scanObserver.observe(card));
+  }
+
 
   /* ------------------------------------------------------------------------
      11. Tech Stack Accessible Tabs (Keyboard Arrows / Home / End + inert)
