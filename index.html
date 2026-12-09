@@ -118,7 +118,7 @@
   </style>
 
   <!-- Main stylesheet -->
-  <link rel="stylesheet" href="styles.css?v=20261209-20" />
+  <link rel="stylesheet" href="styles.css?v=20261209-21" />
 
   <!-- Structured Data: AccountingService & FAQPage -->
   <script type="application/ld+json">
@@ -527,15 +527,15 @@
     <!-- Hero Section -->
     <section class="hero" id="home">
       <div class="hero-backdrop" id="hero-backdrop" aria-hidden="true">
-        <div class="hero-slide is-active">
-          <img src="assets/photos/office-background-480.webp"
-            srcset="assets/photos/office-background-480.webp 480w, assets/photos/office-background-960.webp 960w"
-            sizes="100vw" alt="" decoding="async" fetchpriority="low" />
+        <div class="hero-slide hero-slide--city is-active">
+          <img src="assets/photos/mumbai-harbour-480.webp"
+            srcset="assets/photos/mumbai-harbour-480.webp 480w, assets/photos/mumbai-harbour-960.webp 960w, assets/photos/mumbai-harbour-1440.webp 1440w"
+            sizes="100vw" alt="" decoding="async" fetchpriority="high" />
         </div>
-        <div class="hero-slide" data-photo="assets/photos/finance-work-480.webp"
-          data-photo-set="assets/photos/finance-work-480.webp 480w, assets/photos/finance-work-960.webp 960w"></div>
-        <div class="hero-slide" data-photo="assets/photos/global-business-480.webp"
-          data-photo-set="assets/photos/global-business-480.webp 480w, assets/photos/global-business-960.webp 960w"></div>
+        <div class="hero-slide hero-slide--review" data-photo="assets/photos/document-review-480.webp"
+          data-photo-set="assets/photos/document-review-480.webp 480w, assets/photos/document-review-960.webp 960w, assets/photos/document-review-1440.webp 1440w"></div>
+        <div class="hero-slide hero-slide--office" data-photo="assets/photos/advisory-boardroom-480.webp"
+          data-photo-set="assets/photos/advisory-boardroom-480.webp 480w, assets/photos/advisory-boardroom-960.webp 960w, assets/photos/advisory-boardroom-1440.webp 1440w"></div>
       </div>
 
       <svg class="hero-market-lines" viewBox="0 0 560 430" fill="none" aria-hidden="true" focusable="false">
@@ -582,9 +582,9 @@
       </div>
 
       <div class="container hero-background-controls" role="group" aria-label="Background photos" hidden>
-        <button type="button" class="hero-photo-dot" data-photo-index="0" aria-label="Show office background" aria-pressed="true"></button>
-        <button type="button" class="hero-photo-dot" data-photo-index="1" aria-label="Show accounting background" aria-pressed="false"></button>
-        <button type="button" class="hero-photo-dot" data-photo-index="2" aria-label="Show business background" aria-pressed="false"></button>
+        <button type="button" class="hero-photo-dot" data-photo-index="0" aria-label="Show Mumbai harbour background" aria-pressed="true"></button>
+        <button type="button" class="hero-photo-dot" data-photo-index="1" aria-label="Show document review background" aria-pressed="false"></button>
+        <button type="button" class="hero-photo-dot" data-photo-index="2" aria-label="Show meeting room background" aria-pressed="false"></button>
         <button type="button" class="hero-photo-play" aria-label="Pause background slideshow">
           <svg class="hero-photo-pause-icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5v14m6-14v14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
           <svg class="hero-photo-play-icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="m8 5 11 7-11 7z" fill="currentColor"/></svg>
@@ -754,7 +754,8 @@
 
         <div class="practice-gallery-heading">
           <div>
-            <h3 id="practice-gallery-title">Inside the practice</h3>
+            <h3 id="practice-gallery-title">A closer look at the work</h3>
+            <p class="gallery-photo-note">Illustrative photography</p>
             <p class="gallery-swipe-hint">Swipe to see more</p>
           </div>
           <div class="practice-gallery-actions" role="group" aria-label="Practice photos" hidden>
@@ -769,34 +770,34 @@
         <div class="practice-gallery" id="practice-gallery" role="region" aria-labelledby="practice-gallery-title">
           <figure class="gallery-card spotlight-surface">
             <div class="gallery-media">
-              <img src="assets/photos/team-workspace-480.webp" srcset="assets/photos/team-workspace-480.webp 480w, assets/photos/team-workspace-960.webp 960w" sizes="(max-width: 768px) 72vw, 380px"
-                alt="Colleagues working together around a table" width="1200" height="800"
+              <img src="assets/photos/reporting-workspace-480.webp" srcset="assets/photos/reporting-workspace-480.webp 480w, assets/photos/reporting-workspace-960.webp 960w" sizes="(max-width: 768px) 72vw, 380px"
+                alt="A laptop and printed reports on a desk" width="960" height="600"
                 loading="lazy" decoding="async" />
             </div>
             <figcaption class="gallery-caption">
-              <strong>Cross-border teams</strong>
-              <span>Working together on client accounts</span>
+              <strong>Financial reporting</strong>
+              <span>Connecting the books to the numbers you need</span>
             </figcaption>
           </figure>
           <figure class="gallery-card spotlight-surface">
             <div class="gallery-media">
-              <img src="assets/photos/office-background-480.webp" srcset="assets/photos/office-background-480.webp 480w, assets/photos/office-background-960.webp 960w" sizes="(max-width: 768px) 72vw, 380px" alt="Office corridor and workspaces"
-                width="1920" height="1080" loading="lazy" decoding="async" />
+              <img src="assets/photos/advisory-boardroom-480.webp" srcset="assets/photos/advisory-boardroom-480.webp 480w, assets/photos/advisory-boardroom-960.webp 960w" sizes="(max-width: 768px) 72vw, 380px" alt="A meeting table beside tall windows"
+                width="960" height="600" loading="lazy" decoding="async" />
             </div>
             <figcaption class="gallery-caption">
-              <strong>Advisory workspace</strong>
-              <span>Space for focused client work</span>
+              <strong>Advisory conversations</strong>
+              <span>Discussing your priorities and next steps</span>
             </figcaption>
           </figure>
           <figure class="gallery-card spotlight-surface">
             <div class="gallery-media">
-              <img src="assets/photos/team-meeting-480.webp" srcset="assets/photos/team-meeting-480.webp 480w, assets/photos/team-meeting-960.webp 960w" sizes="(max-width: 768px) 72vw, 380px"
-                alt="Colleague walking between equipment racks" width="1200" height="800"
+              <img src="assets/photos/document-review-480.webp" srcset="assets/photos/document-review-480.webp 480w, assets/photos/document-review-960.webp 960w" sizes="(max-width: 768px) 72vw, 380px"
+                alt="Two people reviewing printed documents together" width="960" height="600"
                 loading="lazy" decoding="async" />
             </div>
             <figcaption class="gallery-caption">
-              <strong>Controlled IT access</strong>
-              <span>Agreed data and portal access</span>
+              <strong>Document review</strong>
+              <span>Checking the work before delivery</span>
             </figcaption>
           </figure>
         </div>
@@ -837,9 +838,8 @@
           <!-- Pillar 1: Global Outsourcing -->
           <article class="pillar-card active-mobile-pillar spotlight-surface tilt-card" id="global-pillar" aria-labelledby="global-pillar-title">
             <div class="pillar-img-header pillar-img-header--photo">
-              <img src="assets/photos/global-business-480.webp" srcset="assets/photos/global-business-480.webp 480w, assets/photos/global-business-960.webp 960w" sizes="(max-width: 768px) 92vw, 640px"
-                alt="Cloud accounting workstation supporting US, UK, Canadian and Australian operations" width="1200"
-                height="800" loading="lazy" decoding="async" />
+              <img src="assets/photos/reporting-workspace-480.webp" srcset="assets/photos/reporting-workspace-480.webp 480w, assets/photos/reporting-workspace-960.webp 960w" sizes="(max-width: 768px) 92vw, 640px"
+                alt="A laptop and printed documents used to illustrate reporting" width="960" height="600" loading="lazy" decoding="async" />
               <span class="photo-tag">US &bull; UK &bull; CA &bull; AU</span>
             </div>
             <div class="pillar-top">
@@ -898,8 +898,8 @@
           <!-- Pillar 2: Indian Compliance -->
           <article class="pillar-card spotlight-surface tilt-card" id="domestic-pillar" aria-labelledby="domestic-pillar-title">
             <div class="pillar-img-header pillar-img-header--photo">
-              <img src="assets/photos/finance-work-480.webp" srcset="assets/photos/finance-work-480.webp 480w, assets/photos/finance-work-960.webp 960w" sizes="(max-width: 768px) 92vw, 640px"
-                alt="Chartered Accountants reviewing Indian tax and financial schedules" width="1200" height="800"
+              <img src="assets/photos/document-review-480.webp" srcset="assets/photos/document-review-480.webp 480w, assets/photos/document-review-960.webp 960w" sizes="(max-width: 768px) 92vw, 640px"
+                alt="Hands pointing to a printed document during a review" width="960" height="600"
                 loading="lazy" decoding="async" />
               <span class="photo-tag">GST &bull; TDS &bull; MCA</span>
             </div>
@@ -1465,9 +1465,8 @@
           <div class="why-photo-side">
             <div class="why-img-card">
               <div class="why-photo-frame">
-                <img src="assets/photos/finance-work-480.webp" srcset="assets/photos/finance-work-480.webp 480w, assets/photos/finance-work-960.webp 960w" sizes="(max-width: 768px) 92vw, 640px"
-                  alt="Chartered Accountants verifying financial ledgers and reporting schedules" width="1200"
-                  height="800" loading="lazy" decoding="async" />
+                <img src="assets/photos/document-review-480.webp" srcset="assets/photos/document-review-480.webp 480w, assets/photos/document-review-960.webp 960w" sizes="(max-width: 768px) 92vw, 640px"
+                  alt="Two people reviewing a document at a table" width="960" height="600" loading="lazy" decoding="async" />
               </div>
               <div class="why-img-badge">
                 <div class="why-badge-stat">CA-led</div>
@@ -1649,8 +1648,7 @@
         <div class="contact-layout">
           <div class="contact-info-card spotlight-surface">
             <div class="contact-photo-banner">
-              <img src="assets/photos/office-background-480.webp" srcset="assets/photos/office-background-480.webp 480w, assets/photos/office-background-960.webp 960w" sizes="(max-width: 768px) 92vw, 640px" alt="MGCASA Advisory workspace corridor" width="1920"
-                height="1080" loading="lazy" decoding="async" />
+              <img src="assets/photos/advisory-boardroom-480.webp" srcset="assets/photos/advisory-boardroom-480.webp 480w, assets/photos/advisory-boardroom-960.webp 960w" sizes="(max-width: 768px) 92vw, 640px" alt="" width="960" height="600" loading="lazy" decoding="async" />
             </div>
             <div class="kicker-badge">Direct Partner Access</div>
             <h2 class="contact-lead-title">Talk to <span class="gold-text">CA Ankush</span></h2>

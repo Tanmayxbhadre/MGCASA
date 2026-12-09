@@ -20,6 +20,16 @@ All visual assets stored under `/assets` are documented below. Replace any place
 - `assets/photos/team-workspace.jpg`, `assets/photos/finance-work.jpg`, `assets/photos/global-business.jpg`, `assets/photos/office-background.jpg`, `assets/photos/team-meeting.jpg`: Existing repository photography (**TODO:** verify source license/photographer attribution with CA Ankush before final public launch).
 - `assets/testimonials/client-01.jpg`, `client-02.jpg`, `client-03.jpg`: Legacy placeholder portraits — **no longer surfaced in the live `#testimonials` cards** (cards are clearly marked as placeholder structure awaiting real consented client quotes and permissions).
 
+## Published-site stock photos
+Responsive WebP crops, used under the [Unsplash License](https://unsplash.com/license). These images illustrate the work or its setting; they do not show MGCASA staff, premises, or clients.
+
+| Asset family | Source |
+| --- | --- |
+| `advisory-boardroom-*.webp` | [Aleksandrs Karevs, conference room](https://unsplash.com/photos/a-conference-room-with-a-large-table-and-chairs-ZCDA1-cih6o) |
+| `document-review-*.webp` | [Olena Kholina, document review](https://unsplash.com/photos/two-people-reviewing-documents-at-a-table-MhqUBTxQ3Hw) |
+| `mumbai-harbour-*.webp` | [Zoshua Colah, Mumbai skyline across the harbour](https://unsplash.com/photos/mumbai-skyline-across-harbour-at-dusk-oDVWONwQEF8) |
+| `reporting-workspace-*.webp` | [SumUp, laptop and paperwork](https://unsplash.com/photos/a-person-sitting-at-a-desk-with-a-laptop-and-papers-YDe0nOZyLHI) |
+
 ## Fonts
 - **Playfair Display** & **Plus Jakarta Sans**: Loaded via Google Fonts stylesheet with `display=swap` fallback to system `Georgia` / `sans-serif`.
 
