@@ -324,6 +324,14 @@ a, button, summary, [role="button"] { touch-action: manipulation; }
   min-height: 68px;
 }
 
+.header .brand-logo {
+  min-height: 44px;
+}
+
+.header .brand-mark {
+  height: 48px;
+}
+
 .brand-logo {
   display: inline-flex;
   align-items: center;
@@ -431,26 +439,40 @@ a, button, summary, [role="button"] { touch-action: manipulation; }
 .nav-actions {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
+  flex: 0 0 auto;
 }
 
-.theme-toggle-btn {
+.nav-icon-btn {
   width: 44px;
   height: 44px;
-  border-radius: 50%;
+  padding: 0;
+  border-radius: var(--radius-sm);
   border: 1px solid var(--border-subtle);
   background: var(--bg-card);
-  color: var(--gold-text);
+  color: var(--text-title);
   display: inline-flex;
   align-items: center;
   justify-content: center;
   cursor: pointer;
-  transition: border-color var(--t-fast), transform var(--t-fast), background var(--t-fast);
+  transition: border-color var(--t-fast), background var(--t-fast), color var(--t-fast);
 }
 
-.theme-toggle-btn:hover {
-  border-color: var(--gold);
-  transform: translateY(-1px);
+.nav-icon-btn .icon {
+  width: 18px;
+  height: 18px;
+}
+
+@media (hover: hover) {
+  .nav-icon-btn:hover {
+    border-color: var(--gold);
+    color: var(--gold-text);
+  }
+}
+
+.nav-icon-btn:active {
+  background: var(--gold-soft);
+  color: var(--gold-text);
 }
 
 [data-theme="dark"] .sun-icon {
@@ -471,15 +493,6 @@ a, button, summary, [role="button"] { touch-action: manipulation; }
 
 .mobile-toggle {
   display: none;
-  width: 44px;
-  height: 44px;
-  border-radius: var(--radius-sm);
-  border: 1px solid var(--border-subtle);
-  background: var(--bg-card);
-  color: var(--text-title);
-  align-items: center;
-  justify-content: center;
-  cursor: pointer;
 }
 
 .nav-backdrop {
@@ -520,8 +533,8 @@ body.menu-open .nav-actions {
     display: inline-flex;
   }
 
-  .brand-mark {
-    height: clamp(28px, 6.5vw, 38px);
+  .header .brand-mark {
+    height: clamp(40px, 12vw, 48px);
   }
 
   .nav-links {
@@ -571,19 +584,6 @@ body.menu-open .nav-actions {
     font-size: 1.15rem;
     font-weight: 700;
     color: var(--gold-text);
-  }
-
-  .nav-close-btn {
-    width: 44px;
-    height: 44px;
-    border-radius: 50%;
-    border: 1px solid var(--border-subtle);
-    background: var(--bg-card);
-    color: var(--text-title);
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    cursor: pointer;
   }
 
   .nav-links>li>a {
@@ -849,7 +849,7 @@ body.menu-open .nav-actions {
 .hero-market-point { fill: currentColor; opacity: .18; }
 
 @media (max-width: 768px) {
-  .hero-market-lines { width: min(116vw, 480px); right: -26%; }
+  .hero-market-lines { display: none; }
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -2900,7 +2900,7 @@ textarea.form-control {
   html { scroll-behavior: auto; }
   .form-control, select.form-control { font-size: 16px; }
   .pulse-dot { animation: none; }
-  .theme-toggle-btn:hover, .btn-primary:hover, .btn-secondary:hover { transform: none; }
+  .btn-primary:hover, .btn-secondary:hover { transform: none; }
 
   .nav-links {
     height: 100vh;
@@ -2939,10 +2939,28 @@ textarea.form-control {
   html { scroll-padding-top: 68px; scroll-behavior: auto; }
   .top-bar { display: none; }
   .nav-wrap { min-height: 62px; }
-  .hero { padding-top: clamp(22px, 6vw, 36px); }
+  .hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    padding-top: clamp(28px, 7vw, 42px);
+  }
+  .hero-content, .hero-background-controls { grid-area: 1 / 1; }
+  .hero-background-controls {
+    align-self: end;
+    pointer-events: none;
+    padding-bottom: 4px;
+  }
+  .hero-background-controls .hero-photo-dot { display: none; }
+  .hero-background-controls .hero-photo-play { pointer-events: auto; }
+  .hero > .country-marquee { grid-area: 2 / 1; }
+  .hero-trust-note {
+    align-items: center;
+    min-height: 44px;
+    padding-inline-end: 52px;
+  }
   .hero-title { font-size: clamp(1.95rem, 7vw, 3rem); }
   .hero-subtitle { font-size: 1rem; margin-bottom: 16px; }
-  .hero-cta-group { gap: 4px 12px; margin-bottom: 10px; }
+  .hero-cta-group { gap: 6px 16px; margin-bottom: 4px; }
   .hero-cta-group .btn { min-height: 46px; }
   .hero-cta-group .hero-service-link {
     width: auto;
@@ -2957,7 +2975,7 @@ textarea.form-control {
   }
   .hero-service-link span { display: inline; margin-inline-start: 3px; }
   .hero-market-summary { display: none; }
-  .hero-content { padding-bottom: 5px; }
+  .hero-content { padding-bottom: 4px; }
   @media (prefers-reduced-motion: no-preference) {
     .hero.is-opening .hero-stagger { animation-duration: .36s; animation-delay: min(var(--arrival, 0ms), 115ms); }
   }
@@ -2996,9 +3014,16 @@ textarea.form-control {
     }
     .country-marquee[data-marquee-ready] .marquee-toggle:is(:hover, :active) { background: var(--gold-soft); }
   }
-  .section { padding-block: clamp(34px, 8vw, 52px); }
+  .section { padding-block: clamp(40px, 9vw, 60px); }
+  :is(.section-header, .about-text-side) > .kicker-badge {
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: none;
+  }
+  :is(.section-header, .about-text-side) > .kicker-badge .pulse-dot { display: none; }
   .section-title { text-wrap: pretty; }
-  .section-header { margin-bottom: 18px; text-align: left; }
+  .section-header { margin-bottom: 22px; text-align: left; }
   .section-desc { line-height: 1.52; }
   .contact-layout { grid-template-columns: minmax(0, 1fr); }
   .about-visual-side, .network-banner { display: none; }
@@ -3301,8 +3326,6 @@ textarea.form-control {
 }
 
 
-/* Keep both routes within reach on phones without adding another card stack. */
-.mobile-desk-links { display: none; }
 .deliverable-layout { display: grid; gap: clamp(14px, 4vw, 40px); align-items: start; }
 .deliverable-kicker {
   display: block;
@@ -3328,54 +3351,4 @@ textarea.form-control {
 
 @media (min-width: 769px) {
   .deliverable-layout { grid-template-columns: minmax(0, .85fr) minmax(0, 1fr); }
-}
-@media (max-width: 768px) {
-  .mobile-desk-links {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    border-bottom: 1px solid var(--border-subtle);
-  }
-  .mobile-desk-links a {
-    display: grid;
-    grid-template-columns: auto minmax(0, 1fr) auto;
-    align-items: center;
-    gap: 5px;
-    min-height: 57px;
-    padding: 6px 4px;
-    text-decoration: none;
-  }
-  .mobile-desk-links a + a { border-inline-start: 1px solid var(--border-subtle); padding-inline-start: 8px; }
-  .mobile-desk-links a:active { background: var(--gold-soft); }
-  .mobile-desk-links strong { display: block; color: var(--text-title); font-size: .79rem; line-height: 1.22; }
-  .mobile-desk-links small { display: block; margin-top: 3px; color: var(--text-muted); font-size: .7rem; line-height: 1.18; }
-  .mobile-desk-links .icon, .desk-link-arrow { color: var(--topic-accent, var(--gold-text)); }
-  .desk-link-arrow { font-size: .83rem; }
-}
-
-/* Enlarge the wordmark without making the navbar or footer taller. */
-.header .brand-mark { height: 48px; }
-@media (max-width: 1024px) {
-  .header .brand-mark { height: clamp(34px, 6.5vw, 44px); }
-}
-
-/* Slide the brand from the opening hero into its fixed slot in the navbar. */
-@media screen and (prefers-reduced-motion: no-preference) {
-  .has-brand-dock {
-    --brand-float-distance: 68px;
-    --brand-float-scale: .29;
-    --brand-hero-clearance: 46px;
-  }
-  .has-brand-dock .header .brand-logo {
-    transform-origin: left center;
-    transform: translateY(calc(var(--brand-float-distance) * var(--brand-float, 0)))
-      scale(calc(1 + var(--brand-float-scale) * var(--brand-float, 0)));
-  }
-  .has-brand-dock.menu-open .header .brand-logo,
-  .has-brand-dock .header .brand-logo:focus-visible { transform: none; }
-  .has-brand-dock .hero { padding-top: calc(clamp(36px, 6vw, 86px) + var(--brand-hero-clearance)); }
-
-  @media (max-width: 768px) {
-    .has-brand-dock { --brand-float-distance: 61px; --brand-float-scale: .27; --brand-hero-clearance: 45px; }
-    .has-brand-dock .hero { padding-top: calc(clamp(22px, 6vw, 36px) + var(--brand-hero-clearance)); }
-  }
 }

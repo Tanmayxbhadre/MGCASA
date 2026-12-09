@@ -118,7 +118,7 @@
   </style>
 
   <!-- Main stylesheet -->
-  <link rel="stylesheet" href="styles.css?v=20261209-21" />
+  <link rel="stylesheet" href="styles.css?v=20261209-23" />
 
   <!-- Structured Data: AccountingService & FAQPage -->
   <script type="application/ld+json">
@@ -458,7 +458,7 @@
         <ul class="nav-links" id="nav-menu">
           <li class="nav-drawer-head">
             <span class="nav-drawer-title">Explore MGCASA</span>
-            <button type="button" class="nav-close-btn" id="nav-close" aria-label="Close navigation menu">
+            <button type="button" class="nav-icon-btn nav-close-btn" id="nav-close" aria-label="Close navigation menu">
               <svg class="icon" aria-hidden="true">
                 <use href="#i-close" />
               </svg>
@@ -494,7 +494,7 @@
       </nav>
 
       <div class="nav-actions">
-        <button type="button" id="theme-toggle" class="theme-toggle-btn" aria-label="Toggle color theme"
+        <button type="button" id="theme-toggle" class="nav-icon-btn" aria-label="Toggle color theme"
           aria-pressed="false" title="Switch Dark / Light Theme">
           <svg class="icon sun-icon" aria-hidden="true">
             <use href="#i-sun" />
@@ -504,14 +504,14 @@
           </svg>
         </button>
 
-        <a href="#contact" class="btn btn-nav-cta magnetic-target">
+        <a href="#consultation" class="btn btn-nav-cta magnetic-target">
           <span>Consult</span>
           <svg class="icon icon-xs" aria-hidden="true">
             <use href="#i-chevron-right" />
           </svg>
         </a>
 
-        <button type="button" class="mobile-toggle" aria-label="Open mobile navigation" aria-controls="nav-menu"
+        <button type="button" class="nav-icon-btn mobile-toggle" aria-label="Open mobile navigation" aria-controls="nav-menu"
           aria-expanded="false">
           <svg class="icon" aria-hidden="true">
             <use href="#i-menu" />
@@ -630,19 +630,6 @@
         </button>
       </div>
     </section>
-
-    <nav class="mobile-desk-links container" aria-label="Explore our practice desks">
-      <a href="#pillars" data-desk-preview="global-pillar" data-accent="blue">
-        <svg class="icon icon-xs" aria-hidden="true"><use href="#i-globe" /></svg>
-        <span><strong>Global Accounting</strong><small>Books &amp; reporting</small></span>
-        <span class="desk-link-arrow" aria-hidden="true">↗</span>
-      </a>
-      <a href="#pillars" data-desk-preview="domestic-pillar" data-accent="teal">
-        <svg class="icon icon-xs" aria-hidden="true"><use href="#i-shield" /></svg>
-        <span><strong>Indian Tax</strong><small>GST &amp; compliance</small></span>
-        <span class="desk-link-arrow" aria-hidden="true">↗</span>
-      </a>
-    </nav>
 
     <!-- 2-Question Quick Desk Selector (Routes & Pre-fills Consultation Form) 
     <section class="desk-selector-band" aria-label="Find your right MGCASA desk">
@@ -1865,7 +1852,7 @@
     </svg>
   </button>
 
-  <script src="script.js?v=20261209-13" defer></script>
+  <script src="script.js?v=20261209-15" defer></script>
 </body>
 
 </html>

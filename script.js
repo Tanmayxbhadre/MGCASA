@@ -219,21 +219,6 @@ document.addEventListener('DOMContentLoaded', () => {
   const drawHeroTrace = !reducedMotion && finePointer;
   let maxScroll = 1;
   let previousDrift = -1;
-  let previousBrandFloat = null;
-  const brandLink = header?.querySelector('.brand-logo');
-  // Move the existing home link, rather than adding a duplicate logo.
-  const updateBrandDock = (position) => {
-    if (!brandLink || reducedMotion) return;
-    const remaining = Math.max(0, 1 - Math.max(0, position) / 112);
-    const next = remaining.toFixed(3);
-    if (next === previousBrandFloat) return;
-    brandLink.style.setProperty('--brand-float', next);
-    previousBrandFloat = next;
-  };
-  if (brandLink && !reducedMotion) {
-    updateBrandDock(window.scrollY);
-    document.body.classList.add('has-brand-dock');
-  }
   let previousDockVisibility = null;
   let dockHiddenForReading = false;
   let dockScrollAnchor = Math.max(0, window.scrollY);
@@ -300,7 +285,6 @@ document.addEventListener('DOMContentLoaded', () => {
     updateDockScrollState(y);
     progress?.style.setProperty('--scroll-progress', String(Math.min(1, Math.max(0, y / maxScroll))));
     header?.classList.toggle('scrolled', y > 24);
-    updateBrandDock(y);
 
     if (backToTopBtn && !mobileDockMQ.matches && backToTopBtn.hidden !== (y < 480)) {
       backToTopBtn.hidden = y < 480;
@@ -559,13 +543,6 @@ document.addEventListener('DOMContentLoaded', () => {
       document.querySelectorAll('.pillar-card').forEach(card => {
         card.classList.toggle('active-mobile-pillar', card.id === button.dataset.target);
       });
-    });
-  });
-
-  document.querySelectorAll('[data-desk-preview]').forEach(link => {
-    link.addEventListener('click', () => {
-      const target = link.dataset.deskPreview;
-      document.querySelector(`.pillar-toggle-btn[data-target="${target}"]`)?.click();
     });
   });
 
