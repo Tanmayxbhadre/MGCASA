@@ -118,7 +118,7 @@
   </style>
 
   <!-- Main stylesheet -->
-  <link rel="stylesheet" href="styles.css?v=20261209-14" />
+  <link rel="stylesheet" href="styles.css?v=20261209-20" />
 
   <!-- Structured Data: AccountingService & FAQPage -->
   <script type="application/ld+json">
@@ -561,20 +561,20 @@
           </p>
 
           <div class="hero-cta-group">
-            <a href="#consultation" class="btn btn-primary magnetic-target">
+            <a href="#consultation" class="btn btn-primary magnetic-target hero-primary-cta">
               <span>Request a Consultation</span>
               <svg class="icon" aria-hidden="true">
                 <use href="#i-arrow-right" />
               </svg>
             </a>
-            <a href="#services" class="btn btn-secondary">Explore Services</a>
+            <a href="#services" class="btn btn-secondary hero-service-link">Explore Services <span aria-hidden="true">↓</span></a>
           </div>
 
           <p class="hero-trust-note hero-stagger">
             <span class="trust-pill"><svg class="icon icon-xs" aria-hidden="true">
                 <use href="#i-shield" />
               </svg> Chartered Accountant Review</span>
-            <span class="trust-pill"><svg class="icon icon-xs" aria-hidden="true">
+            <span class="trust-pill hero-market-summary"><svg class="icon icon-xs" aria-hidden="true">
                 <use href="#i-globe" />
               </svg> US &bull; UK &bull; CA &bull; AU &bull; India</span>
           </p>
@@ -630,6 +630,19 @@
         </button>
       </div>
     </section>
+
+    <nav class="mobile-desk-links container" aria-label="Explore our practice desks">
+      <a href="#pillars" data-desk-preview="global-pillar" data-accent="blue">
+        <svg class="icon icon-xs" aria-hidden="true"><use href="#i-globe" /></svg>
+        <span><strong>Global Accounting</strong><small>Books &amp; reporting</small></span>
+        <span class="desk-link-arrow" aria-hidden="true">↗</span>
+      </a>
+      <a href="#pillars" data-desk-preview="domestic-pillar" data-accent="teal">
+        <svg class="icon icon-xs" aria-hidden="true"><use href="#i-shield" /></svg>
+        <span><strong>Indian Tax</strong><small>GST &amp; compliance</small></span>
+        <span class="desk-link-arrow" aria-hidden="true">↗</span>
+      </a>
+    </nav>
 
     <!-- 2-Question Quick Desk Selector (Routes & Pre-fills Consultation Form) 
     <section class="desk-selector-band" aria-label="Find your right MGCASA desk">
@@ -1359,6 +1372,25 @@
       </div>
     </section>
 
+    <section class="section deliverable-section" id="sample-deliverable" aria-labelledby="deliverable-title">
+      <div class="container deliverable-layout">
+        <div>
+          <span class="deliverable-kicker">Illustrative sample · Global Accounting</span>
+          <h2 id="deliverable-title" class="section-title">What’s in a month-end reporting pack?</h2>
+          <p class="section-desc">A sample outline, not a real client report. The contents vary by engagement.</p>
+          <a href="#consultation" class="service-link audience-route"
+            data-desk="International Outsourced Accounting" data-service="Virtual CFO / MIS Reporting">
+            Ask about month-end reporting <svg class="icon icon-xs" aria-hidden="true"><use href="#i-arrow-right" /></svg>
+          </a>
+        </div>
+        <ul class="deliverable-list" aria-label="Sample reporting pack contents">
+          <li><span aria-hidden="true">01</span><div><h3>Management summary</h3><p>Profit and loss, balance sheet, and notes on what changed since last month.</p></div></li>
+          <li><span aria-hidden="true">02</span><div><h3>Reconciliation notes</h3><p>Which bank and ledger balances were checked, and which items still need review.</p></div></li>
+          <li><span aria-hidden="true">03</span><div><h3>Open items and next steps</h3><p>Missing documents, decisions to make, and who needs to follow up.</p></div></li>
+        </ul>
+      </div>
+    </section>
+
     <!-- Why MGCASA -->
     <section class="section why-section" id="why-us">
       <div class="container">
@@ -1835,7 +1867,7 @@
     </svg>
   </button>
 
-  <script src="script.js?v=20261209-10" defer></script>
+  <script src="script.js?v=20261209-13" defer></script>
 </body>
 
 </html>

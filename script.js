@@ -210,6 +210,8 @@ document.addEventListener('DOMContentLoaded', () => {
   const backToTopBtn = document.getElementById('back-to-top');
   const mobileBar = document.getElementById('mobile-action-bar');
   const contactSection = document.getElementById('contact');
+  const heroPrimary = document.querySelector('.hero-primary-cta');
+  let heroPrimaryInView = Boolean(heroPrimary);
   let contactInView = false;
   let scrollRaf = null;
   const progress = document.getElementById('scroll-progress');
@@ -217,6 +219,21 @@ document.addEventListener('DOMContentLoaded', () => {
   const drawHeroTrace = !reducedMotion && finePointer;
   let maxScroll = 1;
   let previousDrift = -1;
+  let previousBrandFloat = null;
+  const brandLink = header?.querySelector('.brand-logo');
+  // Move the existing home link, rather than adding a duplicate logo.
+  const updateBrandDock = (position) => {
+    if (!brandLink || reducedMotion) return;
+    const remaining = Math.max(0, 1 - Math.max(0, position) / 112);
+    const next = remaining.toFixed(3);
+    if (next === previousBrandFloat) return;
+    brandLink.style.setProperty('--brand-float', next);
+    previousBrandFloat = next;
+  };
+  if (brandLink && !reducedMotion) {
+    updateBrandDock(window.scrollY);
+    document.body.classList.add('has-brand-dock');
+  }
   let previousDockVisibility = null;
   let dockHiddenForReading = false;
   let dockScrollAnchor = Math.max(0, window.scrollY);
@@ -251,11 +268,20 @@ document.addEventListener('DOMContentLoaded', () => {
     if (!mobileBar) return;
     const editing = document.activeElement?.matches('#consultation-form input, #consultation-form select, #consultation-form textarea');
     const reading = dockHiddenForReading && !mobileBar.contains(document.activeElement);
-    const hide = contactInView || menuIsOpen() || editing || reading;
+    const hide = contactInView || heroPrimaryInView || menuIsOpen() || editing || reading;
     if (hide === previousDockVisibility) return;
     previousDockVisibility = hide;
     mobileBar.classList.toggle('is-hidden', hide);
     mobileBar.inert = hide;
+  }
+
+  if (heroPrimary && 'IntersectionObserver' in window) {
+    new IntersectionObserver(([entry]) => {
+      heroPrimaryInView = entry.intersectionRatio >= .7;
+      updateMobileBarVisibility();
+    }, { threshold: .7 }).observe(heroPrimary);
+  } else {
+    heroPrimaryInView = false;
   }
 
   if ('IntersectionObserver' in window && contactSection) {
@@ -274,6 +300,7 @@ document.addEventListener('DOMContentLoaded', () => {
     updateDockScrollState(y);
     progress?.style.setProperty('--scroll-progress', String(Math.min(1, Math.max(0, y / maxScroll))));
     header?.classList.toggle('scrolled', y > 24);
+    updateBrandDock(y);
 
     if (backToTopBtn && !mobileDockMQ.matches && backToTopBtn.hidden !== (y < 480)) {
       backToTopBtn.hidden = y < 480;
@@ -535,6 +562,13 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
+  document.querySelectorAll('[data-desk-preview]').forEach(link => {
+    link.addEventListener('click', () => {
+      const target = link.dataset.deskPreview;
+      document.querySelector(`.pillar-toggle-btn[data-target="${target}"]`)?.click();
+    });
+  });
+
   const gallery = document.getElementById('practice-gallery');
   const galleryActions = document.querySelector('.practice-gallery-actions');
   if (gallery && galleryActions) {
@@ -632,11 +666,19 @@ document.addEventListener('DOMContentLoaded', () => {
     const filterButtons = [...serviceBrowse.querySelectorAll('[data-service-filter]')];
     const resultCount = serviceBrowse.querySelector('.service-result-count');
     const serviceGrid = document.getElementById('services-grid');
-    filterButtons.forEach(button => button.addEventListener('click', () => {
-      if (button.getAttribute('aria-pressed') === 'true') return;
-      const category = button.dataset.serviceFilter;
+    const categorySelect = document.createElement('select');
+    categorySelect.className = 'service-category-select form-control';
+    categorySelect.setAttribute('aria-label', 'Filter services by category');
+    categorySelect.setAttribute('aria-controls', 'services-grid');
+    filterButtons.forEach(button => {
+      categorySelect.add(new Option(button.dataset.serviceFilter === 'all' ? 'All services' : button.textContent.trim(), button.dataset.serviceFilter));
+    });
+    serviceBrowse.prepend(categorySelect);
+
+    const applyServiceFilter = (category) => {
       let visible = 0;
-      filterButtons.forEach(option => option.setAttribute('aria-pressed', String(option === button)));
+      categorySelect.value = category;
+      filterButtons.forEach(option => option.setAttribute('aria-pressed', String(option.dataset.serviceFilter === category)));
       serviceCards.forEach(card => {
         card.hidden = category !== 'all' && card.dataset.serviceCategory !== category;
         if (!card.hidden) visible++;
@@ -644,6 +686,10 @@ document.addEventListener('DOMContentLoaded', () => {
       syncServiceAccordion();
       serviceGrid?.setAttribute('data-filtered', '');
       resultCount.textContent = `${visible} ${visible === 1 ? 'service' : 'services'}`;
+    };
+    categorySelect.addEventListener('change', () => applyServiceFilter(categorySelect.value));
+    filterButtons.forEach(button => button.addEventListener('click', () => {
+      if (button.getAttribute('aria-pressed') !== 'true') applyServiceFilter(button.dataset.serviceFilter);
     }));
     serviceBrowse.hidden = false;
   }
