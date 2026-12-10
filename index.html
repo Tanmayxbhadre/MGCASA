@@ -118,7 +118,7 @@
   </style>
 
   <!-- Main stylesheet -->
-  <link rel="stylesheet" href="styles.css?v=20261210-26" />
+  <link rel="stylesheet" href="styles.css?v=20261210-28" />
 
   <!-- Structured Data: AccountingService & FAQPage -->
   <script type="application/ld+json">
@@ -574,21 +574,20 @@
             <span class="trust-pill"><svg class="icon icon-xs" aria-hidden="true">
                 <use href="#i-shield" />
               </svg> Chartered Accountant Review</span>
-            <span class="trust-pill hero-market-summary"><svg class="icon icon-xs" aria-hidden="true">
-                <use href="#i-globe" />
-              </svg> US &bull; UK &bull; CA &bull; AU &bull; India</span>
           </p>
         </div>
       </div>
 
       <div class="container hero-background-controls" role="group" aria-label="Background photos" hidden>
-        <button type="button" class="hero-photo-dot" data-photo-index="0" aria-label="Show Mumbai harbour background" aria-pressed="true"></button>
-        <button type="button" class="hero-photo-dot" data-photo-index="1" aria-label="Show document review background" aria-pressed="false"></button>
-        <button type="button" class="hero-photo-dot" data-photo-index="2" aria-label="Show meeting room background" aria-pressed="false"></button>
-        <button type="button" class="hero-photo-play" aria-label="Pause background slideshow">
-          <svg class="hero-photo-pause-icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5v14m6-14v14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-          <svg class="hero-photo-play-icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="m8 5 11 7-11 7z" fill="currentColor"/></svg>
-        </button>
+        <div class="hero-photo-controls-rail">
+          <button type="button" class="hero-photo-dot" data-photo-index="0" aria-label="Show Mumbai harbour background" aria-pressed="true"></button>
+          <button type="button" class="hero-photo-dot" data-photo-index="1" aria-label="Show document review background" aria-pressed="false"></button>
+          <button type="button" class="hero-photo-dot" data-photo-index="2" aria-label="Show meeting room background" aria-pressed="false"></button>
+          <button type="button" class="hero-photo-play" aria-label="Pause background slideshow">
+            <svg class="hero-photo-pause-icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5v14m6-14v14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+            <svg class="hero-photo-play-icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="m8 5 11 7-11 7z" fill="currentColor"/></svg>
+          </button>
+        </div>
       </div>
 
       <!-- Jurisdictions served -->
@@ -1120,52 +1119,60 @@
         <div class="section-header">
           <div class="kicker-badge"><span class="pulse-dot" aria-hidden="true"></span> Industry expertise</div>
           <h2 class="section-title">Industries We Serve</h2>
-
         </div>
 
-        <div class="industries-grid">
-          <div class="industry-card" data-accent="blue">
-            <div class="industry-svg"><svg class="icon" aria-hidden="true">
-                <use href="#i-factory" />
-              </svg></div>
-            <h3 class="industry-title">Manufacturing</h3>
-            <p class="industry-note">Costing &amp; reporting</p>
-          </div>
-          <div class="industry-card" data-accent="amber">
-            <div class="industry-svg"><svg class="icon" aria-hidden="true">
-                <use href="#i-truck" />
-              </svg></div>
-            <h3 class="industry-title">Trading &amp; Export</h3>
-            <p class="industry-note">Multi-currency books</p>
-          </div>
-          <div class="industry-card" data-accent="violet">
-            <div class="industry-svg"><svg class="icon" aria-hidden="true">
-                <use href="#i-briefcase" />
-              </svg></div>
-            <h3 class="industry-title">Professional Services</h3>
-            <p class="industry-note">Billing &amp; collections</p>
-          </div>
-          <div class="industry-card" data-accent="teal">
-            <div class="industry-svg"><svg class="icon" aria-hidden="true">
-                <use href="#i-laptop" />
-              </svg></div>
-            <h3 class="industry-title">Technology &amp; SaaS</h3>
-            <p class="industry-note">Revenue reporting</p>
-          </div>
-          <div class="industry-card" data-accent="violet">
-            <div class="industry-svg"><svg class="icon" aria-hidden="true">
-                <use href="#i-rocket" />
-              </svg></div>
-            <h3 class="industry-title">High-Growth Startups</h3>
-            <p class="industry-note">Cash flow visibility</p>
-          </div>
-          <div class="industry-card" data-accent="blue">
-            <div class="industry-svg"><svg class="icon" aria-hidden="true">
-                <use href="#i-building" />
-              </svg></div>
-            <h3 class="industry-title">MSMEs &amp; Corporates</h3>
-            <p class="industry-note">Books &amp; compliance</p>
-          </div>
+        <div class="industry-feature">
+          <figure class="editorial-photo industry-feature-photo">
+            <img src="assets/photos/industry-floor-480.webp"
+              srcset="assets/photos/industry-floor-480.webp 480w, assets/photos/industry-floor-960.webp 960w"
+              sizes="(max-width: 768px) 92vw, (max-width: 1024px) 46vw, 560px" alt=""
+              width="960" height="720" loading="lazy" decoding="async" />
+            <figcaption>Illustrative industry photo</figcaption>
+          </figure>
+          <ul class="industries-grid" aria-label="Industries we serve">
+            <li class="industry-card" data-accent="blue">
+              <div class="industry-svg"><svg class="icon" aria-hidden="true">
+                  <use href="#i-factory" />
+                </svg></div>
+              <h3 class="industry-title">Manufacturing</h3>
+              <p class="industry-note">Costing &amp; reporting</p>
+            </li>
+            <li class="industry-card" data-accent="amber">
+              <div class="industry-svg"><svg class="icon" aria-hidden="true">
+                  <use href="#i-truck" />
+                </svg></div>
+              <h3 class="industry-title">Trading &amp; Export</h3>
+              <p class="industry-note">Multi-currency books</p>
+            </li>
+            <li class="industry-card" data-accent="violet">
+              <div class="industry-svg"><svg class="icon" aria-hidden="true">
+                  <use href="#i-briefcase" />
+                </svg></div>
+              <h3 class="industry-title">Professional Services</h3>
+              <p class="industry-note">Billing &amp; collections</p>
+            </li>
+            <li class="industry-card" data-accent="teal">
+              <div class="industry-svg"><svg class="icon" aria-hidden="true">
+                  <use href="#i-laptop" />
+                </svg></div>
+              <h3 class="industry-title">Technology &amp; SaaS</h3>
+              <p class="industry-note">Revenue reporting</p>
+            </li>
+            <li class="industry-card" data-accent="violet">
+              <div class="industry-svg"><svg class="icon" aria-hidden="true">
+                  <use href="#i-rocket" />
+                </svg></div>
+              <h3 class="industry-title">High-Growth Startups</h3>
+              <p class="industry-note">Cash flow visibility</p>
+            </li>
+            <li class="industry-card" data-accent="blue">
+              <div class="industry-svg"><svg class="icon" aria-hidden="true">
+                  <use href="#i-building" />
+                </svg></div>
+              <h3 class="industry-title">MSMEs &amp; Corporates</h3>
+              <p class="industry-note">Books &amp; compliance</p>
+            </li>
+          </ul>
         </div>
       </div>
     </section>
@@ -1351,21 +1358,27 @@
 
     <section class="section deliverable-section" id="sample-deliverable" aria-labelledby="deliverable-title">
       <div class="container deliverable-layout">
-        <div>
+        <div class="report-intro">
           <span class="deliverable-kicker">Illustrative sample · Global Accounting</span>
-          <h2 id="deliverable-title" class="section-title">What’s in a month-end reporting pack?</h2>
-          <p class="section-desc">A sample outline, not a real client report. The contents vary by engagement.</p>
+          <h2 id="deliverable-title" class="section-title">Inside a month-end reporting pack</h2>
+          <p class="section-desc">An illustrative outline. Your reports depend on the scope we agree.</p>
           <a href="#consultation" class="service-link audience-route"
             data-desk="International Outsourced Accounting" data-service="Virtual CFO / MIS Reporting">
             Ask about month-end reporting <svg class="icon icon-xs" aria-hidden="true"><use href="#i-arrow-right" /></svg>
           </a>
         </div>
+        <figure class="editorial-photo report-photo">
+          <img src="assets/photos/accounting-setup-480.webp"
+            srcset="assets/photos/accounting-setup-480.webp 480w, assets/photos/accounting-setup-960.webp 960w"
+            sizes="(max-width: 768px) 92vw, (max-width: 1024px) 46vw, 560px" alt="Calculator and printed charts on a desk"
+            width="960" height="720" loading="lazy" decoding="async" />
+        </figure>
         <details class="report-details adaptive-details" open>
           <summary>See what’s included</summary>
           <ul class="deliverable-list" aria-label="Sample reporting pack contents">
-            <li><span aria-hidden="true">01</span><div><h3>Management summary</h3><p>Profit and loss, balance sheet, and notes on what changed since last month.</p></div></li>
-            <li><span aria-hidden="true">02</span><div><h3>Reconciliation notes</h3><p>Which bank and ledger balances were checked, and which items still need review.</p></div></li>
-            <li><span aria-hidden="true">03</span><div><h3>Open items and next steps</h3><p>Missing documents, decisions to make, and who needs to follow up.</p></div></li>
+            <li><span aria-hidden="true">01</span><div><h3>Management summary</h3><p>Profit, balance sheet, and what changed.</p></div></li>
+            <li><span aria-hidden="true">02</span><div><h3>Reconciliation notes</h3><p>Balances checked and items still under review.</p></div></li>
+            <li><span aria-hidden="true">03</span><div><h3>Open items and next steps</h3><p>Missing documents, decisions, and next actions.</p></div></li>
           </ul>
         </details>
       </div>
@@ -1378,15 +1391,13 @@
           <div class="why-content-side">
             <div class="kicker-badge"><span class="pulse-dot" aria-hidden="true"></span> The MGCASA Difference</div>
             <h2 class="why-headline word-reveal">
-              <span class="reveal-word" style="--word-index:0">Structured</span>
-              <span class="reveal-word" style="--word-index:1">Execution.</span><br />
-              <span class="reveal-word gold-text" style="--word-index:2">Led</span>
-              <span class="reveal-word gold-text" style="--word-index:3">by</span>
-              <span class="reveal-word gold-text" style="--word-index:4">Chartered</span>
-              <span class="reveal-word gold-text" style="--word-index:5">Accountants.</span>
+              <span class="reveal-word" style="--word-index:0">Clear</span>
+              <span class="reveal-word" style="--word-index:1">process.</span><br />
+              <span class="reveal-word gold-text" style="--word-index:2">CA-led</span>
+              <span class="reveal-word gold-text" style="--word-index:3">review.</span>
             </h2>
             <p class="why-intro-desc">
-              An outsourced team with the review and visibility you’d expect in-house.
+              Partner review and clear handovers.
             </p>
 
             <div class="differentiators-grid">

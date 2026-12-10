@@ -26,6 +26,8 @@ Responsive WebP crops, used under the [Unsplash License](https://unsplash.com/li
 | Asset family | Source |
 | --- | --- |
 | `advisory-boardroom-*.webp` | [Aleksandrs Karevs, conference room](https://unsplash.com/photos/a-conference-room-with-a-large-table-and-chairs-ZCDA1-cih6o) |
+| `accounting-setup-*.webp` | [Cht Gsml, calculator and charts](https://unsplash.com/photos/desk-with-calculator-charts-and-binders-FVwy7PBiSUo) |
+| `industry-floor-*.webp` | [LISK OBE, industrial interior](https://unsplash.com/photos/industrial-factory-interior-with-large-machinery-and-overhead-lighting-cdBOHC22CU4) |
 | `document-review-*.webp` | [Olena Kholina, document review](https://unsplash.com/photos/two-people-reviewing-documents-at-a-table-MhqUBTxQ3Hw) |
 | `mumbai-harbour-*.webp` | [Zoshua Colah, Mumbai skyline across the harbour](https://unsplash.com/photos/mumbai-skyline-across-harbour-at-dusk-oDVWONwQEF8) |
 | `reporting-workspace-*.webp` | [SumUp, laptop and paperwork](https://unsplash.com/photos/a-person-sitting-at-a-desk-with-a-laptop-and-papers-YDe0nOZyLHI) |
