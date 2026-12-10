@@ -351,7 +351,7 @@ document.addEventListener('DOMContentLoaded', () => {
     let heroVisible = false;
     let photoTimer;
 
-    const canRotate = () => !paused && !motionPreference.matches && heroVisible && !document.hidden;
+    const canRotate = () => !mobileDockMQ.matches && !paused && !motionPreference.matches && heroVisible && !document.hidden;
     const setPauseLabel = () => {
       toggle.hidden = motionPreference.matches;
       toggle.toggleAttribute('data-paused', paused);
@@ -413,6 +413,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
     motionPreference.addEventListener('change', () => setPaused(motionPreference.matches));
     document.addEventListener('visibilitychange', schedulePhoto);
+    mobileDockMQ.addEventListener('change', schedulePhoto);
     if ('IntersectionObserver' in window) {
       new IntersectionObserver(([entry]) => {
         heroVisible = entry.intersectionRatio >= .2;
@@ -532,6 +533,14 @@ document.addEventListener('DOMContentLoaded', () => {
   /* ------------------------------------------------------------------------
      8. Mobile Pillar Segmented Switcher
      ------------------------------------------------------------------------ */
+  // Show concise previews on phones; keep full detail open on wider screens.
+  const adaptiveDetails = document.querySelectorAll('.adaptive-details');
+  const syncDetailLayout = () => {
+    adaptiveDetails.forEach(details => { details.open = !mobileDockMQ.matches; });
+  };
+  syncDetailLayout();
+  mobileDockMQ.addEventListener('change', syncDetailLayout);
+
   document.querySelector('.pillars-section')?.setAttribute('data-desk-ready', '');
   document.querySelectorAll('.pillar-toggle-btn').forEach(button => {
     button.addEventListener('click', () => {
