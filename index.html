@@ -118,7 +118,7 @@
   </style>
 
   <!-- Main stylesheet -->
-  <link rel="stylesheet" href="styles.css?v=20261210-28" />
+  <link rel="stylesheet" href="styles.css?v=20261210-30" />
 
   <!-- Structured Data: AccountingService & FAQPage -->
   <script type="application/ld+json">
@@ -528,9 +528,14 @@
     <section class="hero" id="home">
       <div class="hero-backdrop" id="hero-backdrop" aria-hidden="true">
         <div class="hero-slide hero-slide--city is-active">
-          <img src="assets/photos/mumbai-harbour-480.webp"
-            srcset="assets/photos/mumbai-harbour-480.webp 480w, assets/photos/mumbai-harbour-960.webp 960w, assets/photos/mumbai-harbour-1440.webp 1440w"
-            sizes="100vw" alt="" decoding="async" fetchpriority="high" />
+          <picture>
+            <source media="(max-width: 600px)"
+              srcset="assets/photos/mumbai-harbour-480.webp 480w, assets/photos/mumbai-harbour-960.webp 960w"
+              sizes="100vw" />
+            <img src="assets/photos/mumbai-harbour-480.webp"
+              srcset="assets/photos/mumbai-harbour-480.webp 480w, assets/photos/mumbai-harbour-960.webp 960w, assets/photos/mumbai-harbour-1440.webp 1440w"
+              sizes="100vw" alt="" decoding="async" fetchpriority="high" />
+          </picture>
         </div>
         <div class="hero-slide hero-slide--review" data-photo="assets/photos/document-review-480.webp"
           data-photo-set="assets/photos/document-review-480.webp 480w, assets/photos/document-review-960.webp 960w, assets/photos/document-review-1440.webp 1440w"></div>
@@ -1773,57 +1778,63 @@
   </main>
 
   <!-- Footer -->
-  <footer class="footer">
+  <footer class="footer" aria-label="Site footer">
     <div class="container">
-      <div class="footer-grid">
+      <div class="footer-cta">
         <div>
+          <h2>Let’s talk about your books.</h2>
+          <p>Accounting, tax, or compliance. Start with a consultation.</p>
+        </div>
+        <a href="#consultation" class="btn btn-primary">
+          Request a Consultation <svg class="icon icon-xs" aria-hidden="true"><use href="#i-arrow-right" /></svg>
+        </a>
+      </div>
+
+      <div class="footer-grid">
+        <div class="footer-brand">
           <a href="#home" class="brand-logo" aria-label="MGCASA Advisory home">
             <img src="assets/mgcasa-logo-dark.svg" alt="MGCASA Advisory LLP" class="brand-mark brand-mark--dark"
               width="420" height="96" />
             <img src="assets/mgcasa-logo-light.svg" alt="MGCASA Advisory LLP" class="brand-mark brand-mark--light"
               width="420" height="96" />
           </a>
-          <p class="footer-desc">
-            A premier Chartered Accountant-led practice delivering high-precision international financial operations and
-            Indian corporate governance led by CA Ankush.
-          </p>
+          <p class="footer-desc">CA-led accounting for global teams and tax advisory for Indian businesses.</p>
         </div>
 
-        <div class="footer-col">
-          <h5>Practice Desks</h5>
+        <div class="footer-col footer-contact">
+          <h2>Get in touch</h2>
           <ul>
-            <li><a href="#pillars">Global Outsourced F&amp;A</a></li>
-            <li><a href="#pillars">Indian Tax &amp; GST Desk</a></li>
-            <li><a href="#services">Audit &amp; Assurance</a></li>
-            <li><a href="#services">Corporate Secretarial</a></li>
+            <li><a href="tel:+918657564492"><svg class="icon icon-xs" aria-hidden="true"><use href="#i-phone" /></svg> +91 86575 64492</a></li>
+            <li><a href="mailto:CA.ankush@mgcasaadvisory.com"><svg class="icon icon-xs" aria-hidden="true"><use href="#i-mail" /></svg> <span>CA.ankush@mgcasaadvisory.com</span></a></li>
+            <li><a href="https://wa.me/918657564492" target="_blank" rel="noopener noreferrer" class="action-whatsapp"><img class="whatsapp-mark" src="assets/brands/whatsapp.svg" width="18" height="18" alt="" /> WhatsApp</a></li>
           </ul>
+          <p class="footer-hours"><svg class="icon icon-xs" aria-hidden="true"><use href="#i-clock" /></svg> Mon–Sat, 10 AM–7 PM IST</p>
         </div>
 
-        <div class="footer-col">
-          <h5>Quick Links</h5>
+        <nav class="footer-col" aria-labelledby="footer-explore">
+          <h2 id="footer-explore">Explore</h2>
+          <ul>
+            <li><a href="#services">Services</a></li>
+            <li><a href="#pillars">Practice Desks</a></li>
+            <li><a href="#industries">Industries</a></li>
+            <li><a href="#stack">Platforms</a></li>
+          </ul>
+        </nav>
+
+        <nav class="footer-col" aria-labelledby="footer-firm">
+          <h2 id="footer-firm">The firm</h2>
           <ul>
             <li><a href="#about">About MGCASA</a></li>
-            <li><a href="#workflow">Engagement Model</a></li>
-            <li><a href="#industries">Industries Served</a></li>
-            <li><a href="#stack">Software Ecosystems</a></li>
-            <li><a href="#faqs">Client FAQs</a></li>
+            <li><a href="#workflow">How We Work</a></li>
+            <li><a href="#why-us">Why MGCASA</a></li>
+            <li><a href="#faqs">FAQs</a></li>
           </ul>
-        </div>
-
-        <div class="footer-col">
-          <h5>Head Office &amp; Direct Desk</h5>
-          <ul>
-            <li><a href="tel:+918657564492">+91 86575 64492</a></li>
-            <li><a href="mailto:CA.ankush@mgcasaadvisory.com">CA.ankush@mgcasaadvisory.com</a></li>
-            <li><a href="https://wa.me/918657564492" target="_blank" rel="noopener noreferrer" class="action-whatsapp"><img class="whatsapp-mark" src="assets/brands/whatsapp.svg" width="18" height="18" alt="" /> WhatsApp Desk</a></li>
-            <li><a href="#contact">Book Discovery Session</a></li>
-          </ul>
-        </div>
+        </nav>
       </div>
 
       <div class="footer-bottom">
-        <div>&copy; <span id="footer-year">2026</span> MGCASA ADVISORY LLP. All Rights Reserved.</div>
-        <div class="footer-credit">MGCASA Advisory LLP</div>
+        <span>&copy; <span id="footer-year">2026</span> MGCASA Advisory LLP</span>
+        <a href="#home" class="footer-top-link">Back to top <svg class="icon icon-xs" aria-hidden="true"><use href="#i-arrow-up" /></svg></a>
       </div>
     </div>
   </footer>
@@ -1856,7 +1867,7 @@
     </svg>
   </button>
 
-  <script src="script.js?v=20261210-17" defer></script>
+  <script src="script.js?v=20261210-18" defer></script>
 </body>
 
 </html>

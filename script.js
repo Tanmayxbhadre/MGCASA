@@ -210,9 +210,11 @@ document.addEventListener('DOMContentLoaded', () => {
   const backToTopBtn = document.getElementById('back-to-top');
   const mobileBar = document.getElementById('mobile-action-bar');
   const contactSection = document.getElementById('contact');
+  const siteFooter = document.querySelector('footer.footer');
   const heroPrimary = document.querySelector('.hero-primary-cta');
   let heroPrimaryInView = Boolean(heroPrimary);
   let contactInView = false;
+  let footerInView = false;
   let scrollRaf = null;
   const progress = document.getElementById('scroll-progress');
   const heroTrace = document.querySelector('.hero-market-lines');
@@ -253,7 +255,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (!mobileBar) return;
     const editing = document.activeElement?.matches('#consultation-form input, #consultation-form select, #consultation-form textarea');
     const reading = dockHiddenForReading && !mobileBar.contains(document.activeElement);
-    const hide = contactInView || heroPrimaryInView || menuIsOpen() || editing || reading;
+    const hide = contactInView || footerInView || heroPrimaryInView || menuIsOpen() || editing || reading;
     if (hide === previousDockVisibility) return;
     previousDockVisibility = hide;
     mobileBar.classList.toggle('is-hidden', hide);
@@ -269,11 +271,19 @@ document.addEventListener('DOMContentLoaded', () => {
     heroPrimaryInView = false;
   }
 
-  if ('IntersectionObserver' in window && contactSection) {
-    new IntersectionObserver(([entry]) => {
-      contactInView = entry.isIntersecting;
+  if ('IntersectionObserver' in window) {
+    const contactObserver = new IntersectionObserver(entries => {
+      for (const entry of entries) {
+        if (entry.target === contactSection) contactInView = entry.isIntersecting;
+        if (entry.target === siteFooter) footerInView = entry.isIntersecting;
+      }
       updateMobileBarVisibility();
-    }, { threshold: 0 }).observe(contactSection);
+    }, { threshold: 0 });
+    if (contactSection) contactObserver.observe(contactSection);
+    if (siteFooter) {
+      siteFooter.setAttribute('data-dock-managed', '');
+      contactObserver.observe(siteFooter);
+    }
   }
   mobileBar?.addEventListener('focusout', () => requestAnimationFrame(updateMobileBarVisibility));
   contactSection?.addEventListener('focusin', updateMobileBarVisibility);
