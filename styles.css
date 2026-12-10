@@ -1497,15 +1497,26 @@ body.menu-open .nav-actions {
 /* ==========================================================================
    Practice Desks (Pillars)
    ========================================================================== */
-.network-banner {
-  margin-bottom: var(--s-3);
-  overflow: hidden;
-}
+.pillar-title-break, .network-banner { display: none; }
+.pillar-intro .section-header { text-align: left; }
 
-.network-banner img {
-  margin-inline: auto;
-  max-height: 220px;
-  width: auto;
+@media (min-width: 769px) {
+  .pillars-section { padding-block: clamp(34px, 4.5vw, 62px); }
+  .pillar-intro {
+    display: grid;
+    grid-template-columns: minmax(0, .92fr) minmax(0, 1.08fr);
+    align-items: center;
+    gap: clamp(10px, 2vw, 32px);
+    margin-bottom: clamp(16px, 2vw, 28px);
+  }
+  .pillar-intro .section-header { margin: 0; }
+  .pillar-intro .kicker-badge {
+    padding-inline: 0;
+    border: 0;
+    background: none;
+  }
+  .pillar-title-break, .network-banner { display: block; }
+  .network-banner img { height: auto; width: 100%; }
 }
 
 .pillar-toggle-wrap { display: none; }
@@ -3524,4 +3535,20 @@ textarea.form-control {
 }
 @media (max-width: 359px) {
   .industry-feature .industry-svg { width: 29px; height: 29px; }
+}
+
+@media (min-width: 769px) {
+  .pillars-grid .pillar-card {
+    --desk-inset: clamp(16px, 2vw, 24px);
+    padding: 0 var(--desk-inset) var(--desk-inset);
+    box-shadow: none;
+  }
+  .pillars-grid .pillar-img-header--photo {
+    margin-inline: calc(-1 * var(--desk-inset));
+    border: 0;
+    border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+    aspect-ratio: 2.3;
+  }
+  .pillars-grid .pillar-top { padding-top: 2px; }
+  .pillars-grid .desk-details { border-top: 1px solid var(--border-subtle); }
 }
