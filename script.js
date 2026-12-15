@@ -14,13 +14,7 @@ document.addEventListener('DOMContentLoaded', () => {
   if (yearEl) yearEl.textContent = String(new Date().getFullYear());
 
   const marquee = document.querySelector('.country-marquee');
-  const marqueeToggle = marquee?.querySelector('.marquee-toggle');
-  if (marquee && marqueeToggle) {
-    marqueeToggle.addEventListener('click', () => {
-      const paused = marquee.toggleAttribute('data-paused');
-      marqueeToggle.setAttribute('aria-label', paused ? 'Resume country scrolling' : 'Pause country scrolling');
-    });
-    marqueeToggle.hidden = false;
+  if (marquee) {
     marquee.setAttribute('data-marquee-ready', '');
     const marketGroup = marquee.querySelector('.marquee-group');
     if (marketGroup && 'ResizeObserver' in window && !reducedMotion) {
@@ -51,7 +45,7 @@ document.addEventListener('DOMContentLoaded', () => {
       try { localStorage.setItem('mgcasa_theme', theme); } catch (_) {}
     }
   };
-  setTheme(root.dataset.theme || 'dark');
+  setTheme(root.dataset.theme || 'light');
 
   themeToggleBtn?.addEventListener('click', () => {
     setTheme(root.dataset.theme === 'dark' ? 'light' : 'dark', true);
@@ -87,7 +81,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   const isMobileNav = () => mobileNavMQ.matches;
   const drawerBackground = [...document.querySelectorAll(
-    '.top-bar, .skip-link, .brand-logo, .nav-actions, #main-content, .footer, #back-to-top'
+    '.skip-link, .brand-logo, .nav-actions, #main-content, .footer, #back-to-top'
   )];
   const setDrawerBackground = open => {
     drawerBackground.forEach(el => { el.inert = open; });
@@ -217,10 +211,7 @@ document.addEventListener('DOMContentLoaded', () => {
   let footerInView = false;
   let scrollRaf = null;
   const progress = document.getElementById('scroll-progress');
-  const heroTrace = document.querySelector('.hero-market-lines');
-  const drawHeroTrace = !reducedMotion && finePointer;
   let maxScroll = 1;
-  let previousDrift = -1;
   let previousDockVisibility = null;
   let dockHiddenForReading = false;
   let dockScrollAnchor = Math.max(0, window.scrollY);
@@ -299,13 +290,6 @@ document.addEventListener('DOMContentLoaded', () => {
     if (backToTopBtn && !mobileDockMQ.matches && backToTopBtn.hidden !== (y < 480)) {
       backToTopBtn.hidden = y < 480;
     }
-    if (drawHeroTrace && !mobileDockMQ.matches && heroTrace) {
-      const drift = Math.min(54, Math.max(0, Math.round(y * .16)));
-      if (drift !== previousDrift) {
-        heroTrace.style.setProperty('--hero-drift', `${drift}px`);
-        previousDrift = drift;
-      }
-    }
 
     updateMobileBarVisibility();
   };
@@ -327,7 +311,7 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   /* ------------------------------------------------------------------------
-     5. Active Section Scroll-Spy, Hero Particles Pause & Workflow Connector
+     5. Active Section Scroll-Spy, Hero Photography & Workflow Connector
      ------------------------------------------------------------------------ */
   const spyLinks = [...document.querySelectorAll('[data-spy]')];
   if ('IntersectionObserver' in window && spyLinks.length) {
@@ -352,21 +336,14 @@ document.addEventListener('DOMContentLoaded', () => {
   if (heroBackdrop && photoControls) {
     const slides = [...heroBackdrop.querySelectorAll('.hero-slide')];
     const dots = [...photoControls.querySelectorAll('.hero-photo-dot')];
-    const toggle = photoControls.querySelector('.hero-photo-play');
-    const motionPreference = matchMedia('(prefers-reduced-motion: reduce)');
     const readyImages = new Map();
+    const motionPreference = matchMedia('(prefers-reduced-motion: reduce)');
+    const photoInterval = 6000;
+    let inView = true;
+    let photoTimer;
     let index = 0;
     let selection = 0;
-    let paused = motionPreference.matches;
-    let heroVisible = false;
-    let photoTimer;
 
-    const canRotate = () => !mobileDockMQ.matches && !paused && !motionPreference.matches && heroVisible && !document.hidden;
-    const setPauseLabel = () => {
-      toggle.hidden = motionPreference.matches;
-      toggle.toggleAttribute('data-paused', paused);
-      toggle.setAttribute('aria-label', paused ? 'Resume background slideshow' : 'Pause background slideshow');
-    };
     const loadPhoto = slide => {
       if (!slide.dataset.photo) return Promise.resolve(true);
       if (!readyImages.has(slide)) {
@@ -385,52 +362,44 @@ document.addEventListener('DOMContentLoaded', () => {
       }
       return readyImages.get(slide);
     };
-    const showPhoto = async (next, automatic = false) => {
-      const pending = ++selection;
-      const ready = await loadPhoto(slides[next]);
-      if (!ready || selection !== pending || (automatic && !canRotate())) return false;
-      slides[index].classList.remove('is-active');
-      slides[next].classList.add('is-active');
-      dots[index].setAttribute('aria-pressed', 'false');
-      dots[next].setAttribute('aria-pressed', 'true');
-      index = next;
-      return true;
-    };
+    const canRotate = () => inView && !document.hidden && !motionPreference.matches;
     const schedulePhoto = () => {
       clearTimeout(photoTimer);
-      if (!canRotate()) return;
-      photoTimer = setTimeout(async () => {
-        const next = (index + 1) % slides.length;
-        const changed = await showPhoto(next, true);
-        if (!changed && canRotate() && index !== next) {
-          await showPhoto((next + 1) % slides.length, true);
-        }
-        schedulePhoto();
-      }, 6500);
+      if (canRotate()) {
+        photoTimer = setTimeout(() => showPhoto((index + 1) % slides.length, true), photoInterval);
+      }
     };
-    const setPaused = value => {
-      paused = value;
-      setPauseLabel();
+    const showPhoto = async (next, automatic = false) => {
+      clearTimeout(photoTimer);
+      const pending = ++selection;
+      // Keep the current image visible while decoding, skipping failed photos on autoplay.
+      while (next !== index) {
+        const ready = await loadPhoto(slides[next]);
+        if (selection !== pending || (automatic && !canRotate())) return;
+        if (ready) {
+          heroBackdrop.querySelector('.is-previous')?.classList.remove('is-previous');
+          slides[index].classList.replace('is-active', 'is-previous');
+          slides[next].classList.add('is-active');
+          dots[index].setAttribute('aria-pressed', 'false');
+          dots[next].setAttribute('aria-pressed', 'true');
+          index = next;
+          break;
+        }
+        if (!automatic) break;
+        next = (next + 1) % slides.length;
+      }
       schedulePhoto();
     };
-    dots.forEach((dot, next) => dot.addEventListener('click', () => {
-      setPaused(true);
-      showPhoto(next);
-    }));
-    toggle.addEventListener('click', () => setPaused(!paused));
-    photoControls.addEventListener('focusin', event => {
-      if (event.target.matches(':focus-visible')) setPaused(true);
-    });
-    motionPreference.addEventListener('change', () => setPaused(motionPreference.matches));
+    dots.forEach((dot, next) => dot.addEventListener('click', () => showPhoto(next)));
+    motionPreference.addEventListener('change', schedulePhoto);
     document.addEventListener('visibilitychange', schedulePhoto);
-    mobileDockMQ.addEventListener('change', schedulePhoto);
     if ('IntersectionObserver' in window) {
       new IntersectionObserver(([entry]) => {
-        heroVisible = entry.intersectionRatio >= .2;
+        inView = entry.isIntersecting;
         schedulePhoto();
-      }, { threshold: .2 }).observe(heroBackdrop);
+      }).observe(heroBackdrop);
     }
-    setPauseLabel();
+    schedulePhoto();
     photoControls.hidden = false;
   }
 

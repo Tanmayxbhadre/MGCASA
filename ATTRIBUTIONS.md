@@ -20,6 +20,12 @@ All visual assets stored under `/assets` are documented below. Replace any place
 - `assets/photos/team-workspace.jpg`, `assets/photos/finance-work.jpg`, `assets/photos/global-business.jpg`, `assets/photos/office-background.jpg`, `assets/photos/team-meeting.jpg`: Existing repository photography (**TODO:** verify source license/photographer attribution with CA Ankush before final public launch).
 - `assets/testimonials/client-01.jpg`, `client-02.jpg`, `client-03.jpg`: Legacy placeholder portraits — **no longer surfaced in the live `#testimonials` cards** (cards are clearly marked as placeholder structure awaiting real consented client quotes and permissions).
 
+## Homepage photography
+The built-in image generation tool created three illustrative photographs. The people and offices are fictional.
+- `assets/photos/advisory-session.webp` shows an advisory session.
+- `assets/photos/international-desk.webp` illustrates global accounting.
+- `assets/photos/indian-tax-desk.webp` illustrates Indian tax and compliance.
+
 ## Published-site stock photos
 Responsive WebP crops, used under the [Unsplash License](https://unsplash.com/license). These images illustrate the work or its setting; they do not show MGCASA staff, premises, or clients.
 
@@ -33,7 +39,7 @@ Responsive WebP crops, used under the [Unsplash License](https://unsplash.com/li
 | `reporting-workspace-*.webp` | [SumUp, laptop and paperwork](https://unsplash.com/photos/a-person-sitting-at-a-desk-with-a-laptop-and-papers-YDe0nOZyLHI) |
 
 ## Fonts
-- **Playfair Display** & **Plus Jakarta Sans**: Loaded via Google Fonts stylesheet with `display=swap` fallback to system `Georgia` / `sans-serif`.
+- **Playfair Display** & **Plus Jakarta Sans**: The homepage uses local variable fonts from Fontsource under the SIL Open Font License. See [Playfair Display](assets/fonts/playfair-display-OFL.txt) and [Plus Jakarta Sans](assets/fonts/plus-jakarta-sans-OFL.txt).
 
 ## Country Flags
 - `assets/flags/*.svg`: [flag-icons v7.3.2](https://github.com/lipis/flag-icons/tree/v7.3.2/flags/4x3), copyright Panayiotis Lipiridis, MIT. A copy of the notice is in `assets/flags/LICENSE.txt`.
@@ -60,3 +66,6 @@ Responsive WebP crops, used under the [Unsplash License](https://unsplash.com/li
 | `rippling.svg` | [Rippling](https://www.rippling.com/favicons/favicon.svg) |
 | `approvalmax.svg` | [ApprovalMax](https://approvalmax.com/hubfs/approvalmax-logo.svg) |
 | `monday.svg` | [monday.com](https://cdn.prod.website-files.com/656da6fea306219773d04208/69f1f07236c38c800a45a687_monday-logo.svg) |
+
+## Animated globe
+The land dots in `globe.js` were sampled from [Natural Earth](https://www.naturalearthdata.com/) public domain land outlines at 1:50m via [World Atlas](https://github.com/topojson/world-atlas). The arcs illustrate markets served.

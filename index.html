@@ -7,7 +7,7 @@
   <title>MGCASA ADVISORY LLP | Global Outsourced Accounting &amp; Indian Tax Practice</title>
   <meta name="description"
     content="Chartered Accountant-led advisory led by CA Ankush. Delivering cross-border outsourced accounting for US, UK, Canada &amp; Australia and comprehensive GST, Direct Tax &amp; MCA compliance in India." />
-  <meta name="theme-color" content="#0A0A0A" />
+  <meta name="theme-color" content="#FFFFFF" />
   <link rel="canonical" href="https://mgcasa.vercel.app/" />
 
   <!-- Open Graph & Social Meta -->
@@ -39,10 +39,9 @@
       const paramTheme = new URLSearchParams(location.search).get('theme');
       let storedTheme = null;
       try { storedTheme = localStorage.getItem('mgcasa_theme'); } catch (_) { }
-      const systemLight = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches;
       const theme = (paramTheme === 'light' || paramTheme === 'dark')
         ? paramTheme
-        : (storedTheme === 'light' || storedTheme === 'dark' ? storedTheme : (systemLight ? 'light' : 'dark'));
+        : (storedTheme === 'light' || storedTheme === 'dark' ? storedTheme : 'light');
       root.dataset.theme = theme;
       root.classList.add('js');
       const meta = document.querySelector('meta[name="theme-color"]');
@@ -51,12 +50,9 @@
     })();
   </script>
 
-  <!-- Google Fonts (Playfair Display & Plus Jakarta Sans) -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link
-    href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600..700&amp;family=Plus+Jakarta+Sans:wght@400..800&amp;display=swap"
-    rel="stylesheet" />
+  <link rel="preload" href="assets/fonts/playfair-display.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="assets/fonts/playfair-display-italic.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="assets/fonts/plus-jakarta-sans.woff2" as="font" type="font/woff2" crossorigin />
 
   <!-- Critical Above-the-Fold Skeleton Styles -->
   <style>
@@ -118,7 +114,7 @@
   </style>
 
   <!-- Main stylesheet -->
-  <link rel="stylesheet" href="styles.css?v=20261210-31" />
+  <link rel="stylesheet" href="styles.css?v=20261215-4" />
 
   <!-- Structured Data: AccountingService & FAQPage -->
   <script type="application/ld+json">
@@ -416,34 +412,6 @@
   <!-- Skip Navigation Link -->
   <a href="#main-content" class="skip-link">Skip to main content</a>
 
-  <!-- Top Utility Announcement Bar -->
-  <div class="top-bar">
-    <div class="container top-bar-inner">
-      <div class="top-bar-left">
-        <a href="tel:+918657564492" class="top-bar-item">
-          <svg class="icon" aria-hidden="true">
-            <use href="#i-phone" />
-          </svg>
-          <span>+91 86575 64492</span>
-        </a>
-        <a href="mailto:CA.ankush@mgcasaadvisory.com" class="top-bar-item">
-          <svg class="icon" aria-hidden="true">
-            <use href="#i-mail" />
-          </svg>
-          <span>CA.ankush@mgcasaadvisory.com</span>
-        </a>
-      </div>
-      <div class="top-bar-right">
-        <span class="top-bar-tag">
-          <svg class="icon" aria-hidden="true">
-            <use href="#i-clock" />
-          </svg>
-          CA-Led Practice &bull; Mon&ndash;Sat 10 AM &ndash; 7 PM IST
-        </span>
-      </div>
-    </div>
-  </div>
-
   <!-- Header & Sticky Navigation -->
   <header class="header" id="site-header">
     <div class="container nav-wrap">
@@ -527,27 +495,17 @@
     <!-- Hero Section -->
     <section class="hero" id="home">
       <div class="hero-backdrop" id="hero-backdrop" aria-hidden="true">
-        <div class="hero-slide hero-slide--city is-active">
-          <picture>
-            <source media="(max-width: 600px)"
-              srcset="assets/photos/mumbai-harbour-480.webp 480w, assets/photos/mumbai-harbour-960.webp 960w"
-              sizes="100vw" />
-            <img src="assets/photos/mumbai-harbour-480.webp"
-              srcset="assets/photos/mumbai-harbour-480.webp 480w, assets/photos/mumbai-harbour-960.webp 960w, assets/photos/mumbai-harbour-1440.webp 1440w"
-              sizes="100vw" alt="" decoding="async" fetchpriority="high" />
-          </picture>
+        <div class="hero-slide hero-slide--session is-active">
+          <img src="assets/photos/advisory-session.webp" width="1923" height="818"
+            alt="" decoding="async" fetchpriority="high" />
         </div>
+        <div class="hero-slide hero-slide--city" data-photo="assets/photos/mumbai-harbour-960.webp"
+          data-photo-set="assets/photos/mumbai-harbour-960.webp 960w, assets/photos/mumbai-harbour-1440.webp 1440w"></div>
         <div class="hero-slide hero-slide--review" data-photo="assets/photos/document-review-480.webp"
           data-photo-set="assets/photos/document-review-480.webp 480w, assets/photos/document-review-960.webp 960w, assets/photos/document-review-1440.webp 1440w"></div>
         <div class="hero-slide hero-slide--office" data-photo="assets/photos/advisory-boardroom-480.webp"
           data-photo-set="assets/photos/advisory-boardroom-480.webp 480w, assets/photos/advisory-boardroom-960.webp 960w, assets/photos/advisory-boardroom-1440.webp 1440w"></div>
       </div>
-
-      <svg class="hero-market-lines" viewBox="0 0 560 430" fill="none" aria-hidden="true" focusable="false">
-        <path class="hero-market-grid" d="M40 95h500M40 160h500M40 225h500M40 290h500M40 355h500M105 48v340M200 48v340M295 48v340M390 48v340M485 48v340"/>
-        <path class="hero-market-trace" d="M42 345c58-12 73-64 117-67s61 26 109 2 58-79 102-91 58 4 91-24 42-47 74-70"/>
-        <circle class="hero-market-point" cx="535" cy="95" r="4"/>
-      </svg>
 
       <div class="container hero-content">
         <div class="hero-copy">
@@ -572,7 +530,8 @@
                 <use href="#i-arrow-right" />
               </svg>
             </a>
-            <a href="#services" class="btn btn-secondary hero-service-link">Explore Services <span aria-hidden="true">↓</span></a>
+            <a href="#services" class="btn btn-secondary hero-service-link">Explore Services
+              <svg class="icon" aria-hidden="true"><use href="#i-chevron-down" /></svg></a>
           </div>
 
           <p class="hero-trust-note hero-stagger">
@@ -585,13 +544,10 @@
 
       <div class="container hero-background-controls" role="group" aria-label="Background photos" hidden>
         <div class="hero-photo-controls-rail">
-          <button type="button" class="hero-photo-dot" data-photo-index="0" aria-label="Show Mumbai harbour background" aria-pressed="true"></button>
-          <button type="button" class="hero-photo-dot" data-photo-index="1" aria-label="Show document review background" aria-pressed="false"></button>
-          <button type="button" class="hero-photo-dot" data-photo-index="2" aria-label="Show meeting room background" aria-pressed="false"></button>
-          <button type="button" class="hero-photo-play" aria-label="Pause background slideshow">
-            <svg class="hero-photo-pause-icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5v14m6-14v14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-            <svg class="hero-photo-play-icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="m8 5 11 7-11 7z" fill="currentColor"/></svg>
-          </button>
+          <button type="button" class="hero-photo-dot" data-photo-index="0" aria-label="Show advisory session background" aria-pressed="true"></button>
+          <button type="button" class="hero-photo-dot" data-photo-index="1" aria-label="Show Mumbai harbour background" aria-pressed="false"></button>
+          <button type="button" class="hero-photo-dot" data-photo-index="2" aria-label="Show document review background" aria-pressed="false"></button>
+          <button type="button" class="hero-photo-dot" data-photo-index="3" aria-label="Show meeting room background" aria-pressed="false"></button>
         </div>
       </div>
 
@@ -602,36 +558,27 @@
           <span>Markets we serve</span>
         </div>
         <div class="marquee-viewport">
-          <div class="marquee-track" id="country-marquee-track">
+          <div class="marquee-track">
             <div class="marquee-group">
+              <div class="country-item"><img class="country-flag" src="assets/flags/ae.svg" width="24" height="18" alt="" decoding="async" /><span class="country-name">UAE</span></div>
+              <div class="country-item"><img class="country-flag" src="assets/flags/sg.svg" width="24" height="18" alt="" decoding="async" /><span class="country-name">Singapore</span></div>
               <div class="country-item"><img class="country-flag" src="assets/flags/in.svg" width="24" height="18" alt="" decoding="async" /><span class="country-name">India</span></div>
               <div class="country-item"><img class="country-flag" src="assets/flags/us.svg" width="24" height="18" alt="" decoding="async" /><span class="country-name">United States</span></div>
               <div class="country-item"><img class="country-flag" src="assets/flags/gb.svg" width="24" height="18" alt="" decoding="async" /><span class="country-name">United Kingdom</span></div>
               <div class="country-item"><img class="country-flag" src="assets/flags/ca.svg" width="24" height="18" alt="" decoding="async" /><span class="country-name">Canada</span></div>
               <div class="country-item"><img class="country-flag" src="assets/flags/au.svg" width="24" height="18" alt="" decoding="async" /><span class="country-name">Australia</span></div>
-              <div class="country-item"><img class="country-flag" src="assets/flags/ae.svg" width="24" height="18" alt="" decoding="async" /><span class="country-name">UAE</span></div>
-              <div class="country-item"><img class="country-flag" src="assets/flags/sg.svg" width="24" height="18" alt="" decoding="async" /><span class="country-name">Singapore</span></div>
             </div>
             <div class="marquee-group" aria-hidden="true">
+              <div class="country-item"><img class="country-flag" src="assets/flags/ae.svg" width="24" height="18" alt="" decoding="async" /><span class="country-name">UAE</span></div>
+              <div class="country-item"><img class="country-flag" src="assets/flags/sg.svg" width="24" height="18" alt="" decoding="async" /><span class="country-name">Singapore</span></div>
               <div class="country-item"><img class="country-flag" src="assets/flags/in.svg" width="24" height="18" alt="" decoding="async" /><span class="country-name">India</span></div>
               <div class="country-item"><img class="country-flag" src="assets/flags/us.svg" width="24" height="18" alt="" decoding="async" /><span class="country-name">United States</span></div>
               <div class="country-item"><img class="country-flag" src="assets/flags/gb.svg" width="24" height="18" alt="" decoding="async" /><span class="country-name">United Kingdom</span></div>
               <div class="country-item"><img class="country-flag" src="assets/flags/ca.svg" width="24" height="18" alt="" decoding="async" /><span class="country-name">Canada</span></div>
               <div class="country-item"><img class="country-flag" src="assets/flags/au.svg" width="24" height="18" alt="" decoding="async" /><span class="country-name">Australia</span></div>
-              <div class="country-item"><img class="country-flag" src="assets/flags/ae.svg" width="24" height="18" alt="" decoding="async" /><span class="country-name">UAE</span></div>
-              <div class="country-item"><img class="country-flag" src="assets/flags/sg.svg" width="24" height="18" alt="" decoding="async" /><span class="country-name">Singapore</span></div>
             </div>
           </div>
         </div>
-        <button type="button" class="marquee-toggle" aria-controls="country-marquee-track"
-          aria-label="Pause country scrolling" hidden>
-          <svg class="marquee-toggle-pause" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M9 5v14m6-14v14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
-          </svg>
-          <svg class="marquee-toggle-play" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
-            <path d="m8 5 11 7-11 7z" fill="currentColor" />
-          </svg>
-        </button>
       </div>
     </section>
 
@@ -803,13 +750,8 @@
             <h2 class="section-title">Two desks.<br class="pillar-title-break" /> <span class="gold-text">One advisory team.</span></h2>
           </div>
 
-          <div class="network-banner">
-            <img src="assets/global-network.svg" class="theme-img--dark"
-              alt="Network connecting the India hub to the US, Canada, UK, UAE, Singapore and Australia."
-              width="800" height="240" loading="lazy" decoding="async" />
-            <img src="assets/global-network-light.svg" class="theme-img--light"
-              alt="Network connecting the India hub to the US, Canada, UK, UAE, Singapore and Australia."
-              width="800" height="240" loading="lazy" decoding="async" />
+          <div class="network-banner" role="img" aria-label="India linked to the US, Canada, UK, UAE, Singapore and Australia">
+            <canvas id="market-globe" class="market-globe" width="480" height="480" aria-hidden="true"></canvas>
           </div>
         </div>
 
@@ -829,8 +771,8 @@
           <!-- Pillar 1: Global Outsourcing -->
           <article class="pillar-card active-mobile-pillar spotlight-surface tilt-card" id="global-pillar" aria-labelledby="global-pillar-title">
             <div class="pillar-img-header pillar-img-header--photo">
-              <img src="assets/photos/reporting-workspace-480.webp" srcset="assets/photos/reporting-workspace-480.webp 480w, assets/photos/reporting-workspace-960.webp 960w" sizes="(max-width: 768px) 92vw, 640px"
-                alt="A laptop and printed documents used to illustrate reporting" width="960" height="600" loading="lazy" decoding="async" />
+              <img src="assets/photos/international-desk.webp" alt="A laptop and report overlooking the London skyline"
+                width="1903" height="826" loading="lazy" decoding="async" />
               <span class="photo-tag">US &bull; UK &bull; CA &bull; AU</span>
             </div>
             <div class="pillar-top">
@@ -891,9 +833,8 @@
           <!-- Pillar 2: Indian Compliance -->
           <article class="pillar-card spotlight-surface tilt-card" id="domestic-pillar" aria-labelledby="domestic-pillar-title">
             <div class="pillar-img-header pillar-img-header--photo">
-              <img src="assets/photos/document-review-480.webp" srcset="assets/photos/document-review-480.webp 480w, assets/photos/document-review-960.webp 960w" sizes="(max-width: 768px) 92vw, 640px"
-                alt="Hands pointing to a printed document during a review" width="960" height="600"
-                loading="lazy" decoding="async" />
+              <img src="assets/photos/indian-tax-desk.webp" alt="Reviewing a ledger by a window overlooking Mumbai"
+                width="1902" height="827" loading="lazy" decoding="async" />
               <span class="photo-tag">GST &bull; TDS &bull; MCA</span>
             </div>
             <div class="pillar-top">
@@ -1869,7 +1810,8 @@
     </svg>
   </button>
 
-  <script src="script.js?v=20261210-18" defer></script>
+  <script src="script.js?v=20261215-4" defer></script>
+  <script src="globe.js?v=20261215-4" defer></script>
 </body>
 
 </html>
