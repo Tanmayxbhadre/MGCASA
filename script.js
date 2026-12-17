@@ -199,23 +199,22 @@ document.addEventListener('DOMContentLoaded', () => {
   menuBtn?.addEventListener('click', () => (menuIsOpen() ? closeMenu() : openMenu()));
   closeNavBtn?.addEventListener('click', closeMenu);
   backdrop?.addEventListener('click', closeMenu);
-  nav?.querySelectorAll('a').forEach(link => link.addEventListener('click', event => {
-    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-    if (link.hasAttribute('data-nav-service')) revealNavService(link.hash);
-    const desk = link.dataset.navDesk;
-    if (desk) document.querySelector(`.pillar-toggle-btn[data-target="${desk}"]`)?.click();
-    closeDropdown();
-    if (isMobileNav()) closeMenu(false);
-  }));
   document.addEventListener('click', event => {
     const link = event.target.closest?.('a[href^="#"]');
     if (!link || event.defaultPrevented || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-    // Pointer navigation should scroll, not flash a focus ring around a whole section.
-    if (event.detail && !link.classList.contains('skip-link')) return;
-    const target = document.getElementById(link.hash.slice(1));
+    const target = getHashTarget(link.hash);
     if (!target) return;
-    if (!target.hasAttribute('tabindex')) target.tabIndex = -1;
-    target.focus({ preventScroll: true });
+    const fromMenu = nav?.contains(link);
+    if (fromMenu) {
+      closeDropdown();
+      if (isMobileNav()) closeMenu(false);
+    }
+    // Reveal the destination before the browser scrolls, even for a repeated click to the same hash.
+    revealNavTarget(target);
+    if (!event.detail || link.classList.contains('skip-link')) {
+      if (!target.hasAttribute('tabindex')) target.tabIndex = -1;
+      target.focus({ preventScroll: true });
+    }
   });
 
   // Swipe-right gesture to dismiss mobile drawer
@@ -261,6 +260,16 @@ document.addEventListener('DOMContentLoaded', () => {
      4. Unified Scroll Engine: Progress, Header, Back-to-Top, Bottom Bar
      ------------------------------------------------------------------------ */
   const header = document.getElementById('site-header');
+  if (header) {
+    const measureAnchorOffset = () => {
+      const offset = Math.ceil(header.getBoundingClientRect().height) + 5;
+      root.style.setProperty('--anchor-offset', `${offset}px`);
+    };
+    measureAnchorOffset();
+    if ('ResizeObserver' in window) new ResizeObserver(measureAnchorOffset).observe(header);
+    else window.addEventListener('resize', measureAnchorOffset, { passive: true });
+  }
+
   const backToTopBtn = document.getElementById('back-to-top');
   const mobileBar = document.getElementById('mobile-action-bar');
   const contactSection = document.getElementById('contact');
@@ -494,6 +503,7 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   // The document scrolls normally; highlight the row crossing the reading line.
+  let revealEngagementStep = () => {};
   const engagement = document.getElementById('workflow');
   const engagementSteps = [...(engagement?.querySelectorAll('.engagement-step') ?? [])];
   const engagementLinks = [...(engagement?.querySelectorAll('.engagement-jump a') ?? [])];
@@ -565,11 +575,11 @@ document.addEventListener('DOMContentLoaded', () => {
     mobileActions.forEach(button => button.addEventListener('click', () => {
       if (button.getAttribute('aria-disabled') !== 'true') showMobileStep(mobileStep + Number(button.dataset.engagementMove));
     }));
-    engagementLinks.forEach((link, index) => link.addEventListener('click', event => {
-      if (!compactEngagement.matches || event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return;
-      event.preventDefault();
-      showMobileStep(index);
-    }));
+    revealEngagementStep = target => {
+      if (!compactEngagement.matches) return;
+      const index = engagementSteps.indexOf(target);
+      if (index >= 0) showMobileStep(index);
+    };
 
     const updateEngagement = () => {
       frame = 0;
@@ -597,17 +607,7 @@ document.addEventListener('DOMContentLoaded', () => {
     };
     window.addEventListener('scroll', queueEngagement, { passive: true });
     window.addEventListener('resize', queueEngagement, { passive: true });
-    window.addEventListener('hashchange', () => {
-      if (compactEngagement.matches) {
-        const linked = stepFromHash();
-        if (linked >= 0) {
-          showMobileStep(linked);
-          engagementSteps[linked].scrollIntoView({ block: 'start', behavior: 'instant' });
-        }
-      } else {
-        queueEngagement();
-      }
-    });
+    window.addEventListener('hashchange', queueEngagement);
     desktopPhoto.addEventListener('change', () => syncEngagementPhoto(active));
     compactEngagement.addEventListener('change', syncEngagementLayout);
     syncEngagementLayout();
@@ -801,21 +801,35 @@ document.addEventListener('DOMContentLoaded', () => {
   syncServiceGroups();
   mobileServicesMQ.addEventListener('change', syncServiceGroups);
 
-  document.querySelectorAll('.audience-link').forEach(link => {
-    link.addEventListener('click', event => {
-      if (!event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey) revealNavTarget(link.hash);
-    });
-  });
-
-  // Deep links should also reveal the relevant accordion item on phones.
-  function revealNavTarget(hash) {
-    revealNavService(hash);
-    const desk = hash.slice(1);
-    if (desk === 'domestic-pillar' || desk === 'global-pillar') {
-      document.querySelector(`.pillar-toggle-btn[data-target="${desk}"]`)?.click();
+  function getHashTarget(hash) {
+    if (!hash || !hash.startsWith('#')) return null;
+    try {
+      return document.getElementById(decodeURIComponent(hash.slice(1)));
+    } catch (_) {
+      return null;
     }
   }
-  const syncNavHash = () => revealNavTarget(location.hash);
+
+  function revealNavTarget(target) {
+    if (!target) return;
+    revealNavService(`#${target.id}`);
+    revealEngagementStep(target);
+    if (target.id === 'domestic-pillar' || target.id === 'global-pillar') {
+      const button = document.querySelector(`.pillar-toggle-btn[data-target="${target.id}"]`);
+      if (button?.getAttribute('aria-pressed') !== 'true') button?.click();
+    }
+  }
+
+  function syncNavHash() {
+    const target = getHashTarget(location.hash);
+    if (!target) return;
+    const wasHidden = target.getClientRects().length === 0;
+    revealNavTarget(target);
+    // Back/Forward can land on a panel that wasn't visible when the browser restored its position.
+    if (wasHidden && target.getClientRects().length) {
+      target.scrollIntoView({ block: 'start', behavior: 'instant' });
+    }
+  }
   window.addEventListener('hashchange', syncNavHash);
 
   if (!reducedMotion && 'IntersectionObserver' in window) {

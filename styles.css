@@ -136,7 +136,7 @@
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 84px;
+  scroll-padding-top: var(--anchor-offset, 84px);
   -webkit-text-size-adjust: 100%;
   overflow-x: clip;
 }
@@ -1249,7 +1249,7 @@ body.menu-open .nav-actions {
   padding-block: 14px 16px;
   margin-block: 17px;
   border-block: 1px solid var(--border-subtle);
-  scroll-margin-top: 100px;
+  scroll-margin-top: 8px;
 }
 
 .founder-heading {
@@ -2686,7 +2686,7 @@ textarea.form-control {
 }
 
 @media (max-width: 768px) {
-  html { scroll-padding-top: calc(68px + env(safe-area-inset-top, 0px)); scroll-behavior: auto; }
+  html { scroll-padding-top: var(--anchor-offset, calc(68px + env(safe-area-inset-top, 0px))); scroll-behavior: auto; }
   .header { padding-top: env(safe-area-inset-top, 0px); }
   .container {
     padding-inline-start: max(clamp(16px, 4vw, 32px), env(safe-area-inset-left, 0px));
@@ -3266,7 +3266,7 @@ textarea.form-control {
 .nav-dropdown-menu a:focus-visible,
 .nav-dropdown-btn:focus-visible { outline: 2px solid var(--gold-text); outline-offset: -2px; }
 .nav-dropdown-overview { color: var(--gold-text) !important; }
-.service-card[id], .pillar-card[id] { scroll-margin-top: 108px; }
+.service-card[id], .pillar-card[id] { scroll-margin-top: 8px; }
 
 @media (min-width: 1025px) {
   .nav-dropdown-menu:not([hidden])::before {
@@ -3314,7 +3314,6 @@ textarea.form-control {
     box-shadow: none;
   }
   .nav-dropdown-menu a { padding: 0 8px; }
-  .service-card[id], .pillar-card[id] { scroll-margin-top: 84px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -3325,7 +3324,7 @@ textarea.form-control {
 .audience-band {
   background: var(--bg-elevated);
   border-block-end: 1px solid var(--border-subtle);
-  scroll-margin-top: 94px;
+  scroll-margin-top: 8px;
 }
 .audience-inner {
   display: grid;
@@ -3449,7 +3448,7 @@ textarea.form-control {
   align-items: start;
   gap: var(--inner-gap);
   padding: 11px 0;
-  scroll-margin-top: calc(max(144px, 38vh) - 100px);
+  scroll-margin-top: max(8px, calc(max(144px, 38vh) - var(--anchor-offset, 84px) + 4px));
 }
 .engagement-step:not(:last-child)::before {
   content: "";
@@ -3671,7 +3670,7 @@ textarea.form-control {
   min-width: 0;
   border-top: 2px solid var(--gold-text);
   border-bottom: 1px solid var(--border-subtle);
-  scroll-margin-top: 108px;
+  scroll-margin-top: 8px;
 }
 
 .service-group-heading, .service-group-details > summary {
@@ -3754,7 +3753,7 @@ textarea.form-control {
 
 @media (max-width: 768px) {
   .service-groups { gap: 0; border-top: 1px solid var(--border-subtle); }
-  .service-group { border-top: 0; scroll-margin-top: 84px; }
+  .service-group { border-top: 0; scroll-margin-top: 8px; }
   .service-group-heading { min-height: 64px; }
 }
 
@@ -3768,7 +3767,7 @@ textarea.form-control {
 .faq-steps li::marker { color: var(--gold-text); font-weight: 700; }
 .faq-answer a { color: var(--gold-text); text-decoration: underline; text-underline-offset: .16em; }
 
-#faq-questions { scroll-margin-top: 96px; }
+#faq-questions { scroll-margin-top: 8px; }
 .faq-item[hidden], .faq-pagination[hidden] { display: none; }
 
 .faq-pagination {
@@ -3806,7 +3805,7 @@ textarea.form-control {
 .advisory-callout {
   background: linear-gradient(112deg, var(--gold-soft), transparent 83%), var(--bg-elevated);
   border-top: 1px solid var(--border-subtle);
-  scroll-margin-top: 90px;
+  scroll-margin-top: 8px;
 }
 
 .advisory-callout-layout {
@@ -4109,7 +4108,7 @@ textarea.form-control {
   .engagement-compact .engagement-step {
     display: block;
     padding: 0;
-    scroll-margin-top: 82px;
+    scroll-margin-top: 8px;
   }
   .engagement-compact .engagement-step[hidden] { display: none; }
   .engagement-compact .engagement-step::before, .engagement-compact .engagement-icon,
