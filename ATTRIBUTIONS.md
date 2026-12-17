@@ -63,6 +63,7 @@ Responsive crops from [Pexels](https://www.pexels.com/license/). These photos il
 | `reporting-pack-*.webp` | [Pexels photo 8962476](https://www.pexels.com/photo/a-notebook-and-pen-near-the-laptop-and-documents-on-the-table-8962476/) |
 | `partner-review-*.webp` | [Pexels photo 5668804](https://www.pexels.com/photo/unrecognizable-multiracial-coworkers-discussing-reports-at-table-with-laptop-5668804/) |
 | `consultation-room-*.webp` | [Pexels photo 17739891](https://www.pexels.com/photo/meeting-room-in-office-17739891/) |
+| `advisory-desk-*.webp` | [Pexels: people in a business meeting](https://www.pexels.com/photo/people-sitting-at-the-table-7433851/) |
 
 ## Fonts
 - **Playfair Display** & **Plus Jakarta Sans**: The homepage uses local variable fonts from Fontsource under the SIL Open Font License. See [Playfair Display](assets/fonts/playfair-display-OFL.txt) and [Plus Jakarta Sans](assets/fonts/plus-jakarta-sans-OFL.txt).
@@ -96,3 +97,25 @@ Responsive crops from [Pexels](https://www.pexels.com/license/). These photos il
 
 ## Animated globe
 The land dots in `globe.js` were sampled from [Natural Earth](https://www.naturalearthdata.com/) public domain land outlines at 1:50m via [World Atlas](https://github.com/topojson/world-atlas). The arcs illustrate markets served.
+
+### Additional platform artwork
+
+These vendor marks identify the directory entries, not partners or certifications. Restricted logos and marks without an appropriate current asset are not reproduced. The remaining entries show their product name instead.
+
+| Asset | Vendor source |
+| --- | --- |
+| `platform-e-boekhouden.png` | [e-Boekhouden.nl vendor artwork](https://www.e-boekhouden.nl/apple-touch-icon.png) |
+| `platform-essent.png` | [Essent vendor artwork](https://www.essent.com/SiteData/images/Logos/logo.png) |
+| `platform-exact.svg` | [Exact vendor artwork](https://www.exact.com/media/templates/site/exact/images/favicon/favicon.svg) |
+| `platform-fiken.png` | [Fiken vendor artwork](https://fiken.no/android-chrome-192x192.png) |
+| `platform-foundation.svg` | [FOUNDATION Software vendor artwork](https://www.foundationsoft.com/wp-content/themes/pro-child/include/icons/favicon.svg) |
+| `platform-maestro.webp` | [Maestro Technologies vendor artwork](https://maestro.ca/wp-content/themes/maestro/public/images/logo.webp) |
+| `platform-minox.png` | [Minox vendor artwork](https://minox.nl/wp-content/uploads/2024/09/Minox_Logo-480x74.png) |
+| `platform-poweroffice.png` | [PowerOffice vendor artwork](https://poweroffice.s3.eu-north-1.amazonaws.com/poweroffice-logo-naked.png) |
+| `platform-restaurant365.png` | [Restaurant365 vendor artwork](https://cdn.us.document360.io/logo/5c9d1111-0c69-4e96-8910-d7f2750fdc9d/0a85df29a4c842d3a9db802d8335e560-r365-kb_logo%281%29.png) |
+| `platform-snelstart.svg` | [SnelStart vendor artwork](https://www.snelstart.nl/hubfs/2024/image/Logo.svg) |
+| `platform-stone-profit.png` | [Stone Profit Systems vendor artwork](https://www.stoneprofits.com/images/Logo.png) |
+| `platform-syspro.svg` | [SYSPRO vendor artwork](https://s48470.pcdn.co/wp-content/uploads/2025/10/SYSPRO_WORDMARK_COBALT.svg) |
+| `platform-tripletex.svg` | [Tripletex vendor artwork](https://www.tripletex.no/wp-content/uploads/2022/05/logo.svg) |
+| `platform-visma.svg` | [Visma vendor artwork](https://cdn.prod.website-files.com/69787181d8720ea08c1f22d4/69787181d8720ea08c1f2413_4c4692eb5ce941a6ed0e8a9ea8c1dfc3_vismalogo.svg) |
+| `platform-smartbooks.png` | [SmartBooks vendor artwork](https://asicomp.com/ASICS/downloads/ASISmartBooks.pdf) |

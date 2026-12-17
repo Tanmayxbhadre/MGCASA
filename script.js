@@ -59,6 +59,17 @@ document.addEventListener('DOMContentLoaded', () => {
     button: wrapper.querySelector('.nav-dropdown-btn'),
     menu: wrapper.querySelector('.nav-dropdown-menu')
   })).filter(({ button, menu }) => button && menu);
+  const navServiceGroups = [...document.querySelectorAll('.nav-service-category')];
+  const syncNavServiceGroups = () => {
+    navServiceGroups.forEach(group => { group.open = !mobileNavMQ.matches; });
+  };
+  navServiceGroups.forEach(group => group.querySelector('summary')?.addEventListener('click', () => {
+    if (mobileNavMQ.matches && !group.open) {
+      navServiceGroups.forEach(other => { if (other !== group) other.open = false; });
+    }
+  }));
+  syncNavServiceGroups();
+  mobileNavMQ.addEventListener('change', syncNavServiceGroups);
   let openDropdown = null;
   let dropdownMode = null;
   let hoverCloseTimer;
@@ -242,7 +253,7 @@ document.addEventListener('DOMContentLoaded', () => {
       if (nav?.classList.contains('active')) closeMenu();
     }
     if (e.key === 'Tab' && nav?.classList.contains('active') && isMobileNav()) {
-      const focusables = [...nav.querySelectorAll('a:not([hidden]), button:not([hidden])')].filter(el => el.offsetParent !== null);
+      const focusables = [...nav.querySelectorAll('a:not([hidden]), button:not([hidden]), summary')].filter(el => el.getClientRects().length && !el.closest('details:not([open]) ul'));
       if (!focusables.length) return;
       const first = focusables[0];
       const last = focusables[focusables.length - 1];
@@ -639,11 +650,12 @@ document.addEventListener('DOMContentLoaded', () => {
     if (deskSelect && deskVal !== undefined) deskSelect.value = deskVal;
     if (serviceSelect && (serviceVal || deskVal)) serviceSelect.value = serviceVal || '';
     saveDraft();
-    if (deskVal && deskVal.includes('Indian')) {
-      document.querySelector('.pillar-toggle-btn[data-target="domestic-pillar"]')?.click();
-    } else if (deskVal && deskVal.includes('International')) {
-      document.querySelector('.pillar-toggle-btn[data-target="global-pillar"]')?.click();
-    }
+    const target = {
+      'Indian Accounting & Tax Compliance': 'domestic-pillar',
+      'International Outsourced Accounting': 'global-pillar',
+      'Financial Advisory': 'advisory-pillar'
+    }[deskVal];
+    if (target) selectPracticeDesk(target);
   };
 
   document.querySelectorAll('.audience-route').forEach(link => {
@@ -810,14 +822,16 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   }
 
+  function selectPracticeDesk(id) {
+    const button = [...document.querySelectorAll('.pillar-toggle-btn')].find(item => item.dataset.target === id);
+    if (button?.getAttribute('aria-pressed') !== 'true') button?.click();
+  }
+
   function revealNavTarget(target) {
     if (!target) return;
     revealNavService(`#${target.id}`);
     revealEngagementStep(target);
-    if (target.id === 'domestic-pillar' || target.id === 'global-pillar') {
-      const button = document.querySelector(`.pillar-toggle-btn[data-target="${target.id}"]`);
-      if (button?.getAttribute('aria-pressed') !== 'true') button?.click();
-    }
+    if (target.matches('.pillar-card[id]')) selectPracticeDesk(target.id);
   }
 
   function syncNavHash() {
@@ -887,6 +901,34 @@ document.addEventListener('DOMContentLoaded', () => {
       });
     });
     selectIndustry(0);
+  }
+
+  // Keep the full platform list available without JavaScript; add search on top.
+  const platformSearch = document.getElementById('platform-search');
+  const platformResults = document.getElementById('platform-directory-results');
+  if (platformSearch && platformResults) {
+    const names = [...platformResults.querySelectorAll('li')];
+    const controls = platformSearch.closest('.platform-directory-search');
+    const status = controls.querySelector('.platform-directory-status');
+    const normalise = value => value.toLowerCase().replace(/[^a-z0-9]+/g, '');
+    const entries = names.map(item => ({
+      item,
+      name: normalise(item.textContent),
+      alias: normalise(item.dataset.platformAlias || '')
+    }));
+    const filterPlatforms = () => {
+      const query = normalise(platformSearch.value);
+      let matches = 0;
+      entries.forEach(({ item, name, alias }) => {
+        const visible = !query || name.includes(query) || alias.includes(query);
+        item.hidden = !visible;
+        if (visible) matches++;
+      });
+      status.textContent = matches ? `${matches} ${matches === 1 ? 'platform' : 'platforms'}` : 'No matches. You can still ask us about your platform.';
+    };
+    platformSearch.addEventListener('input', filterPlatforms);
+    controls.hidden = false;
+    filterPlatforms();
   }
 
   // The callout has its own services ticker; keep the market ticker independent.

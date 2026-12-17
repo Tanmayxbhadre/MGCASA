@@ -113,7 +113,7 @@
   </style>
 
   <!-- Main stylesheet -->
-  <link rel="stylesheet" href="styles.css?v=20261217-26" />
+  <link rel="stylesheet" href="styles.css?v=20261217-31" />
 
   <!-- Structured Data: AccountingService & FAQPage -->
   <script type="application/ld+json">
@@ -507,20 +507,49 @@
                 <use href="#i-chevron-down" />
               </svg>
             </button>
-            <ul class="nav-dropdown-menu" id="nav-services-menu" hidden>
-              <li><a href="#services" class="nav-dropdown-overview" data-spy="services"><svg class="icon"
-                    aria-hidden="true">
-                    <use href="#i-arrow-right" />
-                  </svg>View all services</a></li>
-              <li><a href="#services-international" data-nav-service><svg class="icon" aria-hidden="true">
-                    <use href="#svc-ledger" />
-                  </svg>International Accounting Outsourcing</a></li>
-              <li><a href="#services-india" data-nav-service><svg class="icon" aria-hidden="true">
-                    <use href="#svc-tax" />
-                  </svg>Indian Taxation &amp; Compliance</a></li>
-              <li><a href="#services-advisory" data-nav-service><svg class="icon" aria-hidden="true">
-                    <use href="#svc-planning" />
-                  </svg>Financial &amp; Business Advisory</a></li>
+            <ul class="nav-dropdown-menu nav-services-panel" id="nav-services-menu" hidden>
+              <li><a href="#services" class="nav-dropdown-overview" data-spy="services">
+                  <svg class="icon" aria-hidden="true"><use href="#i-arrow-right" /></svg>View all services</a></li>
+              <li class="nav-service-columns">
+                <details class="nav-service-category" open>
+                  <summary><svg class="icon" aria-hidden="true"><use href="#svc-ledger" /></svg>
+                    <span>International Accounting Outsourcing</span><svg class="icon icon-xs nav-service-category-chevron" aria-hidden="true"><use href="#i-chevron-down" /></svg></summary>
+                  <ul class="nav-service-items">
+                    <li><a href="#scope-international-bookkeeping">Bookkeeping</a></li>
+                    <li><a href="#scope-international-accounts-payable-receivable">Accounts payable and receivable</a></li>
+                    <li><a href="#scope-international-bank-reconciliations">Bank reconciliations</a></li>
+                    <li><a href="#scope-international-month-end-closing">Month-end closing</a></li>
+                    <li><a href="#scope-international-financial-reporting-mis">Financial reporting and MIS</a></li>
+                    <li><a href="#scope-international-accounting-firm-support">Accounting firm support</a></li>
+                    <li><a class="nav-service-category-overview" href="#services-international">Category overview <svg class="icon icon-xs" aria-hidden="true"><use href="#i-arrow-right" /></svg></a></li>
+                  </ul>
+                </details>
+                <details class="nav-service-category" open>
+                  <summary><svg class="icon" aria-hidden="true"><use href="#svc-tax" /></svg>
+                    <span>India Accounting &amp; Taxation</span><svg class="icon icon-xs nav-service-category-chevron" aria-hidden="true"><use href="#i-chevron-down" /></svg></summary>
+                  <ul class="nav-service-items">
+                    <li><a href="#scope-india-gst-registration">GST registration and compliance support</a></li>
+                    <li><a href="#scope-india-tds-compliance">TDS compliance</a></li>
+                    <li><a href="#scope-india-income-tax-return">Income tax return support</a></li>
+                    <li><a href="#scope-india-monthly-accounting">Monthly accounting</a></li>
+                    <li><a href="#scope-india-payroll-support">Payroll support</a></li>
+                    <li><a href="#scope-india-llp-compliance">Corporate and LLP compliance coordination</a></li>
+                    <li><a class="nav-service-category-overview" href="#services-india">Category overview <svg class="icon icon-xs" aria-hidden="true"><use href="#i-arrow-right" /></svg></a></li>
+                  </ul>
+                </details>
+                <details class="nav-service-category" open>
+                  <summary><svg class="icon" aria-hidden="true"><use href="#svc-planning" /></svg>
+                    <span>Financial &amp; Business Advisory</span><svg class="icon icon-xs nav-service-category-chevron" aria-hidden="true"><use href="#i-chevron-down" /></svg></summary>
+                  <ul class="nav-service-items">
+                    <li><a href="#scope-advisory-mis-reporting">MIS reporting</a></li>
+                    <li><a href="#scope-advisory-budgeting-forecasting">Budgeting and forecasting</a></li>
+                    <li><a href="#scope-advisory-cash-flow-management">Cash flow management</a></li>
+                    <li><a href="#scope-advisory-financial-planning">Financial planning</a></li>
+                    <li><a href="#scope-advisory-internal-control-advisory">Internal control advisory</a></li>
+                    <li><a class="nav-service-category-overview" href="#services-advisory">Category overview <svg class="icon icon-xs" aria-hidden="true"><use href="#i-arrow-right" /></svg></a></li>
+                  </ul>
+                </details>
+              </li>
             </ul>
           </li>
           <li class="nav-dropdown nav-dropdown--desks">
@@ -536,10 +565,13 @@
                   </svg>Overview</a></li>
               <li><a href="#global-pillar" data-nav-desk="global-pillar"><svg class="icon" aria-hidden="true">
                     <use href="#i-briefcase" />
-                  </svg>International outsourced accounting</a></li>
+                  </svg>International Accounting Outsourcing</a></li>
               <li><a href="#domestic-pillar" data-nav-desk="domestic-pillar"><svg class="icon" aria-hidden="true">
                     <use href="#i-calc" />
-                  </svg>Indian accounting &amp; tax compliance</a></li>
+                  </svg>Indian Taxation &amp; Compliance</a></li>
+              <li><a href="#advisory-pillar" data-nav-desk="advisory-pillar"><svg class="icon" aria-hidden="true">
+                    <use href="#i-trending" />
+                  </svg>Financial Advisory</a></li>
             </ul>
           </li>
           <li class="mobile-only-link"><a href="#industries" data-spy="industries">Industries</a></li>
@@ -972,13 +1004,13 @@
       </div>
     </section>
 
-    <!-- Two Specialized Operational Pillars -->
-    <section class="section section--alt pillars-section" id="pillars">
+    <!-- Practice Desks -->
+    <section class="section section--alt pillars-section" id="pillars" aria-labelledby="practice-desks-title">
       <div class="container">
         <div class="pillar-intro">
           <div class="section-header">
             <div class="kicker-badge">Practice Desks</div>
-            <h2 class="section-title">Two desks.<br class="pillar-title-break" /> <span class="gold-text">One advisory
+            <h2 class="section-title" id="practice-desks-title">Three desks.<br class="pillar-title-break" /> <span class="gold-text">One advisory
                 team.</span></h2>
           </div>
 
@@ -991,18 +1023,23 @@
         <!-- Mobile Segmented Pillar Control -->
         <div class="pillar-toggle-wrap" role="group" aria-label="Switch practice desk">
           <button type="button" class="pillar-toggle-btn active" data-target="global-pillar"
-            aria-controls="global-pillar" aria-pressed="true">
+            aria-controls="global-pillar" aria-pressed="true" aria-label="International Accounting Outsourcing">
             <svg class="icon" aria-hidden="true">
               <use href="#i-globe" />
             </svg>
-            <span>Global Accounting</span>
+            <span>Global</span>
           </button>
           <button type="button" class="pillar-toggle-btn" data-target="domestic-pillar" aria-controls="domestic-pillar"
-            aria-pressed="false">
+            aria-pressed="false" aria-label="Indian Taxation &amp; Compliance">
             <svg class="icon" aria-hidden="true">
               <use href="#i-shield" />
             </svg>
             <span>Indian Tax</span>
+          </button>
+          <button type="button" class="pillar-toggle-btn" data-target="advisory-pillar"
+            aria-controls="advisory-pillar" aria-pressed="false" aria-label="Financial Advisory">
+            <svg class="icon" aria-hidden="true"><use href="#i-trending" /></svg>
+            <span>Advisory</span>
           </button>
         </div>
 
@@ -1017,7 +1054,7 @@
                   sizes="calc(100vw - 32px)" />
                 <img src="assets/photos/international-desk-800.webp"
                   srcset="assets/photos/international-desk-480.webp 480w, assets/photos/international-desk-800.webp 800w, assets/photos/international-desk-1200.webp 1200w, assets/photos/international-desk.webp 1903w"
-                  sizes="(max-width: 768px) calc(100vw - 32px), (max-width: 1360px) 47vw, 620px"
+                  sizes="(max-width: 768px) calc(100vw - 32px), (max-width: 1360px) 32vw, 410px"
                   alt="A laptop and report overlooking the London skyline" width="1903" height="826" loading="lazy"
                   decoding="async" />
               </picture>
@@ -1031,7 +1068,7 @@
               </div>
               <div>
                 <div class="pillar-kicker">Cross-Border Outsourcing</div>
-                <h3 class="pillar-title" id="global-pillar-title">Outsourced accounting</h3>
+                <h3 class="pillar-title" id="global-pillar-title">International Accounting Outsourcing</h3>
               </div>
             </div>
             <p class="pillar-desc">
@@ -1088,7 +1125,7 @@
                   sizes="calc(100vw - 32px)" />
                 <img src="assets/photos/indian-tax-desk-800.webp"
                   srcset="assets/photos/indian-tax-desk-480.webp 480w, assets/photos/indian-tax-desk-800.webp 800w, assets/photos/indian-tax-desk-1200.webp 1200w, assets/photos/indian-tax-desk.webp 1902w"
-                  sizes="(max-width: 768px) calc(100vw - 32px), (max-width: 1360px) 47vw, 620px"
+                  sizes="(max-width: 768px) calc(100vw - 32px), (max-width: 1360px) 32vw, 410px"
                   alt="Reviewing a ledger by a window overlooking Mumbai" width="1902" height="827" loading="lazy"
                   decoding="async" />
               </picture>
@@ -1102,7 +1139,7 @@
               </div>
               <div>
                 <div class="pillar-kicker">Domestic Corporate Practice</div>
-                <h3 class="pillar-title" id="domestic-pillar-title">Indian tax &amp; compliance</h3>
+                <h3 class="pillar-title" id="domestic-pillar-title">Indian Taxation &amp; Compliance</h3>
               </div>
             </div>
             <p class="pillar-desc">
@@ -1148,6 +1185,40 @@
               </svg>
             </a>
           </article>
+          <!-- Pillar 3: Financial Advisory -->
+          <article class="pillar-card spotlight-surface tilt-card" id="advisory-pillar"
+            aria-labelledby="advisory-pillar-title">
+            <div class="pillar-img-header pillar-img-header--photo">
+              <img src="assets/photos/advisory-desk-480.webp"
+                srcset="assets/photos/advisory-desk-480.webp 480w, assets/photos/advisory-desk-800.webp 800w"
+                sizes="(max-width: 768px) calc(100vw - 32px), (max-width: 1360px) 32vw, 410px"
+                alt="Illustrative photo of professionals reviewing documents in a meeting"
+                width="800" height="400" loading="lazy" decoding="async" />
+              <span class="photo-tag">Budgeting &bull; Cash flow</span>
+            </div>
+            <div class="pillar-top">
+              <div class="pillar-svg-icon"><svg class="icon" aria-hidden="true"><use href="#i-trending" /></svg></div>
+              <div>
+                <div class="pillar-kicker">Reporting &amp; planning</div>
+                <h3 class="pillar-title" id="advisory-pillar-title">Financial Advisory</h3>
+              </div>
+            </div>
+            <p class="pillar-desc">Understand your numbers and plan for what’s next.</p>
+            <details class="desk-details adaptive-details" open>
+              <summary>What we handle</summary>
+              <ul class="pillar-checklist">
+                <li><span class="check-svg"><svg class="icon icon-xs" aria-hidden="true"><use href="#i-check" /></svg></span>Management reporting (MIS)</li>
+                <li><span class="check-svg"><svg class="icon icon-xs" aria-hidden="true"><use href="#i-check" /></svg></span>Budgeting &amp; forecasting</li>
+                <li><span class="check-svg"><svg class="icon icon-xs" aria-hidden="true"><use href="#i-check" /></svg></span>Cash flow &amp; financial planning</li>
+                <li><span class="check-svg"><svg class="icon icon-xs" aria-hidden="true"><use href="#i-check" /></svg></span>Internal control advisory</li>
+              </ul>
+            </details>
+            <a href="#consultation" class="btn btn-primary btn-block audience-route"
+              data-desk="Financial Advisory" data-service="Financial &amp; Business Advisory">
+              <span>Enquire about advisory</span>
+              <svg class="icon" aria-hidden="true"><use href="#i-arrow-right" /></svg>
+            </a>
+          </article>
         </div>
       </div>
     </section>
@@ -1176,7 +1247,7 @@
           </button>
           <button type="button" role="tab" id="service-tab-india" aria-controls="services-india" aria-selected="false" tabindex="-1">
             <span class="service-tab-icon" aria-hidden="true"><svg class="icon"><use href="#svc-tax" /></svg></span>
-            <span>Indian Taxation &amp; Compliance</span>
+            <span>India Accounting &amp; Taxation</span>
           </button>
           <button type="button" role="tab" id="service-tab-advisory" aria-controls="services-advisory" aria-selected="false" tabindex="-1">
             <span class="service-tab-icon" aria-hidden="true"><svg class="icon"><use href="#svc-planning" /></svg></span>
@@ -1203,12 +1274,12 @@
                   <details class="service-scope-details adaptive-details mobile-reading-details" open>
                     <summary>What’s included</summary>
                     <ul class="service-scope" role="list">
-                      <li>Bookkeeping</li>
-                      <li>Accounts payable and receivable</li>
-                      <li>Bank reconciliations</li>
-                      <li>Month-end closing</li>
-                      <li>Financial reporting and MIS</li>
-                      <li>Accounting firm support</li>
+                      <li id="scope-international-bookkeeping">Bookkeeping</li>
+                      <li id="scope-international-accounts-payable-receivable">Accounts payable and receivable</li>
+                      <li id="scope-international-bank-reconciliations">Bank reconciliations</li>
+                      <li id="scope-international-month-end-closing">Month-end closing</li>
+                      <li id="scope-international-financial-reporting-mis">Financial reporting and MIS</li>
+                      <li id="scope-international-accounting-firm-support">Accounting firm support</li>
                     </ul>
                   </details>
                   <a class="btn btn-primary service-group-cta audience-route" href="#consultation"
@@ -1256,7 +1327,7 @@
               <span class="service-group-icon" aria-hidden="true"><svg class="icon">
                   <use href="#svc-tax" />
                 </svg></span>
-              <h3 class="service-group-title">Indian Taxation &amp; Compliance</h3>
+              <h3 class="service-group-title">India Accounting &amp; Taxation</h3>
               <svg class="icon icon-xs service-group-chevron" aria-hidden="true">
                 <use href="#i-chevron-down" />
               </svg>
@@ -1264,17 +1335,17 @@
             <div class="service-group-content">
               <div class="service-group-overview">
                 <div class="service-group-copy">
-                  <h3 class="service-panel-title">Indian Taxation &amp; Compliance</h3>
+                  <h3 class="service-panel-title">India Accounting &amp; Taxation</h3>
                   <p class="service-group-intro">Monthly accounting and help with Indian tax filings, payroll, and statutory compliance.</p>
                   <details class="service-scope-details adaptive-details mobile-reading-details" open>
                     <summary>What’s included</summary>
                     <ul class="service-scope" role="list">
-                      <li>GST registration and compliance support</li>
-                      <li>TDS compliance</li>
-                      <li>Income tax return support</li>
-                      <li>Monthly accounting</li>
-                      <li>Payroll support</li>
-                      <li>Corporate and LLP compliance coordination</li>
+                      <li id="scope-india-gst-registration">GST registration and compliance support</li>
+                      <li id="scope-india-tds-compliance">TDS compliance</li>
+                      <li id="scope-india-income-tax-return">Income tax return support</li>
+                      <li id="scope-india-monthly-accounting">Monthly accounting</li>
+                      <li id="scope-india-payroll-support">Payroll support</li>
+                      <li id="scope-india-llp-compliance">Corporate and LLP compliance coordination</li>
                     </ul>
                   </details>
                   <a class="btn btn-primary service-group-cta audience-route" href="#consultation"
@@ -1383,15 +1454,15 @@
                   <details class="service-scope-details adaptive-details mobile-reading-details" open>
                     <summary>What’s included</summary>
                     <ul class="service-scope" role="list">
-                      <li>MIS reporting</li>
-                      <li>Budgeting and forecasting</li>
-                      <li>Cash flow management</li>
-                      <li>Financial planning</li>
-                      <li>Internal control advisory</li>
+                      <li id="scope-advisory-mis-reporting">MIS reporting</li>
+                      <li id="scope-advisory-budgeting-forecasting">Budgeting and forecasting</li>
+                      <li id="scope-advisory-cash-flow-management">Cash flow management</li>
+                      <li id="scope-advisory-financial-planning">Financial planning</li>
+                      <li id="scope-advisory-internal-control-advisory">Internal control advisory</li>
                     </ul>
                   </details>
                   <a class="btn btn-primary service-group-cta audience-route" href="#consultation"
-                    data-desk="" data-service="Financial &amp; Business Advisory">
+                    data-desk="Financial Advisory" data-service="Financial &amp; Business Advisory">
                     <span>Request a consultation</span>
                     <svg class="icon icon-xs" aria-hidden="true"><use href="#i-chevron-right" /></svg>
                   </a>
@@ -1714,32 +1785,48 @@
           <p class="section-desc">We confirm which platforms we can support during the initial assessment.</p>
         </div>
 
-        <div class="platform-showcase">
-          <ul class="platforms-grid" role="list">
-            <li class="platform-logo-tile">
-              <span class="platform-logo-well"><img class="platform-logo-image" src="assets/brands/quickbooks.svg"
-                  alt="" loading="lazy" decoding="async" /></span>
-              <span class="platform-name sr-only">QuickBooks</span>
-            </li>
-            <li class="platform-logo-tile">
-              <span class="platform-logo-well"><img class="platform-logo-image platform-logo-image--icon"
-                  src="assets/brands/xero.svg" alt="" loading="lazy" decoding="async" /></span>
-              <span class="platform-name sr-only">Xero</span>
-            </li>
-            <li class="platform-logo-tile">
-              <span class="platform-logo-well"><img class="platform-logo-image"
-                  src="assets/brands/zoho-books.svg" alt="" loading="lazy" decoding="async" /></span>
-              <span class="platform-name sr-only">Zoho Books</span>
-            </li>
-            <li class="platform-logo-tile platform-logo-tile--text">
-              <span class="platform-name">SAP Business One</span>
-              <span class="platform-type">ERP platform</span>
-            </li>
-            <li class="platform-logo-tile platform-logo-tile--text">
-              <span class="platform-name">NetSuite</span>
-              <span class="platform-type">ERP platform</span>
-            </li>
+        <div class="platform-directory" id="more-platforms">
+          <div class="platform-directory-search" hidden>
+            <label for="platform-search">Find a platform</label>
+            <input type="search" class="form-control" id="platform-search" placeholder="Try QuickBooks or TallyPrime"
+              autocomplete="off" aria-controls="platform-directory-results" />
+            <p class="platform-directory-status" role="status"></p>
+          </div>
+          <ul class="platform-directory-results" id="platform-directory-results" role="list" aria-label="Accounting platforms">
+            <li class="platform-directory-tile"><span class="platform-directory-mark"><img src="assets/brands/quickbooks.svg" alt="" loading="lazy" decoding="async" /></span><span class="platform-directory-name">QuickBooks</span></li>
+            <li class="platform-directory-tile"><span class="platform-directory-mark"><img src="assets/brands/xero.svg" alt="" loading="lazy" decoding="async" /></span><span class="platform-directory-name">Xero</span></li>
+            <li class="platform-directory-tile"><span class="platform-directory-mark"><img src="assets/brands/zoho-books.svg" alt="" loading="lazy" decoding="async" /></span><span class="platform-directory-name">Zoho Books</span></li>
+            <li class="platform-directory-tile platform-directory-tile--text"><span class="platform-directory-name">SAP Business One</span></li>
+            <li class="platform-directory-tile platform-directory-tile--text"><span class="platform-directory-name">NetSuite</span></li>
+            <li data-platform-alias="e boekhouden eboekhouden" class="platform-directory-tile"><span class="platform-directory-mark"><img src="assets/brands/platform-e-boekhouden.png" alt="" loading="lazy" decoding="async" /></span><span class="platform-directory-name">e-Boekhouden.nl</span></li>
+            <li class="platform-directory-tile"><span class="platform-directory-mark"><img src="assets/brands/platform-essent.png" alt="" loading="lazy" decoding="async" /></span><span class="platform-directory-name">Essent</span></li>
+            <li data-platform-alias="Exact Online" class="platform-directory-tile"><span class="platform-directory-mark"><img src="assets/brands/platform-exact.svg" alt="" loading="lazy" decoding="async" /></span><span class="platform-directory-name">Exact</span></li>
+            <li data-platform-alias="fiken.no" class="platform-directory-tile"><span class="platform-directory-mark"><img src="assets/brands/platform-fiken.png" alt="" loading="lazy" decoding="async" /></span><span class="platform-directory-name">Fiken</span></li>
+            <li class="platform-directory-tile platform-directory-tile--text"><span class="platform-directory-name">Fortnox</span></li>
+            <li data-platform-alias="foundation" class="platform-directory-tile"><span class="platform-directory-mark"><img src="assets/brands/platform-foundation.svg" alt="" loading="lazy" decoding="async" /></span><span class="platform-directory-name">FOUNDATION Software</span></li>
+            <li class="platform-directory-tile"><span class="platform-directory-mark"><img src="assets/brands/freshbooks.svg" alt="" loading="lazy" decoding="async" /></span><span class="platform-directory-name">FreshBooks</span></li>
+            <li data-platform-alias="Maestro" class="platform-directory-tile"><span class="platform-directory-mark"><img src="assets/brands/platform-maestro.webp" alt="" loading="lazy" decoding="async" /></span><span class="platform-directory-name">Maestro Technologies</span></li>
+            <li data-platform-alias="Dynamics CRM" class="platform-directory-tile platform-directory-tile--text"><span class="platform-directory-name">Microsoft Dynamics CRM</span></li>
+            <li data-platform-alias="Dynamics NAV Navision" class="platform-directory-tile platform-directory-tile--text"><span class="platform-directory-name">Microsoft Dynamics NAV</span></li>
+            <li class="platform-directory-tile"><span class="platform-directory-mark"><img src="assets/brands/platform-minox.png" alt="" loading="lazy" decoding="async" /></span><span class="platform-directory-name">Minox</span></li>
+            <li class="platform-directory-tile"><span class="platform-directory-mark"><img src="assets/brands/myob.png" alt="" loading="lazy" decoding="async" /></span><span class="platform-directory-name">MYOB</span></li>
+            <li data-platform-alias="PowerOffice Go" class="platform-directory-tile"><span class="platform-directory-mark"><img src="assets/brands/platform-poweroffice.png" alt="" loading="lazy" decoding="async" /></span><span class="platform-directory-name">PowerOffice</span></li>
+            <li data-platform-alias="R365" class="platform-directory-tile"><span class="platform-directory-mark"><img src="assets/brands/platform-restaurant365.png" alt="" loading="lazy" decoding="async" /></span><span class="platform-directory-name">Restaurant365</span></li>
+            <li class="platform-directory-tile"><span class="platform-directory-mark"><img src="assets/brands/sage.svg" alt="" loading="lazy" decoding="async" /></span><span class="platform-directory-name">Sage</span></li>
+            <li data-platform-alias="ASI SmartBooks" class="platform-directory-tile"><span class="platform-directory-mark"><img src="assets/brands/platform-smartbooks.png" alt="" loading="lazy" decoding="async" /></span><span class="platform-directory-name">ASI SmartBooks</span></li>
+            <li class="platform-directory-tile"><span class="platform-directory-mark"><img src="assets/brands/platform-snelstart.svg" alt="" loading="lazy" decoding="async" /></span><span class="platform-directory-name">SnelStart</span></li>
+            <li data-platform-alias="Stone Profit" class="platform-directory-tile"><span class="platform-directory-mark"><img src="assets/brands/platform-stone-profit.png" alt="" loading="lazy" decoding="async" /></span><span class="platform-directory-name">Stone Profit Systems</span></li>
+            <li class="platform-directory-tile"><span class="platform-directory-mark"><img src="assets/brands/platform-syspro.svg" alt="" loading="lazy" decoding="async" /></span><span class="platform-directory-name">SYSPRO</span></li>
+            <li data-platform-alias="Tally Prime" class="platform-directory-tile"><span class="platform-directory-mark"><img src="assets/brands/tallyprime.svg" alt="" loading="lazy" decoding="async" /></span><span class="platform-directory-name">TallyPrime</span></li>
+            <li class="platform-directory-tile"><span class="platform-directory-mark"><img src="assets/brands/platform-tripletex.svg" alt="" loading="lazy" decoding="async" /></span><span class="platform-directory-name">Tripletex</span></li>
+            <li class="platform-directory-tile platform-directory-tile--text"><span class="platform-directory-name">Twinfield</span></li>
+            <li data-platform-alias="Viewpoint Vista" class="platform-directory-tile platform-directory-tile--text"><span class="platform-directory-name">Vista</span></li>
+            <li class="platform-directory-tile"><span class="platform-directory-mark"><img src="assets/brands/platform-visma.svg" alt="" loading="lazy" decoding="async" /></span><span class="platform-directory-name">Visma</span></li>
+            <li class="platform-directory-tile platform-directory-tile--text"><span class="platform-directory-name">Yardi</span></li>
           </ul>
+          <a class="service-link" href="#consultation">Ask about your platform
+            <svg class="icon icon-xs" aria-hidden="true"><use href="#i-arrow-right" /></svg>
+          </a>
         </div>
       </div>
     </section>
@@ -2398,8 +2485,9 @@
                     <label for="client-desk">Practice desk</label>
                     <select id="client-desk" name="desk" class="form-control">
                       <option value="">Not sure yet</option>
-                      <option value="International Outsourced Accounting">Global Accounting</option>
-                      <option value="Indian Accounting & Tax Compliance">Indian Tax &amp; Compliance</option>
+                      <option value="International Outsourced Accounting">International Accounting Outsourcing</option>
+                      <option value="Indian Accounting & Tax Compliance">Indian Taxation &amp; Compliance</option>
+                      <option value="Financial Advisory">Financial Advisory</option>
                     </select>
                   </div>
                   <div class="form-group">
@@ -2407,7 +2495,7 @@
                     <select id="client-service" name="service" class="form-control">
                       <option value="">Not sure yet</option>
                       <option value="International Accounting Outsourcing">International Accounting Outsourcing</option>
-                      <option value="Indian Taxation &amp; Compliance">Indian Taxation &amp; Compliance</option>
+                      <option value="Indian Taxation &amp; Compliance">India Accounting &amp; Taxation</option>
                       <option value="Financial &amp; Business Advisory">Financial &amp; Business Advisory</option>
                       <option value="Bookkeeping & Reconciliation">Bookkeeping &amp; Reconciliation</option>
                       <option value="GST Advisory & Compliance">GST Advisory &amp; Compliance</option>
@@ -2557,7 +2645,7 @@
     </svg>
   </button>
 
-  <script src="script.js?v=20261217-20" defer></script>
+  <script src="script.js?v=20261217-25" defer></script>
   <script src="globe.js?v=20261217-8" defer></script>
 </body>
 
