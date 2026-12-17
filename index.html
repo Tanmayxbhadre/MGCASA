@@ -113,7 +113,7 @@
   </style>
 
   <!-- Main stylesheet -->
-  <link rel="stylesheet" href="styles.css?v=20261217-31" />
+  <link rel="stylesheet" href="styles.css?v=20261217-36" />
 
   <!-- Structured Data: AccountingService & FAQPage -->
   <script type="application/ld+json">
@@ -649,13 +649,16 @@
           </picture>
         </div>
         <div class="hero-slide hero-slide--city" data-photo="assets/photos/mumbai-harbour-960.webp"
-          data-photo-set="assets/photos/mumbai-harbour-960.webp 960w, assets/photos/mumbai-harbour-1440.webp 1440w">
+          data-photo-set="assets/photos/mumbai-harbour-960.webp 960w, assets/photos/mumbai-harbour-1440.webp 1440w"
+          data-phone-photo="assets/photos/advisory-session-1200.webp">
         </div>
         <div class="hero-slide hero-slide--review" data-photo="assets/photos/document-review-480.webp"
-          data-photo-set="assets/photos/document-review-480.webp 480w, assets/photos/document-review-960.webp 960w, assets/photos/document-review-1440.webp 1440w">
+          data-photo-set="assets/photos/document-review-480.webp 480w, assets/photos/document-review-960.webp 960w, assets/photos/document-review-1440.webp 1440w"
+          data-phone-photo="assets/photos/document-review-480.webp 480w, assets/photos/document-review-960.webp 960w">
         </div>
         <div class="hero-slide hero-slide--office" data-photo="assets/photos/advisory-boardroom-480.webp"
-          data-photo-set="assets/photos/advisory-boardroom-480.webp 480w, assets/photos/advisory-boardroom-960.webp 960w, assets/photos/advisory-boardroom-1440.webp 1440w">
+          data-photo-set="assets/photos/advisory-boardroom-480.webp 480w, assets/photos/advisory-boardroom-960.webp 960w, assets/photos/advisory-boardroom-1440.webp 1440w"
+          data-phone-photo="assets/photos/advisory-boardroom-480.webp 480w, assets/photos/advisory-boardroom-720.webp 720w">
         </div>
       </div>
 
@@ -889,8 +892,7 @@
               </div>
               <details class="founder-bio adaptive-details mobile-reading-details" open>
                 <summary>Read founder profile</summary>
-                <p>CA Ankush has experience in Indian and international financial systems, spanning accounting,
-                  financial reporting, taxation, and compliance.</p>
+                <p>CA Ankush brings experience across Indian and international financial systems, with expertise in accounting, financial reporting, taxation, and regulatory compliance.</p>
                 <p>He is committed to delivering high-quality work and protecting client confidentiality.</p>
                </details>
             </section>
@@ -1261,7 +1263,10 @@
               <span class="service-group-icon" aria-hidden="true"><svg class="icon">
                   <use href="#svc-ledger" />
                 </svg></span>
-              <h3 class="service-group-title">International Accounting Outsourcing</h3>
+              <div class="service-heading-copy">
+                <h3 class="service-group-title">International Accounting Outsourcing</h3>
+                <span class="service-heading-note">Bookkeeping, reconciliations &amp; reporting</span>
+              </div>
               <svg class="icon icon-xs service-group-chevron" aria-hidden="true">
                 <use href="#i-chevron-down" />
               </svg>
@@ -1327,7 +1332,10 @@
               <span class="service-group-icon" aria-hidden="true"><svg class="icon">
                   <use href="#svc-tax" />
                 </svg></span>
-              <h3 class="service-group-title">India Accounting &amp; Taxation</h3>
+              <div class="service-heading-copy">
+                <h3 class="service-group-title">India Accounting &amp; Taxation</h3>
+                <span class="service-heading-note">GST, TDS, accounts &amp; payroll</span>
+              </div>
               <svg class="icon icon-xs service-group-chevron" aria-hidden="true">
                 <use href="#i-chevron-down" />
               </svg>
@@ -1441,7 +1449,10 @@
               <span class="service-group-icon" aria-hidden="true"><svg class="icon">
                   <use href="#svc-planning" />
                 </svg></span>
-              <h3 class="service-group-title">Financial &amp; Business Advisory</h3>
+              <div class="service-heading-copy">
+                <h3 class="service-group-title">Financial &amp; Business Advisory</h3>
+                <span class="service-heading-note">Cash flow, budgeting &amp; internal controls</span>
+              </div>
               <svg class="icon icon-xs service-group-chevron" aria-hidden="true">
                 <use href="#i-chevron-down" />
               </svg>
@@ -1779,7 +1790,7 @@
     <!-- Accounting Platforms -->
     <section class="section tech-section" id="stack" aria-labelledby="platforms-title">
       <div class="container">
-        <div class="section-header">
+        <div class="section-header platform-gallery-header">
           <div class="kicker-badge"><span class="pulse-dot" aria-hidden="true"></span> Technology</div>
           <h2 class="section-title" id="platforms-title">Accounting Platforms</h2>
           <p class="section-desc">We confirm which platforms we can support during the initial assessment.</p>
@@ -1788,14 +1799,19 @@
         <div class="platform-directory" id="more-platforms">
           <div class="platform-directory-search" hidden>
             <label for="platform-search">Find a platform</label>
-            <input type="search" class="form-control" id="platform-search" placeholder="Try QuickBooks or TallyPrime"
-              autocomplete="off" aria-controls="platform-directory-results" />
+            <div class="platform-search-field">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+                <circle cx="11" cy="11" r="6.5" /><path d="m16 16 4 4" />
+              </svg>
+              <input type="search" class="form-control" id="platform-search" placeholder="Search platforms"
+                autocomplete="off" aria-controls="platform-directory-results" />
+            </div>
             <p class="platform-directory-status" role="status"></p>
           </div>
           <ul class="platform-directory-results" id="platform-directory-results" role="list" aria-label="Accounting platforms">
-            <li class="platform-directory-tile"><span class="platform-directory-mark"><img src="assets/brands/quickbooks.svg" alt="" loading="lazy" decoding="async" /></span><span class="platform-directory-name">QuickBooks</span></li>
-            <li class="platform-directory-tile"><span class="platform-directory-mark"><img src="assets/brands/xero.svg" alt="" loading="lazy" decoding="async" /></span><span class="platform-directory-name">Xero</span></li>
-            <li class="platform-directory-tile"><span class="platform-directory-mark"><img src="assets/brands/zoho-books.svg" alt="" loading="lazy" decoding="async" /></span><span class="platform-directory-name">Zoho Books</span></li>
+            <li class="platform-directory-tile platform-directory-tile--wordmark"><span class="platform-directory-mark"><img src="assets/brands/quickbooks.svg" alt="" loading="lazy" decoding="async" /></span><span class="platform-directory-name">QuickBooks</span></li>
+            <li class="platform-directory-tile platform-directory-tile--wordmark"><span class="platform-directory-mark"><img src="assets/brands/xero.svg" alt="" loading="lazy" decoding="async" /></span><span class="platform-directory-name">Xero</span></li>
+            <li class="platform-directory-tile platform-directory-tile--wordmark"><span class="platform-directory-mark"><img src="assets/brands/zoho-books.svg" alt="" loading="lazy" decoding="async" /></span><span class="platform-directory-name">Zoho Books</span></li>
             <li class="platform-directory-tile platform-directory-tile--text"><span class="platform-directory-name">SAP Business One</span></li>
             <li class="platform-directory-tile platform-directory-tile--text"><span class="platform-directory-name">NetSuite</span></li>
             <li data-platform-alias="e boekhouden eboekhouden" class="platform-directory-tile"><span class="platform-directory-mark"><img src="assets/brands/platform-e-boekhouden.png" alt="" loading="lazy" decoding="async" /></span><span class="platform-directory-name">e-Boekhouden.nl</span></li>
@@ -1804,24 +1820,24 @@
             <li data-platform-alias="fiken.no" class="platform-directory-tile"><span class="platform-directory-mark"><img src="assets/brands/platform-fiken.png" alt="" loading="lazy" decoding="async" /></span><span class="platform-directory-name">Fiken</span></li>
             <li class="platform-directory-tile platform-directory-tile--text"><span class="platform-directory-name">Fortnox</span></li>
             <li data-platform-alias="foundation" class="platform-directory-tile"><span class="platform-directory-mark"><img src="assets/brands/platform-foundation.svg" alt="" loading="lazy" decoding="async" /></span><span class="platform-directory-name">FOUNDATION Software</span></li>
-            <li class="platform-directory-tile"><span class="platform-directory-mark"><img src="assets/brands/freshbooks.svg" alt="" loading="lazy" decoding="async" /></span><span class="platform-directory-name">FreshBooks</span></li>
-            <li data-platform-alias="Maestro" class="platform-directory-tile"><span class="platform-directory-mark"><img src="assets/brands/platform-maestro.webp" alt="" loading="lazy" decoding="async" /></span><span class="platform-directory-name">Maestro Technologies</span></li>
+            <li class="platform-directory-tile platform-directory-tile--wordmark"><span class="platform-directory-mark"><img src="assets/brands/freshbooks.svg" alt="" loading="lazy" decoding="async" /></span><span class="platform-directory-name">FreshBooks</span></li>
+            <li data-platform-alias="Maestro" class="platform-directory-tile platform-directory-tile--wordmark"><span class="platform-directory-mark"><img src="assets/brands/platform-maestro.webp" alt="" loading="lazy" decoding="async" /></span><span class="platform-directory-name">Maestro Technologies</span></li>
             <li data-platform-alias="Dynamics CRM" class="platform-directory-tile platform-directory-tile--text"><span class="platform-directory-name">Microsoft Dynamics CRM</span></li>
             <li data-platform-alias="Dynamics NAV Navision" class="platform-directory-tile platform-directory-tile--text"><span class="platform-directory-name">Microsoft Dynamics NAV</span></li>
-            <li class="platform-directory-tile"><span class="platform-directory-mark"><img src="assets/brands/platform-minox.png" alt="" loading="lazy" decoding="async" /></span><span class="platform-directory-name">Minox</span></li>
+            <li class="platform-directory-tile platform-directory-tile--wordmark"><span class="platform-directory-mark"><img src="assets/brands/platform-minox.png" alt="" loading="lazy" decoding="async" /></span><span class="platform-directory-name">Minox</span></li>
             <li class="platform-directory-tile"><span class="platform-directory-mark"><img src="assets/brands/myob.png" alt="" loading="lazy" decoding="async" /></span><span class="platform-directory-name">MYOB</span></li>
             <li data-platform-alias="PowerOffice Go" class="platform-directory-tile"><span class="platform-directory-mark"><img src="assets/brands/platform-poweroffice.png" alt="" loading="lazy" decoding="async" /></span><span class="platform-directory-name">PowerOffice</span></li>
             <li data-platform-alias="R365" class="platform-directory-tile"><span class="platform-directory-mark"><img src="assets/brands/platform-restaurant365.png" alt="" loading="lazy" decoding="async" /></span><span class="platform-directory-name">Restaurant365</span></li>
-            <li class="platform-directory-tile"><span class="platform-directory-mark"><img src="assets/brands/sage.svg" alt="" loading="lazy" decoding="async" /></span><span class="platform-directory-name">Sage</span></li>
-            <li data-platform-alias="ASI SmartBooks" class="platform-directory-tile"><span class="platform-directory-mark"><img src="assets/brands/platform-smartbooks.png" alt="" loading="lazy" decoding="async" /></span><span class="platform-directory-name">ASI SmartBooks</span></li>
-            <li class="platform-directory-tile"><span class="platform-directory-mark"><img src="assets/brands/platform-snelstart.svg" alt="" loading="lazy" decoding="async" /></span><span class="platform-directory-name">SnelStart</span></li>
-            <li data-platform-alias="Stone Profit" class="platform-directory-tile"><span class="platform-directory-mark"><img src="assets/brands/platform-stone-profit.png" alt="" loading="lazy" decoding="async" /></span><span class="platform-directory-name">Stone Profit Systems</span></li>
-            <li class="platform-directory-tile"><span class="platform-directory-mark"><img src="assets/brands/platform-syspro.svg" alt="" loading="lazy" decoding="async" /></span><span class="platform-directory-name">SYSPRO</span></li>
-            <li data-platform-alias="Tally Prime" class="platform-directory-tile"><span class="platform-directory-mark"><img src="assets/brands/tallyprime.svg" alt="" loading="lazy" decoding="async" /></span><span class="platform-directory-name">TallyPrime</span></li>
-            <li class="platform-directory-tile"><span class="platform-directory-mark"><img src="assets/brands/platform-tripletex.svg" alt="" loading="lazy" decoding="async" /></span><span class="platform-directory-name">Tripletex</span></li>
+            <li class="platform-directory-tile platform-directory-tile--wordmark"><span class="platform-directory-mark platform-directory-mark--padded"><img src="assets/brands/sage.svg" alt="" loading="lazy" decoding="async" /></span><span class="platform-directory-name">Sage</span></li>
+            <li data-platform-alias="ASI SmartBooks" class="platform-directory-tile platform-directory-tile--wordmark"><span class="platform-directory-mark"><img src="assets/brands/platform-smartbooks.png" alt="" loading="lazy" decoding="async" /></span><span class="platform-directory-name">ASI SmartBooks</span></li>
+            <li class="platform-directory-tile platform-directory-tile--wordmark"><span class="platform-directory-mark"><img src="assets/brands/platform-snelstart.svg" alt="" loading="lazy" decoding="async" /></span><span class="platform-directory-name">SnelStart</span></li>
+            <li data-platform-alias="Stone Profit" class="platform-directory-tile platform-directory-tile--wordmark"><span class="platform-directory-mark"><img src="assets/brands/platform-stone-profit.png" alt="" loading="lazy" decoding="async" /></span><span class="platform-directory-name">Stone Profit Systems</span></li>
+            <li class="platform-directory-tile platform-directory-tile--wordmark"><span class="platform-directory-mark"><img src="assets/brands/platform-syspro.svg" alt="" loading="lazy" decoding="async" /></span><span class="platform-directory-name">SYSPRO</span></li>
+            <li data-platform-alias="Tally Prime" class="platform-directory-tile platform-directory-tile--wordmark"><span class="platform-directory-mark"><img src="assets/brands/tallyprime.svg" alt="" loading="lazy" decoding="async" /></span><span class="platform-directory-name">TallyPrime</span></li>
+            <li class="platform-directory-tile platform-directory-tile--wordmark"><span class="platform-directory-mark"><img src="assets/brands/platform-tripletex.svg" alt="" loading="lazy" decoding="async" /></span><span class="platform-directory-name">Tripletex</span></li>
             <li class="platform-directory-tile platform-directory-tile--text"><span class="platform-directory-name">Twinfield</span></li>
             <li data-platform-alias="Viewpoint Vista" class="platform-directory-tile platform-directory-tile--text"><span class="platform-directory-name">Vista</span></li>
-            <li class="platform-directory-tile"><span class="platform-directory-mark"><img src="assets/brands/platform-visma.svg" alt="" loading="lazy" decoding="async" /></span><span class="platform-directory-name">Visma</span></li>
+            <li class="platform-directory-tile platform-directory-tile--wordmark"><span class="platform-directory-mark"><img src="assets/brands/platform-visma.svg" alt="" loading="lazy" decoding="async" /></span><span class="platform-directory-name">Visma</span></li>
             <li class="platform-directory-tile platform-directory-tile--text"><span class="platform-directory-name">Yardi</span></li>
           </ul>
           <a class="service-link" href="#consultation">Ask about your platform
@@ -2367,10 +2383,10 @@
             <div class="contact-founder">
               <div>
                 <strong>Founder, MGCASA Advisory LLP</strong>
-                <span>Accounting and Indian tax advisory</span>
+                <span class="desktop-reading-copy">Accounting and Indian tax advisory</span>
               </div>
             </div>
-            <p class="contact-lead-desc">Prefer to speak directly? Choose how you’d like to get in touch.</p>
+            <p class="contact-lead-desc desktop-reading-copy">Prefer to speak directly? Choose how you’d like to get in touch.</p>
 
             <ul class="contact-quick-links" aria-label="Direct contact options">
               <li><a href="tel:+918657564492" aria-label="Call CA Ankush">
@@ -2411,8 +2427,7 @@
           <div class="consultation-form-card" id="consultation" tabindex="-1" aria-labelledby="consultation-title">
             <div class="kicker-badge">Enquiry form</div>
             <h3 class="form-title" id="consultation-title">Request a Consultation</h3>
-            <p class="form-subtitle">Share your contact details and tell us what you need. Fields marked * are required.
-            </p>
+            <p class="form-subtitle"><span class="desktop-reading-copy">Share your contact details and tell us what you need. </span>Fields marked * are required.</p>
 
             <form id="consultation-form" novalidate>
               <!-- Honeypot Spam Filter -->
@@ -2645,7 +2660,7 @@
     </svg>
   </button>
 
-  <script src="script.js?v=20261217-25" defer></script>
+  <script src="script.js?v=20261217-29" defer></script>
   <script src="globe.js?v=20261217-8" defer></script>
 </body>
 

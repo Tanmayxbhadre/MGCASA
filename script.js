@@ -63,11 +63,24 @@ document.addEventListener('DOMContentLoaded', () => {
   const syncNavServiceGroups = () => {
     navServiceGroups.forEach(group => { group.open = !mobileNavMQ.matches; });
   };
-  navServiceGroups.forEach(group => group.querySelector('summary')?.addEventListener('click', () => {
-    if (mobileNavMQ.matches && !group.open) {
-      navServiceGroups.forEach(other => { if (other !== group) other.open = false; });
-    }
-  }));
+  navServiceGroups.forEach(group => {
+    const summary = group.querySelector('summary');
+    summary?.addEventListener('click', event => {
+      if (!mobileNavMQ.matches) return;
+      event.preventDefault();
+      if (group.open) {
+        group.open = false;
+        return;
+      }
+      navServiceGroups.forEach(other => { other.open = other === group; });
+      const drawer = group.closest('.nav-links');
+      const drawerHead = drawer?.querySelector('.nav-drawer-head');
+      if (drawer && drawerHead) {
+        const clipped = drawerHead.getBoundingClientRect().bottom + 4 - summary.getBoundingClientRect().top;
+        if (clipped > 0) drawer.scrollTop -= clipped;
+      }
+    });
+  });
   syncNavServiceGroups();
   mobileNavMQ.addEventListener('change', syncNavServiceGroups);
   let openDropdown = null;
@@ -364,7 +377,9 @@ document.addEventListener('DOMContentLoaded', () => {
     scrollRaf = null;
     const y = window.scrollY;
     updateDockScrollState(y);
-    progress?.style.setProperty('--scroll-progress', String(Math.min(1, Math.max(0, y / maxScroll))));
+    if (!mobileDockMQ.matches) {
+      progress?.style.setProperty('--scroll-progress', String(Math.min(1, Math.max(0, y / maxScroll))));
+    }
     header?.classList.toggle('scrolled', y > 24);
 
     if (backToTopBtn && !mobileDockMQ.matches && backToTopBtn.hidden !== (y < 480)) {
@@ -417,6 +432,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const slides = [...heroBackdrop.querySelectorAll('.hero-slide')];
     const dots = [...photoControls.querySelectorAll('.hero-photo-dot')];
     const readyImages = new Map();
+    const phonePhotos = matchMedia('(max-width: 768px)');
     const motionPreference = matchMedia('(prefers-reduced-motion: reduce)');
     const photoInterval = 6000;
     let inView = true;
@@ -431,9 +447,19 @@ document.addEventListener('DOMContentLoaded', () => {
         img.alt = '';
         img.decoding = 'async';
         img.sizes = '100vw';
+        if (slide.dataset.phonePhoto) {
+          const picture = document.createElement('picture');
+          const source = document.createElement('source');
+          source.media = phonePhotos.media;
+          source.srcset = slide.dataset.phonePhoto;
+          source.sizes = '100vw';
+          picture.append(source, img);
+          slide.replaceChildren(picture);
+        } else {
+          slide.replaceChildren(img);
+        }
         img.srcset = slide.dataset.photoSet;
         img.src = slide.dataset.photo;
-        slide.replaceChildren(img);
         const ready = img.decode().then(() => true, () => {
           readyImages.delete(slide);
           return false;
@@ -442,8 +468,11 @@ document.addEventListener('DOMContentLoaded', () => {
       }
       return readyImages.get(slide);
     };
-    const heroCarouselMQ = matchMedia('(min-width: 769px) and (min-aspect-ratio: 6/5) and (hover: hover) and (pointer: fine)');
-    const canRotate = () => heroCarouselMQ.matches && inView && !document.hidden && !motionPreference.matches;
+    const desktopPhotoControls = matchMedia('(min-width: 769px) and (min-aspect-ratio: 6/5) and (hover: hover) and (pointer: fine)');
+    const canRotate = () => inView && !document.hidden && !motionPreference.matches;
+    const syncPhotoControls = () => {
+      photoControls.hidden = !desktopPhotoControls.matches;
+    };
     const schedulePhoto = () => {
       clearTimeout(photoTimer);
       if (canRotate()) {
@@ -473,10 +502,7 @@ document.addEventListener('DOMContentLoaded', () => {
     };
     dots.forEach((dot, next) => dot.addEventListener('click', () => showPhoto(next)));
     motionPreference.addEventListener('change', schedulePhoto);
-    heroCarouselMQ.addEventListener('change', () => {
-      if (!heroCarouselMQ.matches) showPhoto(0);
-      else schedulePhoto();
-    });
+    desktopPhotoControls.addEventListener('change', syncPhotoControls);
     document.addEventListener('visibilitychange', schedulePhoto);
     if ('IntersectionObserver' in window) {
       new IntersectionObserver(([entry]) => {
@@ -485,7 +511,8 @@ document.addEventListener('DOMContentLoaded', () => {
       }).observe(heroBackdrop);
     }
     schedulePhoto();
-    photoControls.hidden = false;
+    heroSec.classList.add('hero-photos-ready');
+    syncPhotoControls();
   }
 
   /* First-screen entrance, scroll-linked backdrop, and one-time reveals. */
@@ -494,7 +521,7 @@ document.addEventListener('DOMContentLoaded', () => {
       heroSec.classList.add('is-opening');
     }
 
-    if ('IntersectionObserver' in window) {
+    if (finePointer && !mobileNavMQ.matches && 'IntersectionObserver' in window) {
       const openingObserver = new IntersectionObserver(entries => {
         entries.forEach(entry => {
           const block = entry.target;
@@ -614,7 +641,7 @@ document.addEventListener('DOMContentLoaded', () => {
       syncEngagementPhoto(index);
     };
     const queueEngagement = () => {
-      if (!frame) frame = requestAnimationFrame(updateEngagement);
+      if (!compactEngagement.matches && !frame) frame = requestAnimationFrame(updateEngagement);
     };
     window.addEventListener('scroll', queueEngagement, { passive: true });
     window.addEventListener('resize', queueEngagement, { passive: true });
@@ -789,7 +816,6 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     });
     showServiceGroup(selectedServiceGroup);
-    if (mobile && serviceGroups[selectedServiceGroup]) serviceGroups[selectedServiceGroup].open = true;
     revealNavService(location.hash);
   };
 
@@ -804,12 +830,24 @@ document.addEventListener('DOMContentLoaded', () => {
       serviceTabs[next].focus();
     });
   });
-  serviceGroups.forEach((group, index) => group.querySelector('.service-group-heading')?.addEventListener('click', () => {
-    if (mobileServicesMQ.matches && !group.open) {
+  serviceGroups.forEach((group, index) => {
+    const summary = group.querySelector('.service-group-heading');
+    summary?.addEventListener('click', event => {
+      if (!mobileServicesMQ.matches) return;
+      event.preventDefault();
+      if (group.open) {
+        group.open = false;
+        return;
+      }
       showServiceGroup(index);
-      serviceGroups.forEach(other => { if (other !== group) other.open = false; });
-    }
-  }));
+      serviceGroups.forEach(other => { other.open = other === group; });
+      // Closing a long preceding panel must not leave the tapped heading above the sticky nav.
+      const readingTop = header?.getBoundingClientRect().bottom ?? 0;
+      if (summary.getBoundingClientRect().top < readingTop + 6) {
+        summary.scrollIntoView({ block: 'start', behavior: 'instant' });
+      }
+    });
+  });
   syncServiceGroups();
   mobileServicesMQ.addEventListener('change', syncServiceGroups);
 
@@ -846,7 +884,7 @@ document.addEventListener('DOMContentLoaded', () => {
   }
   window.addEventListener('hashchange', syncNavHash);
 
-  if (!reducedMotion && 'IntersectionObserver' in window) {
+  if (finePointer && !mobileNavMQ.matches && !reducedMotion && 'IntersectionObserver' in window) {
     const scanObserver = new IntersectionObserver(entries => {
       entries.forEach(({ target, intersectionRatio }) => {
         if (intersectionRatio < .3) return;

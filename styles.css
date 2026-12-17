@@ -4293,3 +4293,156 @@ textarea.form-control {
   .nav-service-category[open] > summary { background: var(--gold-soft); border-radius: 6px; }
   .nav-service-items { padding-inline-start: 9px; }
 }
+
+/* Logo-led platform gallery: let each vendor's artwork carry its own identity. */
+.platform-gallery-header { margin-bottom: clamp(16px, 3vw, 29px); }
+.platform-gallery-header .section-desc { max-width: 55ch; }
+.platform-directory {
+  padding: clamp(11px, 2vw, 24px);
+  border: 1px solid var(--border-subtle);
+  border-radius: clamp(12px, 2vw, 24px);
+  background: var(--bg-elevated);
+}
+.platform-directory-search:not([hidden]) {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  column-gap: 9px;
+  max-width: none;
+  margin-bottom: 9px;
+}
+.platform-directory-search label,
+.platform-directory-tile--wordmark .platform-directory-name {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.platform-search-field { position: relative; width: min(330px, 70%); }
+.platform-search-field > .icon {
+  position: absolute;
+  inset: 50% auto auto 13px;
+  width: 16px;
+  height: 16px;
+  transform: translateY(-50%);
+  color: var(--text-muted);
+  pointer-events: none;
+}
+.platform-search-field .form-control { min-height: 44px; padding-inline-start: 35px; }
+.platform-directory-status { margin: 0; font-size: .77rem; text-align: right; }
+.platform-directory-results { gap: 2px 7px; align-items: stretch; }
+.platform-directory-tile {
+  position: relative;
+  grid-template-rows: auto auto;
+  align-content: center;
+  gap: 4px;
+  min-height: clamp(69px, 7.5vw, 100px);
+  padding: 5px 3px;
+  border: 0;
+}
+.platform-directory-tile--wordmark, .platform-directory-tile--text { grid-template-rows: auto; }
+.platform-directory-mark {
+  width: min(148px, 100%);
+  height: clamp(38px, 4vw, 51px);
+  min-height: 0;
+  overflow: hidden;
+  background: var(--bg-card);
+}
+.platform-directory-mark img { height: clamp(25px, 3vw, 38px); }
+.platform-directory-tile--wordmark .platform-directory-mark { padding: 6px 8px; }
+.platform-directory-mark--padded img { transform: scale(2.05); }
+[data-theme="dark"] .platform-directory-mark { background: #fff; }
+.platform-directory-tile--text .platform-directory-name { font-size: clamp(.76rem, 1.18vw, .95rem); }
+.platform-directory > .service-link { margin-top: 8px; }
+@media (min-width: 1280px) {
+  .platform-directory-results { grid-template-columns: repeat(8, minmax(0, 1fr)); }
+}
+@media (max-width: 480px) {
+  .platform-directory-search:not([hidden]) { gap: 5px; }
+  .platform-search-field { width: min(235px, 75%); }
+  .platform-search-field .form-control { font-size: 1rem; }
+  .platform-directory-results { gap: 2px 4px; }
+}
+
+/* Preserve the exposed photo area on stacked layouts. */
+@media (max-width: 768px), (max-aspect-ratio: 6/5) {
+  .hero-photos-ready .hero-backdrop::after,
+  [data-theme="light"] .hero-photos-ready .hero-backdrop::after {
+    background: linear-gradient(0deg, var(--bg-page) 0%, transparent 24%);
+  }
+}
+@media (max-width: 768px) {
+  .hero-slide--city img { object-position: 65% 54%; }
+  .hero-slide--review img, .hero-slide--office img { object-position: center 55%; }
+}
+@media (max-width: 768px) and (prefers-reduced-motion: no-preference) {
+  .hero-backdrop:has(.is-previous) .hero-slide.is-active { animation-duration: .75s; }
+}
+
+/* A quieter phone layout: lead with choices, then show details where asked. */
+.service-heading-note { display: none; }
+
+@media (max-width: 768px) {
+  .scroll-progress { display: none; }
+  .header { backdrop-filter: none; -webkit-backdrop-filter: none; }
+  .hero .hero-title { text-wrap: balance; }
+  .hero-content { padding-block-end: 19px; }
+  .hero-cta-group { margin-bottom: 8px; }
+  .hero .hero-service-link { min-height: 44px; }
+  .hero-trust-note { justify-content: start; }
+
+  .pillars-section .pillar-card {
+    background: transparent;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+    padding-inline: 0;
+  }
+  .pillars-section .pillar-toggle-wrap { background: transparent; border-radius: 9px; }
+  .pillars-section .pillar-toggle-btn { min-height: 44px; }
+  .pillars-section .pillar-img-header { margin-block-start: 12px; }
+
+  .services-section .expertise-list { line-height: 1.42; }
+  .service-group-heading { min-height: 68px; }
+  .service-group-heading:focus-visible { outline-offset: -3px; }
+  .service-heading-copy { min-width: 0; display: grid; gap: 3px; }
+  .service-heading-note { display: block; color: var(--text-muted); font-size: .78rem; line-height: 1.35; }
+  .service-group[open] > .service-group-heading { border-bottom: 1px solid var(--border-subtle); margin-block-end: 10px; }
+  .service-group .service-group-cta.btn { margin-block: 7px 4px; }
+  .service-groups { overflow-anchor: none; }
+
+  .industry-choices { gap: 3px 8px; border: 0; }
+  .industry-choice { min-height: 48px; border-top: 0; border-bottom: 1px solid var(--border-subtle); }
+  .industry-choice[aria-selected="true"] { border-radius: 6px; }
+  .industry-panel-copy p { min-height: 0; }
+
+  .platform-directory { border: 0; border-radius: 0; border-top: 1px solid var(--border-subtle); padding-inline: 0; background: transparent; }
+  .platform-directory-search:not([hidden]) { padding-inline: 0; }
+  .platform-directory-results { gap: 0 10px; }
+  .platform-directory-tile { min-height: 58px; grid-template-rows: auto; padding-block: 7px; gap: 3px; }
+  .platform-directory-mark { height: 32px; }
+  .platform-directory-mark img { height: 24px; }
+
+  .contact-illustration, .contact-form-jump, .consultation-form-card .kicker-badge { display: none; }
+  .contact-section .desktop-reading-copy { display: none; }
+  .contact-lead-title { margin-bottom: 7px; }
+  .contact-founder { display: block; margin-bottom: 12px; }
+  .contact-quick-links { margin-bottom: 0; }
+  .contact-quick-links a { min-height: 49px; }
+  .consultation-form-card { padding: 15px; box-shadow: none; }
+  .form-subtitle { margin-bottom: 13px; }
+  .form-section { margin-bottom: 10px; padding-top: 7px; }
+  .form-grid { gap: 9px; }
+  .form-control { font-size: 1rem; }
+  .form-note { font-size: .78rem; margin-top: 8px; }
+  .form-actions-stack #whatsapp-fallback-btn { min-height: 44px; }
+  .footer-cta { display: none; }
+}
+
+@media (max-width: 768px) and (prefers-reduced-motion: no-preference) {
+  .section-header:not(:has(.text-reveal)), .editorial-photo { animation: none; }
+}
