@@ -527,8 +527,53 @@ document.addEventListener('DOMContentLoaded', () => {
       currentPhoto.replaceWith(next);
       if (photoStage) photoStage.textContent = step.querySelector('h3').textContent;
     };
+    const compactEngagement = matchMedia('(max-width: 768px)');
+    const pager = engagement.querySelector('.engagement-mobile-pager');
+    const mobileStatus = pager.querySelector('.engagement-mobile-status');
+    const mobileActions = [...pager.querySelectorAll('[data-engagement-move]')];
+    let mobileStep = 0;
+    const showMobileStep = index => {
+      if (!engagementSteps[index]) return;
+      mobileStep = index;
+      engagementSteps.forEach((step, i) => {
+        step.hidden = i !== index;
+        step.classList.toggle('is-current', i === index);
+        step.classList.remove('is-past');
+        if (i === index) engagementLinks[i]?.setAttribute('aria-current', 'step');
+        else engagementLinks[i]?.removeAttribute('aria-current');
+      });
+      mobileStatus.textContent = `Step ${index + 1} of ${engagementSteps.length}`;
+      mobileActions.forEach(button => {
+        const target = index + Number(button.dataset.engagementMove);
+        button.setAttribute('aria-disabled', String(!engagementSteps[target]));
+      });
+    };
+    const stepFromHash = () => engagementSteps.findIndex(step => `#${step.id}` === location.hash);
+    const syncEngagementLayout = () => {
+      const mobile = compactEngagement.matches;
+      engagement.classList.toggle('engagement-compact', mobile);
+      pager.hidden = !mobile;
+      if (mobile) {
+        const linked = stepFromHash();
+        showMobileStep(linked < 0 ? mobileStep : linked);
+      } else {
+        engagementSteps.forEach(step => { step.hidden = false; });
+        active = -1;
+        queueEngagement();
+      }
+    };
+    mobileActions.forEach(button => button.addEventListener('click', () => {
+      if (button.getAttribute('aria-disabled') !== 'true') showMobileStep(mobileStep + Number(button.dataset.engagementMove));
+    }));
+    engagementLinks.forEach((link, index) => link.addEventListener('click', event => {
+      if (!compactEngagement.matches || event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return;
+      event.preventDefault();
+      showMobileStep(index);
+    }));
+
     const updateEngagement = () => {
       frame = 0;
+      if (compactEngagement.matches) return;
       const line = Math.max(144, innerHeight * .38);
       const list = engagementSteps[0].parentElement.getBoundingClientRect();
       if (list.top > innerHeight || list.bottom < 0) return;
@@ -552,9 +597,20 @@ document.addEventListener('DOMContentLoaded', () => {
     };
     window.addEventListener('scroll', queueEngagement, { passive: true });
     window.addEventListener('resize', queueEngagement, { passive: true });
-    window.addEventListener('hashchange', queueEngagement);
+    window.addEventListener('hashchange', () => {
+      if (compactEngagement.matches) {
+        const linked = stepFromHash();
+        if (linked >= 0) {
+          showMobileStep(linked);
+          engagementSteps[linked].scrollIntoView({ block: 'start', behavior: 'instant' });
+        }
+      } else {
+        queueEngagement();
+      }
+    });
     desktopPhoto.addEventListener('change', () => syncEngagementPhoto(active));
-    queueEngagement();
+    compactEngagement.addEventListener('change', syncEngagementLayout);
+    syncEngagementLayout();
   }
 
   /* ------------------------------------------------------------------------
@@ -580,7 +636,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const deskSelect = document.getElementById('client-desk');
   const serviceSelect = document.getElementById('client-service');
   const routeDesk = (deskVal, serviceVal) => {
-    if (deskSelect && deskVal) deskSelect.value = deskVal;
+    if (deskSelect && deskVal !== undefined) deskSelect.value = deskVal;
     if (serviceSelect && (serviceVal || deskVal)) serviceSelect.value = serviceVal || '';
     saveDraft();
     if (deskVal && deskVal.includes('Indian')) {
@@ -670,116 +726,80 @@ document.addEventListener('DOMContentLoaded', () => {
     syncGallery();
   }
 
-  /* ------------------------------------------------------------------------
-     9. Services Accordion ONLY on Mobile (<= 768px) — Zero Carousel Conflict
-     ------------------------------------------------------------------------ */
+  // Desktop switches between focused practice panels. Phones keep native disclosures.
   const mobileServicesMQ = matchMedia('(max-width: 768px)');
-  const serviceCards = [...document.querySelectorAll('.service-card')];
-  serviceCards.forEach((card, index) => {
-    const title = card.querySelector('.service-name');
-    const body = card.querySelector('.service-body');
-    const footer = card.querySelector('.service-footer');
-    if (!title || !body || !footer) return;
+  const serviceGroups = [...document.querySelectorAll('.service-group')];
+  const serviceSwitcher = document.querySelector('.service-switcher');
+  const serviceTabs = [...(serviceSwitcher?.querySelectorAll('[role="tab"]') || [])];
+  const serviceAreaGrid = document.querySelector('.service-groups');
+  let selectedServiceGroup = 0;
 
-    const panelId = `service-panel-${index + 1}`;
-    const btn = document.createElement('button');
-    btn.type = 'button';
-    btn.className = 'service-toggle';
-    btn.id = `service-toggle-${index + 1}`;
-    btn.setAttribute('aria-expanded', 'false');
-    const label = document.createElement('span');
-    label.className = 'service-toggle-label';
-    const illustration = card.querySelector('.service-icon')?.cloneNode(true);
-    if (illustration) label.append(illustration);
-    label.append(title.textContent.trim());
-    btn.append(label);
-    const icon = document.createElement('span');
-    icon.className = 'service-toggle-icon';
-    icon.setAttribute('aria-hidden', 'true');
-    btn.append(icon);
-    title.before(btn);
-    card.classList.add('service-enhanced');
-    body.id = panelId;
-    footer.id = `${panelId}-actions`;
-    btn.setAttribute('aria-controls', `${panelId} ${footer.id}`);
-
-    btn.addEventListener('click', () => {
-      const opening = btn.getAttribute('aria-expanded') !== 'true';
-      serviceCards.forEach(other => {
-        const b = other.querySelector('.service-toggle');
-        const bd = other.querySelector('.service-body');
-        const ft = other.querySelector('.service-footer');
-        if (!b || !bd || !ft) return;
-        const expanded = other === card && opening;
-        b.setAttribute('aria-expanded', String(expanded));
-        bd.hidden = !expanded;
-        ft.hidden = !expanded;
+  const showServiceGroup = index => {
+    if (!serviceGroups[index]) return;
+    selectedServiceGroup = index;
+    serviceTabs.forEach((tab, i) => {
+      tab.tabIndex = i === index ? 0 : -1;
+      tab.setAttribute('aria-selected', String(i === index));
+    });
+    if (!mobileServicesMQ.matches) {
+      serviceGroups.forEach((group, i) => {
+        group.hidden = i !== index;
+        group.open = i === index;
       });
-    });
-  });
-
-  const syncServiceAccordion = () => {
-    const mobile = mobileServicesMQ.matches;
-    serviceCards.forEach(card => {
-      const btn = card.querySelector('.service-toggle');
-      const bd = card.querySelector('.service-body');
-      const ft = card.querySelector('.service-footer');
-      if (!btn || !bd || !ft) return;
-      if (mobile) {
-        const expanded = false;
-        btn.setAttribute('aria-expanded', String(expanded));
-        bd.hidden = !expanded;
-        ft.hidden = !expanded;
-      } else {
-        btn.setAttribute('aria-expanded', 'true');
-        bd.hidden = false;
-        ft.hidden = false;
-      }
-    });
+    }
   };
-  syncServiceAccordion();
-  mobileServicesMQ.addEventListener('change', syncServiceAccordion);
-
-  const serviceBrowse = document.querySelector('.service-browse');
-  if (serviceBrowse && serviceCards.length) {
-    const filterButtons = [...serviceBrowse.querySelectorAll('[data-service-filter]')];
-    const resultCount = serviceBrowse.querySelector('.service-result-count');
-    const serviceGrid = document.getElementById('services-grid');
-    const categorySelect = document.createElement('select');
-    categorySelect.className = 'service-category-select form-control';
-    categorySelect.setAttribute('aria-label', 'Filter services by category');
-    categorySelect.setAttribute('aria-controls', 'services-grid');
-    filterButtons.forEach(button => {
-      categorySelect.add(new Option(button.dataset.serviceFilter === 'all' ? 'All services' : button.textContent.trim(), button.dataset.serviceFilter));
-    });
-    serviceBrowse.prepend(categorySelect);
-
-    const applyServiceFilter = (category) => {
-      let visible = 0;
-      categorySelect.value = category;
-      filterButtons.forEach(option => option.setAttribute('aria-pressed', String(option.dataset.serviceFilter === category)));
-      serviceCards.forEach(card => {
-        card.hidden = category !== 'all' && card.dataset.serviceCategory !== category;
-        if (!card.hidden) visible++;
-      });
-      syncServiceAccordion();
-      serviceGrid?.setAttribute('data-filtered', '');
-      resultCount.textContent = `${visible} ${visible === 1 ? 'service' : 'services'}`;
-    };
-    categorySelect.addEventListener('change', () => applyServiceFilter(categorySelect.value));
-    filterButtons.forEach(button => button.addEventListener('click', () => {
-      if (button.getAttribute('aria-pressed') !== 'true') applyServiceFilter(button.dataset.serviceFilter);
-    }));
-    serviceBrowse.hidden = false;
-  }
 
   function revealNavService(hash) {
-    const card = serviceCards.find(item => `#${item.id}` === hash);
-    if (!card) return;
-    if (card.hidden) serviceBrowse?.querySelector('[data-service-filter="all"]')?.click();
-    const toggle = card.querySelector('.service-toggle');
-    if (mobileServicesMQ.matches && toggle?.getAttribute('aria-expanded') !== 'true') toggle?.click();
+    const target = document.getElementById(hash.slice(1));
+    const group = target?.closest('.service-group');
+    if (!group) return;
+    showServiceGroup(serviceGroups.indexOf(group));
+    if (mobileServicesMQ.matches) serviceGroups.forEach(other => { if (other !== group) other.open = false; });
+    for (let node = target; node; node = node.parentElement) {
+      if (node instanceof HTMLDetailsElement) node.open = true;
+      if (node === group) break;
+    }
   }
+
+  const syncServiceGroups = () => {
+    const mobile = mobileServicesMQ.matches;
+    if (serviceSwitcher) serviceSwitcher.hidden = mobile;
+    serviceAreaGrid?.classList.toggle('service-groups-tabbed', !mobile);
+    serviceGroups.forEach((group, i) => {
+      if (mobile) {
+        group.hidden = false;
+        group.open = false;
+        group.removeAttribute('role');
+        group.removeAttribute('aria-labelledby');
+      } else {
+        group.setAttribute('role', 'tabpanel');
+        group.setAttribute('aria-labelledby', serviceTabs[i]?.id || '');
+      }
+    });
+    showServiceGroup(selectedServiceGroup);
+    if (mobile && serviceGroups[selectedServiceGroup]) serviceGroups[selectedServiceGroup].open = true;
+    revealNavService(location.hash);
+  };
+
+  serviceTabs.forEach((tab, i) => {
+    tab.addEventListener('click', () => showServiceGroup(i));
+    tab.addEventListener('keydown', event => {
+      const last = serviceTabs.length - 1;
+      const next = { ArrowRight: i === last ? 0 : i + 1, ArrowLeft: i === 0 ? last : i - 1, Home: 0, End: last }[event.key];
+      if (next === undefined) return;
+      event.preventDefault();
+      showServiceGroup(next);
+      serviceTabs[next].focus();
+    });
+  });
+  serviceGroups.forEach((group, index) => group.querySelector('.service-group-heading')?.addEventListener('click', () => {
+    if (mobileServicesMQ.matches && !group.open) {
+      showServiceGroup(index);
+      serviceGroups.forEach(other => { if (other !== group) other.open = false; });
+    }
+  }));
+  syncServiceGroups();
+  mobileServicesMQ.addEventListener('change', syncServiceGroups);
 
   document.querySelectorAll('.audience-link').forEach(link => {
     link.addEventListener('click', event => {
@@ -810,56 +830,127 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
 
-  /* ------------------------------------------------------------------------
-     11. Tech Stack Accessible Tabs (Keyboard Arrows / Home / End + inert)
-     ------------------------------------------------------------------------ */
-  const tabs = [...document.querySelectorAll('.tech-tab-btn')];
-  const panels = [...document.querySelectorAll('.tech-panel')];
-  const activateTab = btn => {
-    const targetId = `tab-${btn.dataset.tab}`;
-    tabs.forEach(t => {
-      const active = t === btn;
-      t.classList.toggle('active', active);
-      t.setAttribute('aria-selected', String(active));
-      t.tabIndex = active ? 0 : -1;
+  const industryChoices = document.querySelector('.industry-choices');
+  const industryTabs = [...(industryChoices?.querySelectorAll('[data-industry-panel]') || [])];
+  const industryPanels = industryTabs.map(tab => document.getElementById(tab.dataset.industryPanel));
+  if (industryTabs.length && industryPanels.every(Boolean)) {
+    const compactIndustries = matchMedia('(max-width: 768px)');
+    const syncIndustryOrientation = () => {
+      industryChoices.setAttribute('aria-orientation', compactIndustries.matches ? 'horizontal' : 'vertical');
+    };
+    const selectIndustry = index => {
+      industryTabs.forEach((tab, i) => {
+        const selected = i === index;
+        tab.tabIndex = selected ? 0 : -1;
+        tab.setAttribute('aria-selected', String(selected));
+        industryPanels[i].hidden = !selected;
+      });
+    };
+    industryChoices.setAttribute('role', 'tablist');
+    syncIndustryOrientation();
+    compactIndustries.addEventListener('change', syncIndustryOrientation);
+    industryTabs.forEach((tab, index) => {
+      const panel = industryPanels[index];
+      tab.setAttribute('role', 'tab');
+      tab.setAttribute('aria-controls', panel.id);
+      panel.setAttribute('role', 'tabpanel');
+      panel.setAttribute('aria-labelledby', tab.id);
+      tab.addEventListener('click', event => {
+        if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+        event.preventDefault();
+        selectIndustry(index);
+      });
+      tab.addEventListener('keydown', event => {
+        if (event.key === ' ') { event.preventDefault(); selectIndustry(index); return; }
+        const last = industryTabs.length - 1;
+        const next = { Home: 0, End: last,
+          ArrowLeft: index === 0 ? last : index - 1, ArrowUp: index === 0 ? last : index - 1,
+          ArrowRight: index === last ? 0 : index + 1, ArrowDown: index === last ? 0 : index + 1 }[event.key];
+        if (next === undefined) return;
+        event.preventDefault();
+        selectIndustry(next);
+        industryTabs[next].focus();
+      });
     });
-    panels.forEach(p => {
-      const show = p.id === targetId;
-      p.classList.toggle('active', show);
-      p.hidden = !show;
-      p.inert = !show;
-    });
-  };
-  tabs.forEach((t, i) => {
-    t.tabIndex = t.classList.contains('active') ? 0 : -1;
-    t.addEventListener('click', () => activateTab(t));
-    t.addEventListener('keydown', e => {
-      if (e.key === 'ArrowRight') { e.preventDefault(); const n = tabs[(i + 1) % tabs.length]; n.focus(); activateTab(n); }
-      if (e.key === 'ArrowLeft') { e.preventDefault(); const n = tabs[(i - 1 + tabs.length) % tabs.length]; n.focus(); activateTab(n); }
-      if (e.key === 'Home') { e.preventDefault(); tabs[0].focus(); activateTab(tabs[0]); }
-      if (e.key === 'End') { e.preventDefault(); const last = tabs[tabs.length - 1]; last.focus(); activateTab(last); }
-    });
-  });
+    selectIndustry(0);
+  }
+
+  // The callout has its own services ticker; keep the market ticker independent.
+  const advisoryTicker = document.querySelector('.advisory-ticker');
+  const advisoryTrack = advisoryTicker?.querySelector('.advisory-ticker-track');
+  const advisoryItems = advisoryTrack?.querySelector('.advisory-ticker-items');
+  if (advisoryTicker && advisoryTrack && advisoryItems) {
+    const motionPreference = matchMedia('(prefers-reduced-motion: reduce)');
+    const duplicate = advisoryItems.cloneNode(true);
+    duplicate.classList.add('advisory-ticker-copy');
+    duplicate.setAttribute('aria-hidden', 'true');
+    advisoryTrack.append(duplicate);
+    const syncTickerMotion = () => {
+      advisoryTicker.classList.toggle('is-animated', !motionPreference.matches);
+    };
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(([entry]) => advisoryTicker.classList.toggle('is-visible', entry.isIntersecting))
+        .observe(advisoryTicker);
+    } else {
+      advisoryTicker.classList.add('is-visible');
+    }
+    motionPreference.addEventListener('change', syncTickerMotion);
+    syncTickerMotion();
+  }
 
   /* ------------------------------------------------------------------------
      12. FAQs One-at-a-Time Accordion
      ------------------------------------------------------------------------ */
   const faqItems = [...document.querySelectorAll('.faq-item')];
+  const setFaqExpanded = (item, expanded) => {
+    item.classList.toggle('active', expanded);
+    item.querySelector('.faq-header')?.setAttribute('aria-expanded', String(expanded));
+    const panel = item.querySelector('.faq-body');
+    if (panel) panel.inert = !expanded;
+  };
+
   faqItems.forEach(item => {
-    const headerBtn = item.querySelector('.faq-header');
-    const answer = item.querySelector('.faq-body');
-    if (answer) answer.inert = !item.classList.contains('active');
-    headerBtn?.addEventListener('click', () => {
+    setFaqExpanded(item, false);
+    item.querySelector('.faq-header')?.addEventListener('click', () => {
       const opening = !item.classList.contains('active');
-      faqItems.forEach(other => {
-        const active = other === item && opening;
-        other.classList.toggle('active', active);
-        other.querySelector('.faq-header')?.setAttribute('aria-expanded', String(active));
-        const panel = other.querySelector('.faq-body');
-        if (panel) panel.inert = !active;
-      });
+      faqItems.forEach(other => setFaqExpanded(other, other === item && opening));
     });
   });
+
+  const faqPager = document.querySelector('.faq-pagination');
+  const faqList = document.getElementById('faq-questions');
+  if (faqPager && faqList && faqItems.length > 5) {
+    const pageSize = 5;
+    const pageCount = Math.ceil(faqItems.length / pageSize);
+    const pageButtons = [...faqPager.querySelectorAll('[data-faq-page]')];
+    const status = faqPager.querySelector('.faq-page-status');
+    const pageStep = faqPager.querySelector('.faq-page-step');
+    let activePage = 0;
+    const showFaqPage = (page, moveFocus = false) => {
+      if (page === activePage || page < 1 || page > pageCount) return;
+      activePage = page;
+      const start = (page - 1) * pageSize;
+      const end = Math.min(start + pageSize, faqItems.length);
+      faqItems.forEach((item, index) => {
+        setFaqExpanded(item, false);
+        item.hidden = index < start || index >= end;
+      });
+      pageButtons.forEach(button => {
+        if (Number(button.dataset.faqPage) === page) button.setAttribute('aria-current', 'page');
+        else button.removeAttribute('aria-current');
+      });
+      status.textContent = `Questions ${start + 1}–${end} of ${faqItems.length}`;
+      pageStep.textContent = page < pageCount ? 'Next' : 'Previous';
+      if (moveFocus) {
+        faqItems[start].querySelector('.faq-header')?.focus({ preventScroll: true });
+        faqList.scrollIntoView({ block: 'start', behavior: 'instant' });
+      }
+    };
+    pageButtons.forEach(button => button.addEventListener('click', () => showFaqPage(Number(button.dataset.faqPage), true)));
+    pageStep.addEventListener('click', () => showFaqPage(activePage < pageCount ? activePage + 1 : activePage - 1, true));
+    showFaqPage(1);
+    faqPager.hidden = false;
+  }
 
   /* ------------------------------------------------------------------------
      13. Desktop Subtle Pointer Glow, Magnetic CTA & 3D Card Tilt (rAF)
@@ -925,8 +1016,18 @@ document.addEventListener('DOMContentLoaded', () => {
     honeypot: document.getElementById('client-website')
   };
 
+  function syncEnquiryTopic() {
+    const topic = document.getElementById('enquiry-topic');
+    if (!topic) return;
+    const select = fields.service?.value ? fields.service : fields.desk;
+    const label = select?.value ? select.selectedOptions[0]?.textContent.trim() : '';
+    topic.textContent = label ? `Selected: ${label}` : '';
+    topic.hidden = !label;
+  }
+
   function saveDraft() {
     if (!form) return;
+    syncEnquiryTopic();
     try {
       const draft = {
         name: fields.name?.value || '',
@@ -954,6 +1055,8 @@ document.addEventListener('DOMContentLoaded', () => {
       if (saved.message && fields.message) fields.message.value = saved.message;
     }
   } catch (_) {}
+
+  syncEnquiryTopic();
 
   ['name', 'company', 'email', 'phone', 'desk', 'service', 'message'].forEach(key => {
     const el = fields[key];

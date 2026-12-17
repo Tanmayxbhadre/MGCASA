@@ -41,6 +41,29 @@ Responsive WebP crops, used under the [Unsplash License](https://unsplash.com/li
 | `mumbai-harbour-*.webp` | [Zoshua Colah, Mumbai skyline across the harbour](https://unsplash.com/photos/mumbai-skyline-across-harbour-at-dusk-oDVWONwQEF8) |
 | `reporting-workspace-*.webp` | [SumUp, laptop and paperwork](https://unsplash.com/photos/a-person-sitting-at-a-desk-with-a-laptop-and-papers-YDe0nOZyLHI) |
 
+## Additional editorial photography
+
+Responsive crops from [Pexels](https://www.pexels.com/license/). These photos illustrate accounting work and industries. They do not depict MGCASA's staff, premises, or clients or imply anyone's endorsement.
+
+| Asset family | Source |
+| --- | --- |
+| `gallery-advisory-*.webp` | [Pexels photo 7156218](https://www.pexels.com/photo/colleagues-talking-with-each-other-7156218/) |
+| `gallery-review-*.webp` | [Pexels photo 8297220](https://www.pexels.com/photo/a-person-working-on-the-documents-using-a-calculator-8297220/) |
+| `expertise-global-*.webp` | [Pexels photo 5668490](https://www.pexels.com/photo/group-of-colleagues-discussing-business-issues-5668490/) |
+| `expertise-tax-*.webp` | [Pexels photo 8297074](https://www.pexels.com/photo/woman-holding-a-black-pen-using-a-black-calculator-8297074/) |
+| `expertise-advisory-*.webp` | [Pexels photo 6694560](https://www.pexels.com/photo/business-data-printout-on-white-paper-6694560/) |
+| `industry-distribution-*.webp` | [Pexels photo 4480987](https://www.pexels.com/photo/men-standing-in-a-warehouse-talking-4480987/) |
+| `industry-professionals-*.webp` | [Pexels photo 10041252](https://www.pexels.com/photo/woman-and-man-working-in-office-10041252/) |
+| `industry-technology-*.webp` | [Pexels photo 34639577](https://www.pexels.com/photo/person-analyzing-data-on-laptop-screen-34639577/) |
+| `industry-startup-*.webp` | [Pexels photo 10499058](https://www.pexels.com/photo/people-planning-using-a-white-board-on-a-table-10499058/) |
+| `industry-small-business-*.webp` | [Pexels photo 7857553](https://www.pexels.com/photo/woman-standing-next-to-a-desk-with-a-laptop-and-cardboard-boxes-and-writing-on-paper-7857553/) |
+| `advisory-discussion-*.webp` | [Pexels photo 7679573](https://www.pexels.com/photo/a-man-and-a-woman-in-business-talking-inside-an-office-7679573/) |
+| `workflow-proposal-*.webp` | [Pexels photo 8730374](https://www.pexels.com/photo/a-person-writing-on-the-document-8730374/) |
+| `workflow-setup-*.webp` | [Pexels photo 3987029](https://www.pexels.com/photo/person-using-laptop-on-white-table-3987029/) |
+| `reporting-pack-*.webp` | [Pexels photo 8962476](https://www.pexels.com/photo/a-notebook-and-pen-near-the-laptop-and-documents-on-the-table-8962476/) |
+| `partner-review-*.webp` | [Pexels photo 5668804](https://www.pexels.com/photo/unrecognizable-multiracial-coworkers-discussing-reports-at-table-with-laptop-5668804/) |
+| `consultation-room-*.webp` | [Pexels photo 17739891](https://www.pexels.com/photo/meeting-room-in-office-17739891/) |
+
 ## Fonts
 - **Playfair Display** & **Plus Jakarta Sans**: The homepage uses local variable fonts from Fontsource under the SIL Open Font License. See [Playfair Display](assets/fonts/playfair-display-OFL.txt) and [Plus Jakarta Sans](assets/fonts/plus-jakarta-sans-OFL.txt).
 
@@ -49,7 +72,7 @@ Responsive WebP crops, used under the [Unsplash License](https://unsplash.com/li
 
 ## Third-Party Platform Marks
 - Logos and icons are sourced from the listed vendors and stored locally without redrawing or recoloring. These show supported workflows and do not imply partnership, certification or endorsement.
-- Product names are shown in plain text where no suitable vendor asset was verified. Government seals are not used.
+- SAP Business One and NetSuite are identified by name only; their vendor graphics are not used without verified approval. Government seals are not used.
 
 | Asset | Vendor source |
 | --- | --- |
@@ -59,6 +82,7 @@ Responsive WebP crops, used under the [Unsplash License](https://unsplash.com/li
 | `sage.svg` | [Sage](https://www.sage.com/en-gb/company/digital-newsroom/resources/) |
 | `tallyprime.svg` | [Tally Prime](https://resources.tallysolutions.com/wp-content/themes/tally/assets/images/prime-logo/tallyprime-horizontal-black-logo.svg) |
 | `zoho-books.png` | [Zoho Books](https://www.zoho.com/branding-kit.html) |
+| `zoho-books.svg` | [Official Zoho Books product lockup](https://www.zoho.com/books/images/new/books-product-logo-black.svg) |
 | `myob.png` | [MYOB](https://www.myob.com/favicons/sme/apple-touch-icon.png) |
 | `freshbooks.svg` | [FreshBooks](https://www.freshbooks.com/_next/static/media/freshbooks-logo.d5e91349.svg) |
 | `drake-tax.png` | [Drake Tax](https://www.drakesoftware.com/assets/images/203df474ab74-drake-logo.png) |
