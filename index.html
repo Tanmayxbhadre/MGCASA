@@ -114,7 +114,7 @@
   </style>
 
   <!-- Main stylesheet -->
-  <link rel="stylesheet" href="styles.css?v=20261215-4" />
+  <link rel="stylesheet" href="styles.css?v=20261217-11" />
 
   <!-- Structured Data: AccountingService & FAQPage -->
   <script type="application/ld+json">
@@ -433,8 +433,36 @@
             </button>
           </li>
           <li class="mobile-nav-label" aria-hidden="true">How we can help</li>
-          <li><a href="#services" data-spy="services">Services</a></li>
-          <li><a href="#pillars" data-spy="pillars">Practice Desks</a></li>
+          <li class="nav-dropdown nav-dropdown--services">
+            <button type="button" class="nav-dropdown-btn" aria-expanded="false" aria-controls="nav-services-menu">
+              <span>Services</span>
+              <svg class="icon icon-xs nav-dropdown-chevron" aria-hidden="true"><use href="#i-chevron-down" /></svg>
+            </button>
+            <ul class="nav-dropdown-menu" id="nav-services-menu" hidden>
+              <li><a href="#services" class="nav-dropdown-overview" data-spy="services"><svg class="icon" aria-hidden="true"><use href="#i-arrow-right" /></svg>View all services</a></li>
+              <li><a href="#service-accounting-reporting" data-nav-service><svg class="icon" aria-hidden="true"><use href="#i-briefcase" /></svg>Accounting &amp; Financial Reporting</a></li>
+              <li><a href="#service-direct-tax" data-nav-service><svg class="icon" aria-hidden="true"><use href="#i-calc" /></svg>Direct Taxation &amp; Income Tax</a></li>
+              <li><a href="#service-gst-advisory" data-nav-service><svg class="icon" aria-hidden="true"><use href="#i-calc" /></svg>GST Advisory &amp; Compliance</a></li>
+              <li><a href="#service-corporate-compliance" data-nav-service><svg class="icon" aria-hidden="true"><use href="#svc-scope" /></svg>Corporate &amp; LLP Compliance</a></li>
+              <li><a href="#service-audit-assurance" data-nav-service><svg class="icon" aria-hidden="true"><use href="#svc-audit" /></svg>Audit &amp; Assurance Support</a></li>
+              <li><a href="#service-internal-audit" data-nav-service><svg class="icon" aria-hidden="true"><use href="#svc-audit" /></svg>Internal Audit &amp; Risk Advisory</a></li>
+              <li><a href="#service-management-reporting" data-nav-service><svg class="icon" aria-hidden="true"><use href="#i-trending" /></svg>Management Reporting &amp; MIS</a></li>
+              <li><a href="#service-financial-planning" data-nav-service><svg class="icon" aria-hidden="true"><use href="#i-trending" /></svg>Financial Planning &amp; Advisory</a></li>
+              <li><a href="#service-startup-advisory" data-nav-service><svg class="icon" aria-hidden="true"><use href="#i-spark" /></svg>Startup &amp; MSME Advisory</a></li>
+              <li><a href="#service-business-process" data-nav-service><svg class="icon" aria-hidden="true"><use href="#i-briefcase" /></svg>Business Process &amp; Financial Consultancy</a></li>
+            </ul>
+          </li>
+          <li class="nav-dropdown nav-dropdown--desks">
+            <button type="button" class="nav-dropdown-btn" aria-expanded="false" aria-controls="nav-desks-menu">
+              <span>Practice Desks</span>
+              <svg class="icon icon-xs nav-dropdown-chevron" aria-hidden="true"><use href="#i-chevron-down" /></svg>
+            </button>
+            <ul class="nav-dropdown-menu" id="nav-desks-menu" hidden>
+              <li><a href="#pillars" data-spy="pillars"><svg class="icon" aria-hidden="true"><use href="#i-arrow-right" /></svg>Overview</a></li>
+              <li><a href="#global-pillar" data-nav-desk="global-pillar"><svg class="icon" aria-hidden="true"><use href="#i-briefcase" /></svg>International outsourced accounting</a></li>
+              <li><a href="#domestic-pillar" data-nav-desk="domestic-pillar"><svg class="icon" aria-hidden="true"><use href="#i-calc" /></svg>Indian accounting &amp; tax compliance</a></li>
+            </ul>
+          </li>
           <li class="mobile-only-link"><a href="#industries" data-spy="industries">Industries</a></li>
           <li class="mobile-only-link"><a href="#stack" data-spy="stack">Platforms</a></li>
           <li class="mobile-nav-label" aria-hidden="true">Working with us</li>
@@ -442,10 +470,10 @@
           <li><a href="#workflow" data-spy="workflow">How We Work</a></li>
           <li class="mobile-only-link"><a href="#why-us" data-spy="why-us">Why MGCASA</a></li>
           <li><a href="#faqs" data-spy="faqs">FAQs</a></li>
-          <li class="nav-dropdown">
+          <li class="nav-dropdown nav-dropdown--more">
             <button type="button" class="nav-dropdown-btn" aria-expanded="false" aria-controls="nav-more-menu">
               <span>More</span>
-              <svg class="icon icon-xs" aria-hidden="true">
+              <svg class="icon icon-xs nav-dropdown-chevron" aria-hidden="true">
                 <use href="#i-chevron-down" />
               </svg>
             </button>
@@ -453,6 +481,7 @@
               <li><a href="#industries" data-spy="industries">Industries</a></li>
               <li><a href="#stack" data-spy="stack">Platforms</a></li>
               <li><a href="#why-us" data-spy="why-us">Why MGCASA</a></li>
+              <li><a href="#contact" data-spy="contact">Contact</a></li>
             </ul>
           </li>
           <li class="mobile-only-link mobile-only-cta">
@@ -496,8 +525,11 @@
     <section class="hero" id="home">
       <div class="hero-backdrop" id="hero-backdrop" aria-hidden="true">
         <div class="hero-slide hero-slide--session is-active">
-          <img src="assets/photos/advisory-session.webp" width="1923" height="818"
-            alt="" decoding="async" fetchpriority="high" />
+          <picture>
+            <source media="(max-width: 768px)" srcset="assets/photos/mumbai-harbour-480.webp 480w, assets/photos/mumbai-harbour-960.webp 960w" sizes="100vw" />
+            <img src="assets/photos/advisory-session-1200.webp" srcset="assets/photos/advisory-session-1200.webp 1200w, assets/photos/advisory-session.webp 1923w"
+              sizes="100vw" width="1923" height="818" alt="" decoding="async" fetchpriority="high" />
+          </picture>
         </div>
         <div class="hero-slide hero-slide--city" data-photo="assets/photos/mumbai-harbour-960.webp"
           data-photo-set="assets/photos/mumbai-harbour-960.webp 960w, assets/photos/mumbai-harbour-1440.webp 1440w"></div>
@@ -520,7 +552,7 @@
           </h1>
 
           <p class="hero-subtitle">
-            For global accounting teams and Indian businesses.
+            Supporting businesses and accounting firms through outsourced accounting, financial reporting and Indian tax advisory.
           </p>
 
           <div class="hero-cta-group">
@@ -630,6 +662,45 @@
     </section>
   -->
 
+    <section class="audience-band" id="who-we-serve" aria-labelledby="audience-title">
+      <div class="container audience-inner">
+        <div class="audience-intro">
+          <p class="kicker-badge">Accounting &amp; tax support</p>
+          <h2 id="audience-title">Who We Serve</h2>
+        </div>
+        <ul class="audience-list" role="list">
+          <li>
+            <a class="audience-link" href="#global-pillar">
+              <span class="audience-icon"><svg class="icon" aria-hidden="true"><use href="#i-globe" /></svg></span>
+              <span class="audience-copy"><strong>Global Accounting Firms</strong><span>Outsourced bookkeeping, reconciliations and month-end reporting.</span></span>
+              <svg class="icon audience-arrow" aria-hidden="true"><use href="#i-chevron-right" /></svg>
+            </a>
+          </li>
+          <li>
+            <a class="audience-link" href="#domestic-pillar">
+              <span class="audience-icon"><svg class="icon" aria-hidden="true"><use href="#i-briefcase" /></svg></span>
+              <span class="audience-copy"><strong>Indian Businesses</strong><span>Indian tax, GST, TDS and compliance support.</span></span>
+              <svg class="icon audience-arrow" aria-hidden="true"><use href="#i-chevron-right" /></svg>
+            </a>
+          </li>
+          <li>
+            <a class="audience-link" href="#service-startup-advisory">
+              <span class="audience-icon"><svg class="icon" aria-hidden="true"><use href="#svc-startup" /></svg></span>
+              <span class="audience-copy"><strong>Startups</strong><span>Set up your accounts and plan for your first filings.</span></span>
+              <svg class="icon audience-arrow" aria-hidden="true"><use href="#i-chevron-right" /></svg>
+            </a>
+          </li>
+          <li>
+            <a class="audience-link" href="#service-accounting-reporting">
+              <span class="audience-icon"><svg class="icon" aria-hidden="true"><use href="#svc-corporate" /></svg></span>
+              <span class="audience-copy"><strong>MSMEs</strong><span>Keep day-to-day books and financial reports in order.</span></span>
+              <svg class="icon audience-arrow" aria-hidden="true"><use href="#i-chevron-right" /></svg>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </section>
+
     <!-- About MGCASA & Leadership -->
     <section class="section about-section" id="about">
       <div class="container">
@@ -707,7 +778,7 @@
         <div class="practice-gallery" id="practice-gallery" role="region" aria-labelledby="practice-gallery-title">
           <figure class="gallery-card spotlight-surface">
             <div class="gallery-media">
-              <img src="assets/photos/reporting-workspace-480.webp" srcset="assets/photos/reporting-workspace-480.webp 480w, assets/photos/reporting-workspace-960.webp 960w" sizes="(max-width: 768px) min(83vw, 420px), 380px"
+              <img src="assets/photos/reporting-workspace-480.webp" srcset="assets/photos/reporting-workspace-480.webp 480w, assets/photos/reporting-workspace-720.webp 720w, assets/photos/reporting-workspace-960.webp 960w" sizes="(max-width: 768px) min(77vw, 420px), 380px"
                 alt="A laptop and printed reports on a desk" width="960" height="600"
                 loading="lazy" decoding="async" />
             </div>
@@ -718,7 +789,7 @@
           </figure>
           <figure class="gallery-card spotlight-surface">
             <div class="gallery-media">
-              <img src="assets/photos/advisory-boardroom-480.webp" srcset="assets/photos/advisory-boardroom-480.webp 480w, assets/photos/advisory-boardroom-960.webp 960w" sizes="(max-width: 768px) min(83vw, 420px), 380px" alt="A meeting table beside tall windows"
+              <img src="assets/photos/advisory-boardroom-480.webp" srcset="assets/photos/advisory-boardroom-480.webp 480w, assets/photos/advisory-boardroom-720.webp 720w, assets/photos/advisory-boardroom-960.webp 960w" sizes="(max-width: 768px) min(77vw, 420px), 380px" alt="A meeting table beside tall windows"
                 width="960" height="600" loading="lazy" decoding="async" />
             </div>
             <figcaption class="gallery-caption">
@@ -771,8 +842,13 @@
           <!-- Pillar 1: Global Outsourcing -->
           <article class="pillar-card active-mobile-pillar spotlight-surface tilt-card" id="global-pillar" aria-labelledby="global-pillar-title">
             <div class="pillar-img-header pillar-img-header--photo">
-              <img src="assets/photos/international-desk.webp" alt="A laptop and report overlooking the London skyline"
+              <picture>
+                <source media="(max-width: 768px)" srcset="assets/photos/international-desk-480.webp 480w, assets/photos/international-desk-800.webp 800w, assets/photos/international-desk-1200.webp 1200w" sizes="calc(100vw - 32px)" />
+                <img src="assets/photos/international-desk-800.webp"
+                srcset="assets/photos/international-desk-480.webp 480w, assets/photos/international-desk-800.webp 800w, assets/photos/international-desk-1200.webp 1200w, assets/photos/international-desk.webp 1903w"
+                sizes="(max-width: 768px) calc(100vw - 32px), (max-width: 1360px) 47vw, 620px" alt="A laptop and report overlooking the London skyline"
                 width="1903" height="826" loading="lazy" decoding="async" />
+              </picture>
               <span class="photo-tag">US &bull; UK &bull; CA &bull; AU</span>
             </div>
             <div class="pillar-top">
@@ -833,8 +909,13 @@
           <!-- Pillar 2: Indian Compliance -->
           <article class="pillar-card spotlight-surface tilt-card" id="domestic-pillar" aria-labelledby="domestic-pillar-title">
             <div class="pillar-img-header pillar-img-header--photo">
-              <img src="assets/photos/indian-tax-desk.webp" alt="Reviewing a ledger by a window overlooking Mumbai"
+              <picture>
+                <source media="(max-width: 768px)" srcset="assets/photos/indian-tax-desk-480.webp 480w, assets/photos/indian-tax-desk-800.webp 800w, assets/photos/indian-tax-desk-1200.webp 1200w" sizes="calc(100vw - 32px)" />
+                <img src="assets/photos/indian-tax-desk-800.webp"
+                srcset="assets/photos/indian-tax-desk-480.webp 480w, assets/photos/indian-tax-desk-800.webp 800w, assets/photos/indian-tax-desk-1200.webp 1200w, assets/photos/indian-tax-desk.webp 1902w"
+                sizes="(max-width: 768px) calc(100vw - 32px), (max-width: 1360px) 47vw, 620px" alt="Reviewing a ledger by a window overlooking Mumbai"
                 width="1902" height="827" loading="lazy" decoding="async" />
+              </picture>
               <span class="photo-tag">GST &bull; TDS &bull; MCA</span>
             </div>
             <div class="pillar-top">
@@ -896,14 +977,20 @@
     </section>
 
     <!-- 10 Specialized Services (Grid on Desktop / Accordion ONLY on Mobile) -->
-    <section class="section services-section" id="services">
+    <section class="section services-section" id="services" aria-labelledby="expertise-title">
       <div class="container">
         <div class="section-header">
           <div class="kicker-badge"><span class="pulse-dot" aria-hidden="true"></span> Services</div>
-          <h2 class="section-title text-reveal">
-            <span class="text-reveal-line">Specialized Services</span>
-            <span class="text-reveal-line gold-text">Built for Scale</span>
-          </h2>
+          <h2 class="section-title" id="expertise-title">Our Expertise</h2>
+          <ul class="expertise-list" role="list">
+            <li>Accounting</li>
+            <li><abbr title="Accounts payable and accounts receivable">AP/AR</abbr></li>
+            <li>Reconciliations</li>
+            <li><abbr title="Management information systems">MIS</abbr></li>
+            <li><abbr title="Goods and services tax">GST</abbr></li>
+            <li><abbr title="Tax deducted at source">TDS</abbr></li>
+            <li>Taxation</li>
+          </ul>
         </div>
 
         <div class="service-browse" hidden>
@@ -918,7 +1005,7 @@
         </div>
 
         <div class="services-grid" id="services-grid">
-          <div class="service-card" data-service-category="audit">
+          <div class="service-card" data-service-category="audit" id="service-audit-assurance">
             <div class="service-mark" aria-hidden="true"><svg class="service-icon" width="24" height="24" aria-hidden="true" focusable="false"><use href="#svc-audit" /></svg></div>
             <h3 class="service-name">Audit &amp; Assurance Support</h3>
             <p class="service-body">Internal control diagnostics, audit workpapers, and statutory readiness.</p>
@@ -932,7 +1019,7 @@
             </div>
           </div>
 
-          <div class="service-card" data-service-category="tax">
+          <div class="service-card" data-service-category="tax" id="service-direct-tax">
             <div class="service-mark" aria-hidden="true"><svg class="service-icon" width="24" height="24" aria-hidden="true" focusable="false"><use href="#svc-tax" /></svg></div>
             <h3 class="service-name">Direct Taxation &amp; Income Tax</h3>
             <p class="service-body">Corporate &amp; individual tax planning, advance tax, and assessments.</p>
@@ -946,7 +1033,7 @@
             </div>
           </div>
 
-          <div class="service-card" data-service-category="tax">
+          <div class="service-card" data-service-category="tax" id="service-gst-advisory">
             <div class="service-mark" aria-hidden="true"><svg class="service-icon" width="24" height="24" aria-hidden="true" focusable="false"><use href="#svc-gst" /></svg></div>
             <h3 class="service-name">GST Advisory &amp; Compliance</h3>
             <p class="service-body">Monthly GSTR-1/3B returns, GSTR-9/9C audits, and ITC reconciliation.</p>
@@ -960,7 +1047,7 @@
             </div>
           </div>
 
-          <div class="service-card" data-service-category="accounting">
+          <div class="service-card" data-service-category="accounting" id="service-accounting-reporting">
             <div class="service-mark" aria-hidden="true"><svg class="service-icon" width="24" height="24" aria-hidden="true" focusable="false"><use href="#svc-ledger" /></svg></div>
             <h3 class="service-name">Accounting &amp; Financial Reporting</h3>
             <p class="service-body">Ledger maintenance, month-end close, and GAAP/IndAS financial statements.</p>
@@ -974,7 +1061,7 @@
             </div>
           </div>
 
-          <div class="service-card" data-service-category="audit">
+          <div class="service-card" data-service-category="audit" id="service-internal-audit">
             <div class="service-mark" aria-hidden="true"><svg class="service-icon" width="24" height="24" aria-hidden="true" focusable="false"><use href="#svc-risk" /></svg></div>
             <h3 class="service-name">Internal Audit &amp; Risk Advisory</h3>
             <p class="service-body">Process reviews, IFC control testing, and operational risk checks.</p>
@@ -988,7 +1075,7 @@
             </div>
           </div>
 
-          <div class="service-card" data-service-category="tax">
+          <div class="service-card" data-service-category="tax" id="service-corporate-compliance">
             <div class="service-mark" aria-hidden="true"><svg class="service-icon" width="24" height="24" aria-hidden="true" focusable="false"><use href="#svc-corporate" /></svg></div>
             <h3 class="service-name">Corporate &amp; LLP Compliance</h3>
             <p class="service-body">ROC filings, secretarial governance, resolutions, and Companies Act compliance.</p>
@@ -1002,7 +1089,7 @@
             </div>
           </div>
 
-          <div class="service-card" data-service-category="advisory">
+          <div class="service-card" data-service-category="advisory" id="service-financial-planning">
             <div class="service-mark" aria-hidden="true"><svg class="service-icon" width="24" height="24" aria-hidden="true" focusable="false"><use href="#svc-planning" /></svg></div>
             <h3 class="service-name">Financial Planning &amp; Advisory</h3>
             <p class="service-body">Cash flow modeling, working capital forecasts, and capital budgeting.</p>
@@ -1016,7 +1103,7 @@
             </div>
           </div>
 
-          <div class="service-card" data-service-category="accounting">
+          <div class="service-card" data-service-category="accounting" id="service-management-reporting">
             <div class="service-mark" aria-hidden="true"><svg class="service-icon" width="24" height="24" aria-hidden="true" focusable="false"><use href="#svc-report" /></svg></div>
             <h3 class="service-name">Management Reporting &amp; MIS</h3>
             <p class="service-body">Executive KPIs, unit economics, and board-ready monthly packs.</p>
@@ -1030,7 +1117,7 @@
             </div>
           </div>
 
-          <div class="service-card" data-service-category="advisory">
+          <div class="service-card" data-service-category="advisory" id="service-startup-advisory">
             <div class="service-mark" aria-hidden="true"><svg class="service-icon" width="24" height="24" aria-hidden="true" focusable="false"><use href="#svc-startup" /></svg></div>
             <h3 class="service-name">Startup &amp; MSME Advisory</h3>
             <p class="service-body">Entity structuring, DPIIT registration, and founder compliance setup.</p>
@@ -1044,7 +1131,7 @@
             </div>
           </div>
 
-          <div class="service-card service-card--wide" data-service-category="advisory">
+          <div class="service-card service-card--wide" data-service-category="advisory" id="service-business-process">
             <div class="service-mark" aria-hidden="true"><svg class="service-icon" width="24" height="24" aria-hidden="true" focusable="false"><use href="#svc-process" /></svg></div>
             <h3 class="service-name">Business Process &amp; Financial Consultancy</h3>
             <p class="service-body">SOP architecture, cloud software migration, and virtual CFO leadership.</p>
@@ -1072,7 +1159,7 @@
         <div class="industry-feature">
           <figure class="editorial-photo industry-feature-photo">
             <img src="assets/photos/industry-floor-480.webp"
-              srcset="assets/photos/industry-floor-480.webp 480w, assets/photos/industry-floor-960.webp 960w"
+              srcset="assets/photos/industry-floor-480.webp 480w, assets/photos/industry-floor-720.webp 720w, assets/photos/industry-floor-960.webp 960w"
               sizes="(max-width: 768px) 92vw, (max-width: 1024px) 46vw, 560px" alt=""
               width="960" height="720" loading="lazy" decoding="async" />
             <figcaption>Illustrative industry photo</figcaption>
@@ -1264,43 +1351,96 @@
       </div>
     </section>
 
-    <!-- 4-Step Engagement Model -->
-    <section class="section section--alt workflow-section" id="workflow">
-      <div class="container">
-        <div class="section-header">
+    <!-- Five-step engagement process -->
+    <section class="section section--alt workflow-section" id="workflow" aria-labelledby="workflow-title">
+      <div class="container engagement-layout">
+        <div class="engagement-intro">
           <div class="kicker-badge"><span class="pulse-dot" aria-hidden="true"></span> How we work</div>
-          <h2 class="section-title">Getting started <span class="gold-text">in four steps</span></h2>
+          <h2 class="section-title" id="workflow-title">Our Engagement Process</h2>
+          <p class="engagement-lead">From the first conversation to delivery, here’s what happens at each step.</p>
+          <nav class="engagement-jump" aria-label="Jump to an engagement step">
+            <a href="#engagement-consultation" aria-label="Step 1: Consultation">01</a>
+            <a href="#engagement-assessment" aria-label="Step 2: Assessment">02</a>
+            <a href="#engagement-proposal" aria-label="Step 3: Proposal">03</a>
+            <a href="#engagement-onboarding" aria-label="Step 4: Onboarding">04</a>
+            <a href="#engagement-delivery" aria-label="Step 5: Delivery">05</a>
+          </nav>
+          <figure class="engagement-photo">
+            <img src="assets/photos/engagement-review-480.webp"
+              srcset="assets/photos/engagement-review-480.webp 480w, assets/photos/engagement-review-880.webp 880w"
+              sizes="(max-width: 1360px) 34vw, 460px"
+              alt="People reviewing charts together around a desk" width="880" height="495" loading="lazy" decoding="async" />
+            <figcaption><strong class="engagement-photo-stage">Consultation</strong><span>Illustrative photography</span></figcaption>
+          </figure>
         </div>
 
-        <div class="workflow-track-wrap">
-          <div class="workflow-connector" aria-hidden="true">
-            <span class="workflow-connector-fill" id="workflow-connector-fill"></span>
-          </div>
-
-          <div class="workflow-grid" aria-label="Four-step engagement workflow">
-            <article class="workflow-card">
-              <div class="workflow-step"><span class="workflow-step-number">01</span><svg class="workflow-icon" width="24" height="24" aria-hidden="true" focusable="false"><use href="#svc-audit" /></svg></div>
-              <h3 class="workflow-title">Review your setup</h3>
-              <p class="workflow-desc">Review your books, tools, and deadlines.</p>
-            </article>
-            <article class="workflow-card">
-              <div class="workflow-step"><span class="workflow-step-number">02</span><svg class="workflow-icon" width="24" height="24" aria-hidden="true" focusable="false"><use href="#svc-scope" /></svg></div>
-              <h3 class="workflow-title">Agree the scope</h3>
-              <p class="workflow-desc">Set deliverables, turnaround times, and confidentiality terms.</p>
-            </article>
-            <article class="workflow-card">
-              <div class="workflow-step"><span class="workflow-step-number">03</span><svg class="workflow-icon" width="24" height="24" aria-hidden="true" focusable="false"><use href="#svc-cloud" /></svg></div>
-              <h3 class="workflow-title">Connect your tools</h3>
-              <p class="workflow-desc">Set up agreed access to your accounting tools and files.</p>
-            </article>
-            <article class="workflow-card">
-              <div class="workflow-step"><span class="workflow-step-number">04</span><svg class="workflow-icon" width="24" height="24" aria-hidden="true" focusable="false"><use href="#svc-cycle" /></svg></div>
-              <h3 class="workflow-title">Start ongoing work</h3>
-              <p class="workflow-desc">Handle your books, filings, and reviews on an agreed schedule.</p>
-            </article>
-          </div>
+        <div class="engagement-main">
+          <ol class="engagement-list" role="list">
+            <li class="engagement-step" id="engagement-consultation">
+              <div class="engagement-icon" aria-hidden="true"><svg class="icon"><use href="#i-headphones" /></svg></div>
+              <div class="engagement-copy">
+                <p class="engagement-number">Step 01</p>
+                <h3>Consultation</h3>
+                <p class="engagement-description">Tell us what you need help with, from keeping your books to handling tax filings.</p>
+                <img class="engagement-step-photo" src="assets/photos/engagement-review-480.webp"
+                  srcset="assets/photos/engagement-review-480.webp 480w, assets/photos/engagement-review-880.webp 880w"
+                  sizes="(max-width: 440px) calc(100vw - 100px), 440px"
+                  alt="People reviewing charts together around a desk" width="880" height="495" loading="lazy" decoding="async" />
+              </div>
+            </li>
+            <li class="engagement-step" id="engagement-assessment">
+              <div class="engagement-icon" aria-hidden="true"><svg class="icon"><use href="#svc-audit" /></svg></div>
+              <div class="engagement-copy">
+                <p class="engagement-number">Step 02</p>
+                <h3>Assessment</h3>
+                <p class="engagement-description">We review your records, accounting tools and deadlines to see what needs attention.</p>
+                <img class="engagement-step-photo" src="assets/photos/engagement-assessment-480.webp"
+                  srcset="assets/photos/engagement-assessment-480.webp 480w, assets/photos/engagement-assessment-880.webp 880w"
+                  sizes="(max-width: 440px) calc(100vw - 100px), 440px"
+                  alt="Calculator, charts and accounting records on a desk" width="880" height="495" loading="lazy" decoding="async" />
+              </div>
+            </li>
+            <li class="engagement-step" id="engagement-proposal">
+              <div class="engagement-icon" aria-hidden="true"><svg class="icon"><use href="#svc-scope" /></svg></div>
+              <div class="engagement-copy">
+                <p class="engagement-number">Step 03</p>
+                <h3>Proposal</h3>
+                <p class="engagement-description">You get a proposal that spells out what’s included, what you’ll receive and when.</p>
+                <img class="engagement-step-photo" src="assets/photos/engagement-proposal-480.webp"
+                  srcset="assets/photos/engagement-proposal-480.webp 480w, assets/photos/engagement-proposal-880.webp 880w"
+                  sizes="(max-width: 440px) calc(100vw - 100px), 440px"
+                  alt="Two people reviewing documents at a table" width="880" height="495" loading="lazy" decoding="async" />
+              </div>
+            </li>
+            <li class="engagement-step" id="engagement-onboarding">
+              <div class="engagement-icon" aria-hidden="true"><svg class="icon"><use href="#svc-cloud" /></svg></div>
+              <div class="engagement-copy">
+                <p class="engagement-number">Step 04</p>
+                <h3>Onboarding</h3>
+                <p class="engagement-description">We agree which tools and files we need, then set up access before work begins.</p>
+                <img class="engagement-step-photo" src="assets/photos/engagement-onboarding-480.webp"
+                  srcset="assets/photos/engagement-onboarding-480.webp 480w, assets/photos/engagement-onboarding-880.webp 880w"
+                  sizes="(max-width: 440px) calc(100vw - 100px), 440px"
+                  alt="Laptop and working papers laid out on a desk" width="880" height="495" loading="lazy" decoding="async" />
+              </div>
+            </li>
+            <li class="engagement-step" id="engagement-delivery">
+              <div class="engagement-icon" aria-hidden="true"><svg class="icon"><use href="#svc-cycle" /></svg></div>
+              <div class="engagement-copy">
+                <p class="engagement-number">Step 05</p>
+                <h3>Delivery</h3>
+                <p class="engagement-description">We deliver the reports, filings or accounting work you agreed to, on the schedule in your proposal.</p>
+                <img class="engagement-step-photo" src="assets/photos/engagement-delivery-480.webp"
+                  srcset="assets/photos/engagement-delivery-480.webp 480w, assets/photos/engagement-delivery-880.webp 880w"
+                  sizes="(max-width: 440px) calc(100vw - 100px), 440px"
+                  alt="A financial report shown on a tablet beside printed charts" width="880" height="495" loading="lazy" decoding="async" />
+              </div>
+            </li>
+          </ol>
+          <a class="engagement-cta service-link" href="#consultation">
+            Request a consultation <svg class="icon icon-xs" aria-hidden="true"><use href="#i-arrow-right" /></svg>
+          </a>
         </div>
-
       </div>
     </section>
 
@@ -1317,7 +1457,7 @@
         </div>
         <figure class="editorial-photo report-photo">
           <img src="assets/photos/accounting-setup-480.webp"
-            srcset="assets/photos/accounting-setup-480.webp 480w, assets/photos/accounting-setup-960.webp 960w"
+            srcset="assets/photos/accounting-setup-480.webp 480w, assets/photos/accounting-setup-720.webp 720w, assets/photos/accounting-setup-960.webp 960w"
             sizes="(max-width: 768px) 92vw, (max-width: 1024px) 46vw, 560px" alt="Calculator and printed charts on a desk"
             width="960" height="720" loading="lazy" decoding="async" />
         </figure>
@@ -1585,13 +1725,17 @@
       <div class="bg-orb bg-orb--dark" aria-hidden="true"></div>
       <div class="container">
         <div class="contact-layout">
-          <div class="contact-info-card spotlight-surface">
-            <div class="contact-photo-banner">
-              <img src="assets/photos/advisory-boardroom-480.webp" srcset="assets/photos/advisory-boardroom-480.webp 480w, assets/photos/advisory-boardroom-960.webp 960w" sizes="(max-width: 768px) 92vw, 640px" alt="" width="960" height="600" loading="lazy" decoding="async" />
-            </div>
-            <div class="kicker-badge">Direct Partner Access</div>
+          <div class="contact-info-card">
+            <div class="kicker-badge">Contact MGCASA</div>
             <h2 class="contact-lead-title">Talk to <span class="gold-text">CA Ankush</span></h2>
-            <p class="contact-lead-desc">Connect with MGCASA’s founder about outsourced accounting or Indian tax advisory.</p>
+            <div class="contact-founder">
+              <img src="assets/team/ca-ankush-portrait-240.webp" alt="" width="64" height="64" loading="lazy" decoding="async" />
+              <div>
+                <strong>Founder, MGCASA Advisory LLP</strong>
+                <span>Accounting and Indian tax advisory</span>
+              </div>
+            </div>
+            <p class="contact-lead-desc">Prefer to speak directly? Choose how you’d like to get in touch.</p>
 
             <ul class="contact-quick-links" aria-label="Direct contact options">
               <li><a href="tel:+918657564492" aria-label="Call CA Ankush">
@@ -1607,14 +1751,23 @@
             </ul>
 
             <a class="contact-form-jump" href="#consultation">
-              Jump to the enquiry form
+              Use the enquiry form
               <svg class="icon icon-xs" aria-hidden="true"><use href="#i-chevron-down" /></svg>
             </a>
+
+            <figure class="contact-illustration">
+              <img src="assets/photos/advisory-boardroom-480.webp"
+                srcset="assets/photos/advisory-boardroom-480.webp 480w, assets/photos/advisory-boardroom-720.webp 720w"
+                sizes="(max-width: 768px) calc(100vw - 32px), (max-width: 1360px) 38vw, 510px"
+                alt="" width="720" height="450" loading="lazy" decoding="async" />
+              <figcaption>Illustrative photography</figcaption>
+            </figure>
           </div>
 
-          <div class="consultation-form-card spotlight-surface" id="consultation" tabindex="-1" aria-labelledby="consultation-title">
+          <div class="consultation-form-card" id="consultation" tabindex="-1" aria-labelledby="consultation-title">
+            <div class="kicker-badge">Enquiry form</div>
             <h3 class="form-title" id="consultation-title">Request a Consultation</h3>
-            <p class="form-subtitle">Tell us how we can help. Fields marked * are required.</p>
+            <p class="form-subtitle">Share your contact details and tell us what you need. Fields marked * are required.</p>
 
             <form id="consultation-form" novalidate>
               <!-- Honeypot Spam Filter -->
@@ -1665,6 +1818,7 @@
                   <div class="form-group">
                     <label for="client-desk">Practice desk</label>
                     <select id="client-desk" name="desk" class="form-control">
+                      <option value="">Not sure yet</option>
                       <option value="International Outsourced Accounting">Global Accounting</option>
                       <option value="Indian Accounting & Tax Compliance">Indian Tax &amp; Compliance</option>
                     </select>
@@ -1673,6 +1827,7 @@
                   <div class="form-group">
                     <label for="client-service">Service</label>
                     <select id="client-service" name="service" class="form-control">
+                      <option value="">Not sure yet</option>
                       <option value="Bookkeeping & Reconciliation">Bookkeeping &amp; Reconciliation</option>
                       <option value="GST Advisory & Compliance">GST Advisory &amp; Compliance</option>
                       <option value="Direct Tax & Income Tax">Direct Tax &amp; Income Tax</option>
@@ -1688,7 +1843,8 @@
                     <label for="client-message">Briefly describe your needs *</label>
                     <textarea id="client-message" name="message" class="form-control" rows="3"
                       placeholder="For example: monthly bookkeeping or help with GST filing"
-                      required aria-describedby="client-message-error"></textarea>
+                      required aria-describedby="client-message-hint client-message-error"></textarea>
+                    <p class="form-field-hint" id="client-message-hint">Please don’t include passwords or sensitive financial records.</p>
                     <span id="client-message-error" class="field-error"></span>
                   </div>
                 </div>
@@ -1709,10 +1865,10 @@
 
                 <button type="button" id="whatsapp-fallback-btn" class="btn btn-secondary btn-block whatsapp-fallback action-whatsapp">
                   <img class="whatsapp-mark" src="assets/brands/whatsapp.svg" width="18" height="18" alt="" />
-                  <span>Continue on WhatsApp</span>
+                  <span>Use WhatsApp instead</span>
                 </button>
               </div>
-              <p class="form-note">Your draft stays in this tab until receipt is confirmed.</p>
+              <p class="form-note">Your draft is kept in this browser tab until receipt is confirmed.</p>
             </form>
           </div>
         </div>
@@ -1810,8 +1966,8 @@
     </svg>
   </button>
 
-  <script src="script.js?v=20261215-4" defer></script>
-  <script src="globe.js?v=20261215-4" defer></script>
+  <script src="script.js?v=20261217-10" defer></script>
+  <script src="globe.js?v=20261217-8" defer></script>
 </body>
 
 </html>

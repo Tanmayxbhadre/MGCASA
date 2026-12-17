@@ -52,25 +52,75 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   /* ------------------------------------------------------------------------
-     3. Desktop "More" Dropdown + Mobile Full-Height Slide-In Sheet
+     3. Navigation Dropdowns + Mobile Full-Height Slide-In Sheet
      ------------------------------------------------------------------------ */
-  const dropdownBtn = document.querySelector('.nav-dropdown-btn');
-  const dropdownMenu = document.getElementById('nav-more-menu');
-  const closeDropdown = () => {
-    if (!dropdownBtn || !dropdownMenu) return;
-    dropdownBtn.setAttribute('aria-expanded', 'false');
-    dropdownMenu.hidden = true;
+  const dropdowns = [...document.querySelectorAll('.nav-dropdown')].map(wrapper => ({
+    wrapper,
+    button: wrapper.querySelector('.nav-dropdown-btn'),
+    menu: wrapper.querySelector('.nav-dropdown-menu')
+  })).filter(({ button, menu }) => button && menu);
+  let openDropdown = null;
+  let dropdownMode = null;
+  let hoverCloseTimer;
+  const canHoverNav = event => event.pointerType === 'mouse' && !mobileNavMQ.matches;
+  const cancelHoverClose = () => clearTimeout(hoverCloseTimer);
+  const closeDropdown = (restoreFocus = false) => {
+    cancelHoverClose();
+    if (!openDropdown) return;
+    const { button, menu } = openDropdown;
+    openDropdown = null;
+    dropdownMode = null;
+    button.setAttribute('aria-expanded', 'false');
+    menu.hidden = true;
+    if (restoreFocus) button.focus({ preventScroll: true });
   };
-  dropdownBtn?.addEventListener('click', e => {
-    e.stopPropagation();
-    const open = dropdownBtn.getAttribute('aria-expanded') === 'true';
-    dropdownBtn.setAttribute('aria-expanded', String(!open));
-    dropdownMenu.hidden = open;
-    if (!open) dropdownMenu.querySelector('a')?.focus();
+  const showDropdown = (dropdown, mode) => {
+    closeDropdown();
+    openDropdown = dropdown;
+    dropdownMode = mode;
+    dropdown.button.setAttribute('aria-expanded', 'true');
+    dropdown.menu.hidden = false;
+  };
+  const keyboardInPanel = () => openDropdown?.menu.contains(document.activeElement)
+    && document.activeElement.matches(':focus-visible');
+  dropdowns.forEach(dropdown => {
+    const { wrapper, button } = dropdown;
+    button.addEventListener('pointerenter', event => {
+      if (!canHoverNav(event) || keyboardInPanel()) return;
+      cancelHoverClose();
+      if (openDropdown !== dropdown) showDropdown(dropdown, 'hover');
+    });
+    wrapper.addEventListener('pointerenter', event => {
+      if (canHoverNav(event) && openDropdown === dropdown) cancelHoverClose();
+    });
+    wrapper.addEventListener('pointerleave', event => {
+      if (!canHoverNav(event) || openDropdown !== dropdown || dropdownMode !== 'hover') return;
+      cancelHoverClose();
+      hoverCloseTimer = setTimeout(() => {
+        if (openDropdown === dropdown && dropdownMode === 'hover' && !keyboardInPanel()) closeDropdown();
+      }, 180);
+    });
+    button.addEventListener('click', event => {
+      if (openDropdown === dropdown) {
+        if (dropdownMode === 'hover' && event.detail > 0) {
+          cancelHoverClose();
+          dropdownMode = 'click';
+          return;
+        }
+        closeDropdown();
+        return;
+      }
+      showDropdown(dropdown, 'click');
+    });
   });
-  dropdownMenu?.querySelectorAll('a').forEach(a => a.addEventListener('click', closeDropdown));
-  document.addEventListener('click', e => {
-    if (dropdownMenu && !dropdownMenu.hidden && !e.target.closest('.nav-dropdown')) closeDropdown();
+  const closeDropdownOutside = event => {
+    if (openDropdown && !openDropdown.wrapper.contains(event.target)) closeDropdown();
+  };
+  document.addEventListener('click', closeDropdownOutside);
+  document.addEventListener('focusin', event => {
+    // A pointer may be moving to another drawer control below this panel.
+    // Let its click land before collapsing the panel and moving that control.
+    if (event.target.matches?.(':focus-visible')) closeDropdownOutside(event);
   });
 
   const nav = document.getElementById('nav-menu');
@@ -90,6 +140,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   const closeMenu = (restoreFocus = true) => {
     if (!nav || !menuBtn) return;
+    closeDropdown();
     nav.classList.remove('active');
     if (isMobileNav()) {
       nav.hidden = true;
@@ -148,7 +199,12 @@ document.addEventListener('DOMContentLoaded', () => {
   menuBtn?.addEventListener('click', () => (menuIsOpen() ? closeMenu() : openMenu()));
   closeNavBtn?.addEventListener('click', closeMenu);
   backdrop?.addEventListener('click', closeMenu);
-  nav?.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
+  nav?.querySelectorAll('a').forEach(link => link.addEventListener('click', event => {
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    if (link.hasAttribute('data-nav-service')) revealNavService(link.hash);
+    const desk = link.dataset.navDesk;
+    if (desk) document.querySelector(`.pillar-toggle-btn[data-target="${desk}"]`)?.click();
+    closeDropdown();
     if (isMobileNav()) closeMenu(false);
   }));
   document.addEventListener('click', event => {
@@ -179,7 +235,11 @@ document.addEventListener('DOMContentLoaded', () => {
 
   document.addEventListener('keydown', e => {
     if (e.key === 'Escape') {
-      closeDropdown();
+      if (openDropdown) {
+        e.preventDefault();
+        closeDropdown(true);
+        return;
+      }
       if (nav?.classList.contains('active')) closeMenu();
     }
     if (e.key === 'Tab' && nav?.classList.contains('active') && isMobileNav()) {
@@ -362,7 +422,8 @@ document.addEventListener('DOMContentLoaded', () => {
       }
       return readyImages.get(slide);
     };
-    const canRotate = () => inView && !document.hidden && !motionPreference.matches;
+    const heroCarouselMQ = matchMedia('(min-width: 769px) and (min-aspect-ratio: 6/5) and (hover: hover) and (pointer: fine)');
+    const canRotate = () => heroCarouselMQ.matches && inView && !document.hidden && !motionPreference.matches;
     const schedulePhoto = () => {
       clearTimeout(photoTimer);
       if (canRotate()) {
@@ -392,6 +453,10 @@ document.addEventListener('DOMContentLoaded', () => {
     };
     dots.forEach((dot, next) => dot.addEventListener('click', () => showPhoto(next)));
     motionPreference.addEventListener('change', schedulePhoto);
+    heroCarouselMQ.addEventListener('change', () => {
+      if (!heroCarouselMQ.matches) showPhoto(0);
+      else schedulePhoto();
+    });
     document.addEventListener('visibilitychange', schedulePhoto);
     if ('IntersectionObserver' in window) {
       new IntersectionObserver(([entry]) => {
@@ -428,19 +493,68 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   }
 
-  const workflowSec = document.getElementById('workflow');
-  if (workflowSec && !reducedMotion && 'IntersectionObserver' in window) {
-    const workflowObserver = new IntersectionObserver(entries => {
-      for (const entry of entries) {
-        if (entry.intersectionRatio < .45) continue;
-        entry.target.classList.add('is-in-view');
-        if (entry.target === workflowSec.querySelector('.workflow-card')) {
-          workflowSec.querySelector('.workflow-connector-fill')?.classList.add('is-in-view');
-        }
-        workflowObserver.unobserve(entry.target);
+  // The document scrolls normally; highlight the row crossing the reading line.
+  const engagement = document.getElementById('workflow');
+  const engagementSteps = [...(engagement?.querySelectorAll('.engagement-step') ?? [])];
+  const engagementLinks = [...(engagement?.querySelectorAll('.engagement-jump a') ?? [])];
+  if (engagementSteps.length) {
+    let active = -1;
+    let frame = 0;
+    const engagementPhoto = engagement.querySelector('.engagement-photo');
+    const photoStage = engagementPhoto?.querySelector('.engagement-photo-stage');
+    const desktopPhoto = matchMedia('(min-width: 900px)');
+    let photoRequest = 0;
+    const syncEngagementPhoto = async index => {
+      const request = ++photoRequest;
+      if (!engagementPhoto || !desktopPhoto.matches || index < 0) return;
+      const step = engagementSteps[index];
+      const original = step?.querySelector('.engagement-step-photo');
+      const currentPhoto = engagementPhoto.querySelector('img');
+      if (!original || !currentPhoto || original.getAttribute('src') === currentPhoto.getAttribute('src')) return;
+      const next = new Image(880, 495);
+      next.alt = original.alt;
+      next.decoding = 'async';
+      next.sizes = currentPhoto.sizes;
+      next.srcset = original.srcset;
+      next.src = original.getAttribute('src');
+      try {
+        await next.decode();
+      } catch (_) {
+        return; // Keep the last good image if this file cannot be decoded.
       }
-    }, { threshold: .45 });
-    workflowSec.querySelectorAll('.workflow-card').forEach(card => workflowObserver.observe(card));
+      if (request !== photoRequest || !desktopPhoto.matches) return;
+      next.className = 'engagement-photo-arrive';
+      currentPhoto.replaceWith(next);
+      if (photoStage) photoStage.textContent = step.querySelector('h3').textContent;
+    };
+    const updateEngagement = () => {
+      frame = 0;
+      const line = Math.max(144, innerHeight * .38);
+      const list = engagementSteps[0].parentElement.getBoundingClientRect();
+      if (list.top > innerHeight || list.bottom < 0) return;
+      let index = 0;
+      for (let i = 1; i < engagementSteps.length; i++) {
+        if (engagementSteps[i].getBoundingClientRect().top > line) break;
+        index = i;
+      }
+      if (index === active) return;
+      active = index;
+      engagementSteps.forEach((step, i) => {
+        step.classList.toggle('is-current', i === index);
+        step.classList.toggle('is-past', i < index);
+        if (i === index) engagementLinks[i]?.setAttribute('aria-current', 'step');
+        else engagementLinks[i]?.removeAttribute('aria-current');
+      });
+      syncEngagementPhoto(index);
+    };
+    const queueEngagement = () => {
+      if (!frame) frame = requestAnimationFrame(updateEngagement);
+    };
+    window.addEventListener('scroll', queueEngagement, { passive: true });
+    window.addEventListener('resize', queueEngagement, { passive: true });
+    window.addEventListener('hashchange', queueEngagement);
+    desktopPhoto.addEventListener('change', () => syncEngagementPhoto(active));
+    queueEngagement();
   }
 
   /* ------------------------------------------------------------------------
@@ -456,7 +570,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }, { threshold: 0.05, rootMargin: '0px 0px 40px 0px' });
 
     document.querySelectorAll(
-      '.practice-gallery > *, .pillars-grid > *, .services-grid > *, .industries-grid > *, .platforms-grid > *, .workflow-grid > *, .differentiators-grid > *, .faq-item'
+      '.practice-gallery > *, .pillars-grid > *, .services-grid > *, .industries-grid > *, .platforms-grid > *, .differentiators-grid > *, .faq-item'
     ).forEach(node => revealObserver.observe(node));
   }
 
@@ -467,7 +581,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const serviceSelect = document.getElementById('client-service');
   const routeDesk = (deskVal, serviceVal) => {
     if (deskSelect && deskVal) deskSelect.value = deskVal;
-    if (serviceSelect && serviceVal) serviceSelect.value = serviceVal;
+    if (serviceSelect && (serviceVal || deskVal)) serviceSelect.value = serviceVal || '';
     saveDraft();
     if (deskVal && deskVal.includes('Indian')) {
       document.querySelector('.pillar-toggle-btn[data-target="domestic-pillar"]')?.click();
@@ -659,6 +773,31 @@ document.addEventListener('DOMContentLoaded', () => {
     serviceBrowse.hidden = false;
   }
 
+  function revealNavService(hash) {
+    const card = serviceCards.find(item => `#${item.id}` === hash);
+    if (!card) return;
+    if (card.hidden) serviceBrowse?.querySelector('[data-service-filter="all"]')?.click();
+    const toggle = card.querySelector('.service-toggle');
+    if (mobileServicesMQ.matches && toggle?.getAttribute('aria-expanded') !== 'true') toggle?.click();
+  }
+
+  document.querySelectorAll('.audience-link').forEach(link => {
+    link.addEventListener('click', event => {
+      if (!event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey) revealNavTarget(link.hash);
+    });
+  });
+
+  // Deep links should also reveal the relevant accordion item on phones.
+  function revealNavTarget(hash) {
+    revealNavService(hash);
+    const desk = hash.slice(1);
+    if (desk === 'domestic-pillar' || desk === 'global-pillar') {
+      document.querySelector(`.pillar-toggle-btn[data-target="${desk}"]`)?.click();
+    }
+  }
+  const syncNavHash = () => revealNavTarget(location.hash);
+  window.addEventListener('hashchange', syncNavHash);
+
   if (!reducedMotion && 'IntersectionObserver' in window) {
     const scanObserver = new IntersectionObserver(entries => {
       entries.forEach(({ target, intersectionRatio }) => {
@@ -819,7 +958,11 @@ document.addEventListener('DOMContentLoaded', () => {
   ['name', 'company', 'email', 'phone', 'desk', 'service', 'message'].forEach(key => {
     const el = fields[key];
     if (!el) return;
-    el.addEventListener('input', saveDraft);
+    el.addEventListener('input', () => {
+      saveDraft();
+      const validate = enquiryValidators[key];
+      if (validate && el.getAttribute('aria-invalid') === 'true') setFieldError(el, validate(el.value.trim()));
+    });
     el.addEventListener('change', saveDraft);
   });
 
@@ -848,6 +991,13 @@ document.addEventListener('DOMContentLoaded', () => {
     return Boolean(errorText);
   };
 
+  const enquiryValidators = {
+    name: v => (v.length >= 2 ? '' : 'Enter your full name.'),
+    email: v => (/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v) ? '' : 'Enter a valid email address.'),
+    phone: v => (v.replace(/\D/g, '').length >= 7 ? '' : 'Enter a valid phone or WhatsApp number.'),
+    message: v => (v.length >= 8 ? '' : 'Add a brief description of your needs.')
+  };
+
   form?.addEventListener('submit', async event => {
     event.preventDefault();
     if (!submitBtn || !formStatus) return;
@@ -860,15 +1010,9 @@ document.addEventListener('DOMContentLoaded', () => {
       return;
     }
 
-    const checks = [
-      [fields.name, v => (v.length >= 2 ? '' : 'Enter your full name.')],
-      [fields.email, v => (/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v) ? '' : 'Enter a valid email address.')],
-      [fields.phone, v => (v.replace(/\D/g, '').length >= 7 ? '' : 'Enter a valid phone or WhatsApp number.')],
-      [fields.message, v => (v.length >= 8 ? '' : 'Add a brief description of your requirement.')]
-    ];
-
     let firstInvalid = null;
-    checks.forEach(([input, validate]) => {
+    Object.entries(enquiryValidators).forEach(([key, validate]) => {
+      const input = fields[key];
       if (!input) return;
       const err = validate(input.value.trim());
       if (setFieldError(input, err) && !firstInvalid) firstInvalid = input;
@@ -930,7 +1074,7 @@ document.addEventListener('DOMContentLoaded', () => {
       submitBtn.classList.add('is-sent');
       if (submitLabel) submitLabel.textContent = 'Request Dispatched';
       formStatus.dataset.state = 'success';
-      formStatus.textContent = 'Thank you. Your enquiry has been dispatched to CA Ankush’s team. For urgent turnaround or instant confirmation, you can also tap "Send on WhatsApp instead" below.';
+      formStatus.textContent = 'Your enquiry was received. Thank you.';
       try { sessionStorage.removeItem(DRAFT_KEY); } catch (_) {}
       setTimeout(() => {
         submitBtn.classList.remove('is-sent');
@@ -941,12 +1085,13 @@ document.addEventListener('DOMContentLoaded', () => {
       if (submitLabel) submitLabel.textContent = submitIdleLabel;
       formStatus.dataset.state = 'error';
       formStatus.textContent = err.name === 'AbortError'
-        ? 'The request timed out after 10 seconds. Your details are still saved—please tap "Send on WhatsApp instead" below for direct delivery.'
-        : 'Could not confirm your enquiry. Your entered details are preserved—please tap "Send on WhatsApp instead" or email CA.ankush@mgcasaadvisory.com.';
+        ? 'The request timed out. Your draft is still here. You can use WhatsApp instead.'
+        : 'We couldn’t confirm receipt. Your draft is still here. You can use WhatsApp or email instead.';
     } finally {
       clearTimeout(timeoutId);
       submitBtn.disabled = false;
       formStatus.focus();
     }
   });
+  syncNavHash();
 });

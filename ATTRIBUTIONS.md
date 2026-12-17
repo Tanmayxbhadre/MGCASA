@@ -33,6 +33,9 @@ Responsive WebP crops, used under the [Unsplash License](https://unsplash.com/li
 | --- | --- |
 | `advisory-boardroom-*.webp` | [Aleksandrs Karevs, conference room](https://unsplash.com/photos/a-conference-room-with-a-large-table-and-chairs-ZCDA1-cih6o) |
 | `accounting-setup-*.webp` | [Cht Gsml, calculator and charts](https://unsplash.com/photos/desk-with-calculator-charts-and-binders-FVwy7PBiSUo) |
+| `engagement-assessment-*.webp`, `engagement-proposal-*.webp`, `engagement-onboarding-*.webp` | New crops of the accounting setup, document review and reporting workspace images attributed in this table, respectively. |
+| `engagement-delivery-*.webp` | [Jakub Żerdzicki, financial report on a tablet](https://unsplash.com/photos/person-using-stylus-on-tablet-with-charts-ykgLX_CwtDw) |
+| `engagement-review-*.webp` | [Vitaly Gariev, team reviewing charts](https://unsplash.com/photos/team-collaborating-around-a-table-with-charts-3-gj1U72tiQ) |
 | `industry-floor-*.webp` | [LISK OBE, industrial interior](https://unsplash.com/photos/industrial-factory-interior-with-large-machinery-and-overhead-lighting-cdBOHC22CU4) |
 | `document-review-*.webp` | [Olena Kholina, document review](https://unsplash.com/photos/two-people-reviewing-documents-at-a-table-MhqUBTxQ3Hw) |
 | `mumbai-harbour-*.webp` | [Zoshua Colah, Mumbai skyline across the harbour](https://unsplash.com/photos/mumbai-skyline-across-harbour-at-dusk-oDVWONwQEF8) |
