@@ -4408,7 +4408,7 @@ html[data-motion-paused], html[data-motion-paused] *, html[data-motion-paused] *
 }
 
 /* Compact, touch-first directory, engagement steps and FAQs. */
-.engagement-mobile-guide { display: none; }
+.engagement-mobile-guide, .engagement-step-short { display: none; }
 @media (width < 900px) {
   .workflow-section .engagement-mobile-guide {
     display: block; color: var(--text-muted); margin: 7px 0 10px; line-height: 1.5;
@@ -4419,19 +4419,19 @@ html[data-motion-paused], html[data-motion-paused] *, html[data-motion-paused] *
     gap: 6px; max-width: 440px;
   }
   .engagement-compact .engagement-jump a {
-    min-width: 0; min-height: 44px; width: 100%; border-radius: 7px;
+    min-width: 0; min-height: 48px; width: 100%; border-radius: 7px;
+    align-content: center; gap: 2px; padding: 4px 1px; line-height: 1.08;
     text-decoration: none; font-variant-numeric: tabular-nums;
   }
+  .engagement-compact .engagement-step-short { display: block; font-size: .6875rem; }
   .engagement-compact .engagement-copy {
     display: grid; grid-template-columns: minmax(0, 1fr); align-items: start;
     gap: 4px; overflow: hidden; border: 1px solid var(--border-subtle);
     border-radius: 13px; background: var(--bg-elevated); padding: 0 0 12px;
   }
-  .engagement-compact .engagement-copy .engagement-number {
-    display: block; align-self: start; margin: 3px 14px 0;
-    color: var(--gold-text); font-size: .74rem; font-weight: 750; letter-spacing: .08em;
-  }
+  .engagement-compact .engagement-copy .engagement-number { display: none; }
   .engagement-compact .engagement-copy :is(h3, .engagement-description) { margin-inline: 14px; }
+  .engagement-compact .engagement-copy h3 { margin-block-start: 5px; }
   .engagement-compact .engagement-description { min-height: 0; line-height: 1.5; }
   .engagement-compact .engagement-step-photo { border-radius: 0; aspect-ratio: 2.15; }
   .engagement-compact .engagement-cta { display: inline-flex; align-items: center; min-height: 44px; }
