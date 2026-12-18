@@ -4805,3 +4805,14 @@ html[data-motion-paused], html[data-motion-paused] *, html[data-motion-paused] *
   #home .hero-content { padding-block: 17px 8px; }
   #home > .country-marquee { padding-block-end: max(17px, env(safe-area-inset-bottom, 0px)); }
 }
+
+/* The foreground follows normal scroll; only the decorative photo holds briefly. */
+@media (width < 900px) and (min-height: 490px) and (prefers-reduced-motion: no-preference) {
+  #home[data-scroll-intro] {
+    min-height: calc(100svh - var(--header-size) + var(--hero-intro-runway, 0px));
+    grid-template-rows: minmax(clamp(325px, 67svh, 550px), 1fr) auto var(--hero-intro-runway, 0px);
+  }
+  #home[data-scroll-intro] .hero-backdrop {
+    transform: translate3d(0, var(--hero-intro-offset, 0px), 0);
+  }
+}

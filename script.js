@@ -344,6 +344,13 @@ document.addEventListener('DOMContentLoaded', () => {
   const contactSection = document.getElementById('contact');
   const siteFooter = document.querySelector('footer.footer');
   const heroPrimary = document.querySelector('.hero-primary-cta');
+  // A short handoff leaves normal document scrolling in charge.
+  const introBackdrop = document.getElementById('hero-backdrop');
+  const introHero = document.getElementById('home');
+  const introViewport = matchMedia('(width < 900px) and (min-height: 490px)');
+  const introRunway = 72;
+  let introEnabled = false;
+  let previousIntroOffset = 0;
   let heroPrimaryInView = Boolean(heroPrimary);
   let contactInView = false;
   let footerInView = false;
@@ -421,6 +428,11 @@ document.addEventListener('DOMContentLoaded', () => {
   const handleScrollFrame = () => {
     scrollRaf = null;
     const y = window.scrollY;
+    const introOffset = introEnabled ? Math.min(introRunway, Math.max(0, y)) : 0;
+    if (introOffset !== previousIntroOffset) {
+      introBackdrop?.style.setProperty('--hero-intro-offset', introOffset + 'px');
+      previousIntroOffset = introOffset;
+    }
     updateDockScrollState(y);
     if (!mobileDockMQ.matches) {
       progress?.style.setProperty('--scroll-progress', String(Math.min(1, Math.max(0, y / maxScroll))));
@@ -444,6 +456,15 @@ document.addEventListener('DOMContentLoaded', () => {
   measureScroll();
   window.addEventListener('resize', measureScroll, { passive: true });
   window.addEventListener('scroll', queueScrollFrame, { passive: true });
+  const syncHeroIntro = () => {
+    introEnabled = introViewport.matches && !motionPaused() && Boolean(introBackdrop && introHero);
+    introHero?.toggleAttribute('data-scroll-intro', introEnabled);
+    if (introEnabled) introHero.style.setProperty('--hero-intro-runway', introRunway + 'px');
+    queueScrollFrame();
+  };
+  introViewport.addEventListener('change', syncHeroIntro);
+  document.addEventListener('mgcasa:motionchange', syncHeroIntro);
+  syncHeroIntro();
   if ('ResizeObserver' in window) new ResizeObserver(measureScroll).observe(document.body);
 
   backToTopBtn?.addEventListener('click', () => {
