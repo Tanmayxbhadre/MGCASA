@@ -2920,17 +2920,20 @@ textarea.form-control {
 .industry-feature .industry-title { grid-area: title; margin: 0; overflow-wrap: anywhere; }
 .industry-feature .industry-note { grid-area: note; margin: 0; }
 .report-photo { aspect-ratio: 16 / 10; }
-.report-intro .service-link { min-height: 44px; align-items: center; }
+.report-enquiry { min-height: 44px; display: inline-flex; align-items: center; justify-self: start; }
 @media (min-width: 900px) {
   .industry-feature { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
-  .deliverable-layout { grid-template-areas: "intro photo" "details photo"; row-gap: 12px; align-items: center; }
+  .deliverable-layout { grid-template-areas: "intro photo" "details photo" "enquiry photo"; row-gap: 12px; align-items: center; }
   .report-intro { grid-area: intro; align-self: end; }
   .report-photo { grid-area: photo; }
   .report-details { grid-area: details; align-self: start; }
+  .report-enquiry { grid-area: enquiry; align-self: start; }
 }
 @media (width < 900px) {
   .industry-feature .industry-card { grid-template-areas: "icon title"; min-height: 58px; }
   .industry-feature-photo { aspect-ratio: 16 / 9; }
+  .deliverable-layout { row-gap: 12px; }
+  .report-photo { aspect-ratio: 2 / 1; }
   .report-intro .section-desc { font-size: .88rem; }
 }
 @media (max-width: 359px) {
