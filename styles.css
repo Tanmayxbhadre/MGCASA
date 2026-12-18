@@ -4191,9 +4191,10 @@ textarea.form-control {
   .platform-directory-results { grid-template-columns: repeat(8, minmax(0, 1fr)); }
 }
 @media (max-width: 480px) {
-  .platform-directory-search:not([hidden]) { gap: 5px; }
-  .platform-search-field { width: min(235px, 75%); }
+  .platform-directory-search:not([hidden]) { display: grid; grid-template-columns: minmax(0, 1fr); gap: 5px; }
+  .platform-search-field { width: 100%; }
   .platform-search-field .form-control { font-size: 1rem; }
+  .platform-directory-status { text-align: start; }
   .platform-directory-results { gap: 2px 4px; }
 }
 
