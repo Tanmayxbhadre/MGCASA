@@ -989,7 +989,7 @@ body.menu-open .nav-actions {
     display: flex;
     width: max-content;
     padding-inline: 0;
-    animation: marquee-scroll var(--marquee-speed) linear 2s infinite;
+    animation: marquee-scroll var(--marquee-speed) linear infinite;
   }
 
   .country-marquee[data-marquee-ready] .marquee-group {
@@ -1002,10 +1002,14 @@ body.menu-open .nav-actions {
     padding-inline: calc(var(--marquee-gap) / 2);
   }
 
-  .country-marquee[data-marquee-ready]:is(:hover, :active, .offscreen) .marquee-track,
+  .country-marquee[data-marquee-ready].offscreen .marquee-track,
   body.menu-open .country-marquee .marquee-track {
     animation-play-state: paused;
   }
+}
+
+@media (prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine) {
+  .country-marquee[data-marquee-ready]:hover .marquee-track { animation-play-state: paused; }
 }
 
 @keyframes marquee-scroll {
