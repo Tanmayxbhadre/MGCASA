@@ -347,8 +347,9 @@ document.addEventListener('DOMContentLoaded', () => {
   // A short handoff leaves normal document scrolling in charge.
   const introBackdrop = document.getElementById('hero-backdrop');
   const introHero = document.getElementById('home');
+  const introTitle = introHero?.querySelector('.hero-title');
   const introViewport = matchMedia('(width < 900px) and (min-height: 490px)');
-  const introRunway = 72;
+  let introRunway = 72;
   let introEnabled = false;
   let previousIntroOffset = 0;
   let heroPrimaryInView = Boolean(heroPrimary);
@@ -456,14 +457,33 @@ document.addEventListener('DOMContentLoaded', () => {
   measureScroll();
   window.addEventListener('resize', measureScroll, { passive: true });
   window.addEventListener('scroll', queueScrollFrame, { passive: true });
+  const measureHeroIntro = () => {
+    if (!introEnabled) return;
+    // Measure on layout/viewport changes, never on scroll.
+    const titleTop = introTitle.getBoundingClientRect().top + window.scrollY;
+    const navbarBottom = header.getBoundingClientRect().bottom;
+    const nextRunway = Math.round(Math.max(40, Math.min(titleTop - navbarBottom, 520)));
+    if (introRunway !== nextRunway || !introHero.style.getPropertyValue('--hero-intro-runway')) {
+      introRunway = nextRunway;
+      introHero.style.setProperty('--hero-intro-runway', introRunway + 'px');
+    }
+    queueScrollFrame();
+  };
   const syncHeroIntro = () => {
-    introEnabled = introViewport.matches && !motionPaused() && Boolean(introBackdrop && introHero);
+    introEnabled = introViewport.matches && !motionPaused() && Boolean(introBackdrop && introTitle && header);
     introHero?.toggleAttribute('data-scroll-intro', introEnabled);
-    if (introEnabled) introHero.style.setProperty('--hero-intro-runway', introRunway + 'px');
+    measureHeroIntro();
     queueScrollFrame();
   };
   introViewport.addEventListener('change', syncHeroIntro);
   document.addEventListener('mgcasa:motionchange', syncHeroIntro);
+  window.addEventListener('resize', measureHeroIntro, { passive: true });
+  if ('ResizeObserver' in window && introTitle && header) {
+    const introLayout = new ResizeObserver(measureHeroIntro);
+    introLayout.observe(introTitle);
+    introLayout.observe(header);
+  }
+  document.fonts?.ready.then(measureHeroIntro);
   syncHeroIntro();
   if ('ResizeObserver' in window) new ResizeObserver(measureScroll).observe(document.body);
 
