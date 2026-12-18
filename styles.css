@@ -4705,3 +4705,19 @@ html[data-motion-paused], html[data-motion-paused] *, html[data-motion-paused] *
   .contact-enquiry .form-title { margin-top: 8px; }
   .contact-enquiry:not([open]) { padding-block: 4px !important; }
 }
+
+.enquiry-progress {
+  display: grid; gap: 6px; margin: 0 0 12px;
+  color: var(--text-title); font-size: .84rem; font-weight: 750;
+  scroll-margin-top: 8px;
+}
+.enquiry-progress-track { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; }
+.enquiry-progress-track i { height: 3px; border-radius: 5px; background: var(--border-subtle); }
+.enquiry-progress-track i:first-child,
+.enquiry-progress[data-step="2"] .enquiry-progress-track i { background: var(--gold-text); }
+@media (width < 900px) {
+  .enquiry-step-actions { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 8px; align-items: start; }
+  #enquiry-back { min-height: 48px; padding-inline: 14px; }
+  #enquiry-next { min-height: 48px; display: flex; gap: 8px; justify-content: center; }
+  #enquiry-next .icon { width: 17px; height: 17px; }
+}

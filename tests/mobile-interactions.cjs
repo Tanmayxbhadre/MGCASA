@@ -92,11 +92,26 @@ async function verifyMobile(browser, width, height) {
     await form.waitFor({ state: 'visible' });
     assert.equal(await form.getAttribute('method'), 'post');
     assert.equal(await form.getAttribute('action'), '/api/enquiry');
-    for (const id of ['client-name', 'client-email', 'client-phone', 'client-message']) {
-      const field = form.locator('#' + id);
-      await field.waitFor({ state: 'visible' });
-      assert(await field.evaluate(el => Array.from(el.labels).some(label => label.textContent.trim())), `Missing label for ${id}`);
+    const enquiryNext = form.getByRole('button', { name:'Next', exact:true });
+    const message = form.locator('#client-message');
+    assert.equal(await message.isVisible(), false);
+    await enquiryNext.tap();
+    assert.equal(await page.locator('#client-name').evaluate(e => e === document.activeElement), true);
+    const sample = { name:'Preview Visitor', email:'visitor@example.invalid', phone:'+91 99999 99999' };
+    for (const [key,value] of Object.entries(sample)) {
+      const field = form.locator('#client-' + key);
+      assert(await field.evaluate(el => Array.from(el.labels).some(label => label.textContent.trim())));
+      await field.fill(value);
     }
+    await enquiryNext.tap();
+    await message.waitFor({state:'visible'});
+    assert(await message.evaluate(el => Array.from(el.labels).some(label => label.textContent.trim())));
+    assert.equal(await page.locator('#client-email').isVisible(), false);
+    await message.fill('Only a preview test; do not send.');
+    await page.getByRole('button', {name:'Back',exact:true}).tap();
+    assert.equal(await page.locator('#client-email').inputValue(),sample.email);
+    await enquiryNext.tap();
+    assert.equal(await message.inputValue(),'Only a preview test; do not send.');
     await linksWithNames(page.locator('#contact'));
 
     await page.goto(here('faqs'), { waitUntil: 'domcontentloaded' });

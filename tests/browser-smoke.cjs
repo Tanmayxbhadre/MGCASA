@@ -54,12 +54,18 @@ async function open(browser, options) {
     assert.equal(await page.locator('#client-desk').inputValue(),'Financial Advisory');
     assert.equal(await page.locator('#client-service').inputValue(),'Financial Planning & Advisory');
     const submit=page.locator('#form-submit-btn');
-    await submit.click();
+    const next=page.locator('#enquiry-next');
+    await next.click();
     assert.equal(await page.locator('#client-name').evaluate(e=>e===document.activeElement),true);
     assert.equal(traffic.length,0);
-    for (const [field,value] of Object.entries({name:'Preview Test',email:'visitor@example.invalid',phone:'+91 99999 99999',message:'Mocked website preview enquiry.'})) {
+    for (const [field,value] of Object.entries({name:'Preview Test',email:'visitor@example.invalid',phone:'+91 99999 99999'})) {
       await page.locator('#client-'+field).fill(value);
     }
+    // Enter can advance the first step, but cannot post anything yet.
+    await page.locator('#client-phone').press('Enter');
+    await page.locator('#client-message').waitFor({state:'visible'});
+    assert.equal(traffic.length,0);
+    await page.locator('#client-message').fill('Mocked website preview enquiry.');
     const wa = await page.locator('#whatsapp-fallback-btn').getAttribute('href');
     assert(!wa.includes('visitor') && !wa.includes('Mocked'));
     const status=page.locator('#form-status');

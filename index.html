@@ -2356,6 +2356,10 @@
             <p id="enquiry-fallback" class="form-subtitle">If the online form isn’t available, <a href="mailto:CA.ankush@mgcasaadvisory.com">email CA Ankush</a> or use one of the direct contact options above.</p>
             <form id="consultation-form" action="/api/enquiry" method="post" novalidate hidden>
               <p class="form-subtitle">Fields marked * are required.</p>
+              <p class="enquiry-progress" id="enquiry-progress" role="status" hidden>
+                <span id="enquiry-step-label">Step 1 of 2</span>
+                <span class="enquiry-progress-track" aria-hidden="true"><i></i><i></i></span>
+              </p>
               <!-- Honeypot Spam Filter -->
               <div class="hp-field" aria-hidden="true">
                 <label for="client-website">Company Website</label>
@@ -2364,8 +2368,8 @@
 
               <div id="form-status" class="form-status" role="alert" aria-live="polite" tabindex="-1"></div>
 
-              <fieldset class="form-section">
-                <legend><span class="form-step" aria-hidden="true">01</span> Your contact details</legend>
+              <fieldset class="form-section" id="enquiry-step-contact">
+                <legend tabindex="-1"><span class="form-step" aria-hidden="true">01</span> Your contact details</legend>
                 <div class="form-grid">
                   <div class="form-group">
                     <label for="client-name">Full Name *</label>
@@ -2394,93 +2398,101 @@
                 </div>
               </fieldset>
 
-              <fieldset class="form-section">
-                <legend><span class="form-step" aria-hidden="true">02</span> What you need</legend>
-                <div class="form-grid">
+              <button type="button" id="enquiry-next" class="btn btn-primary btn-block enquiry-next" aria-controls="enquiry-step-details" hidden>
+                Next <svg class="icon" aria-hidden="true"><use href="#i-arrow-right" /></svg>
+              </button>
+              <div id="enquiry-step-details">
+                <fieldset class="form-section">
+                  <legend tabindex="-1"><span class="form-step" aria-hidden="true">02</span> What you need</legend>
+                  <div class="form-grid">
 
 
-                  <div class="form-group full-width">
-                    <label for="client-message">Briefly describe your needs *</label>
-                    <textarea id="client-message" name="message" maxlength="1600" class="form-control" rows="3"
-                      placeholder="For example: monthly bookkeeping or help with GST filing" required
-                      aria-describedby="client-message-hint client-message-error"></textarea>
-                    <p class="form-field-hint" id="client-message-hint">Please don’t include passwords or sensitive
-                      financial records.</p>
-                    <span id="client-message-error" class="field-error"></span>
+                    <div class="form-group full-width">
+                      <label for="client-message">Briefly describe your needs *</label>
+                      <textarea id="client-message" name="message" maxlength="1600" class="form-control" rows="3"
+                        placeholder="For example: monthly bookkeeping or help with GST filing" required
+                        aria-describedby="client-message-hint client-message-error"></textarea>
+                      <p class="form-field-hint" id="client-message-hint">Please don’t include passwords or sensitive
+                        financial records.</p>
+                      <span id="client-message-error" class="field-error"></span>
+                    </div>
+                  </div>
+                </fieldset>
+
+                <details class="enquiry-options adaptive-details mobile-reading-details" open>
+                  <summary>
+                    <span>Add company or service details</span>
+                    <span id="enquiry-topic" class="enquiry-topic" hidden></span>
+                  </summary>
+                  <div class="form-grid">
+                    <div class="form-group">
+                      <label for="client-company">Company (optional)</label>
+                      <input type="text" id="client-company" name="organization" maxlength="160" autocomplete="organization"
+                        class="form-control" placeholder="Company name" />
+                    </div>
+                    <div class="form-group">
+                      <label for="client-desk">Practice desk</label>
+                      <select id="client-desk" name="desk" class="form-control">
+                        <option value="">Not sure yet</option>
+                        <option value="International Outsourced Accounting">International Accounting Outsourcing</option>
+                        <option value="Indian Accounting & Tax Compliance">Indian Taxation &amp; Compliance</option>
+                        <option value="Financial Advisory">Financial Advisory</option>
+                      </select>
+                    </div>
+                    <div class="form-group">
+                      <label for="client-service">Service</label>
+                      <select id="client-service" name="service" class="form-control">
+                        <option value="">Not sure yet</option>
+                        <option value="International Accounting Outsourcing">International Accounting Outsourcing</option>
+                        <option value="Indian Taxation &amp; Compliance">India Accounting &amp; Taxation</option>
+                        <option value="Financial &amp; Business Advisory">Financial &amp; Business Advisory</option>
+                        <option value="Bookkeeping & Reconciliation">Bookkeeping &amp; Reconciliation</option>
+                        <option value="GST Advisory & Compliance">GST Advisory &amp; Compliance</option>
+                        <option value="Direct Tax & Income Tax">Direct Tax &amp; Income Tax</option>
+                        <option value="Audit & Assurance Support">Audit &amp; Assurance</option>
+                        <option value="Internal Audit & Risk Advisory">Internal Audit &amp; Risk</option>
+                        <option value="Corporate / LLP Secretarial">Corporate / LLP Secretarial</option>
+                        <option value="Startup & MSME Advisory">Startup &amp; MSME Advisory</option>
+                        <option value="Management Reporting &amp; MIS">Management Reporting &amp; MIS</option>
+                        <option value="Financial Planning &amp; Advisory">Financial Planning &amp; Advisory</option>
+                        <option value="Business Process &amp; Financial Consultancy">Business Process &amp; Financial Consultancy</option>
+                        <option value="Virtual CFO / MIS Reporting">Virtual CFO / MIS Reporting</option>
+                      </select>
+                    </div>
+                  </div>
+                </details>
+
+                <p class="enquiry-privacy-note">
+                  <svg class="icon" aria-hidden="true"><use href="#i-lock" /></svg>
+                  <span>We use your details to respond and store them in a restricted Google spreadsheet. The WhatsApp link does not share your form contents.</span>
+                </p>
+                <div class="enquiry-step-actions">
+                  <button type="button" id="enquiry-back" class="btn btn-secondary enquiry-back" aria-controls="enquiry-step-contact" hidden>Back</button>
+                  <div class="form-actions-stack">
+                    <button type="submit" id="form-submit-btn" disabled class="btn btn-primary btn-block magnetic-target">
+                      <span class="btn-spinner" aria-hidden="true"></span>
+                      <svg class="btn-tick-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+                        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <polyline points="20 6 9 17 4 12" />
+                      </svg>
+                      <span class="btn-label">Send enquiry</span>
+                      <svg class="icon btn-arrow" aria-hidden="true">
+                        <use href="#i-arrow-right" />
+                      </svg>
+                    </button>
+
+                    <a href="https://wa.me/918657564492?text=Hello%20CA%20Ankush%2C%20I%27d%20like%20to%20request%20a%20consultation."
+                      target="_blank" rel="noopener noreferrer" id="whatsapp-fallback-btn"
+                      class="btn btn-secondary btn-block whatsapp-fallback action-whatsapp">
+                      <img class="whatsapp-mark" src="assets/brands/whatsapp.svg" width="18" height="18" alt="" />
+                      <span>Use WhatsApp instead</span>
+                    </a>
                   </div>
                 </div>
-              </fieldset>
-
-              <details class="enquiry-options adaptive-details mobile-reading-details" open>
-                <summary>
-                  <span>Add company or service details</span>
-                  <span id="enquiry-topic" class="enquiry-topic" hidden></span>
-                </summary>
-                <div class="form-grid">
-                  <div class="form-group">
-                    <label for="client-company">Company (optional)</label>
-                    <input type="text" id="client-company" name="organization" maxlength="160" autocomplete="organization"
-                      class="form-control" placeholder="Company name" />
-                  </div>
-                  <div class="form-group">
-                    <label for="client-desk">Practice desk</label>
-                    <select id="client-desk" name="desk" class="form-control">
-                      <option value="">Not sure yet</option>
-                      <option value="International Outsourced Accounting">International Accounting Outsourcing</option>
-                      <option value="Indian Accounting & Tax Compliance">Indian Taxation &amp; Compliance</option>
-                      <option value="Financial Advisory">Financial Advisory</option>
-                    </select>
-                  </div>
-                  <div class="form-group">
-                    <label for="client-service">Service</label>
-                    <select id="client-service" name="service" class="form-control">
-                      <option value="">Not sure yet</option>
-                      <option value="International Accounting Outsourcing">International Accounting Outsourcing</option>
-                      <option value="Indian Taxation &amp; Compliance">India Accounting &amp; Taxation</option>
-                      <option value="Financial &amp; Business Advisory">Financial &amp; Business Advisory</option>
-                      <option value="Bookkeeping & Reconciliation">Bookkeeping &amp; Reconciliation</option>
-                      <option value="GST Advisory & Compliance">GST Advisory &amp; Compliance</option>
-                      <option value="Direct Tax & Income Tax">Direct Tax &amp; Income Tax</option>
-                      <option value="Audit & Assurance Support">Audit &amp; Assurance</option>
-                      <option value="Internal Audit & Risk Advisory">Internal Audit &amp; Risk</option>
-                      <option value="Corporate / LLP Secretarial">Corporate / LLP Secretarial</option>
-                      <option value="Startup & MSME Advisory">Startup &amp; MSME Advisory</option>
-                      <option value="Management Reporting &amp; MIS">Management Reporting &amp; MIS</option>
-                      <option value="Financial Planning &amp; Advisory">Financial Planning &amp; Advisory</option>
-                      <option value="Business Process &amp; Financial Consultancy">Business Process &amp; Financial Consultancy</option>
-                      <option value="Virtual CFO / MIS Reporting">Virtual CFO / MIS Reporting</option>
-                    </select>
-                  </div>
+                <div class="enquiry-draft-bar">
+                  <p class="form-note">Unsent details stay in this open page only.</p>
+                  <button type="button" id="clear-enquiry" class="service-link">Clear form</button>
                 </div>
-              </details>
-
-              <p class="enquiry-privacy-note">
-                <svg class="icon" aria-hidden="true"><use href="#i-lock" /></svg>
-                <span>We use your details to respond and store them in a restricted Google spreadsheet. The WhatsApp link does not share your form contents.</span>
-              </p>
-              <div class="form-actions-stack">
-                <button type="submit" id="form-submit-btn" disabled class="btn btn-primary btn-block magnetic-target">
-                  <span class="btn-spinner" aria-hidden="true"></span>
-                  <svg class="btn-tick-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
-                    stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <polyline points="20 6 9 17 4 12" />
-                  </svg>
-                  <span class="btn-label">Send enquiry</span>
-                  <svg class="icon btn-arrow" aria-hidden="true">
-                    <use href="#i-arrow-right" />
-                  </svg>
-                </button>
-
-                <a href="https://wa.me/918657564492?text=Hello%20CA%20Ankush%2C%20I%27d%20like%20to%20request%20a%20consultation."
-                  target="_blank" rel="noopener noreferrer" id="whatsapp-fallback-btn"
-                  class="btn btn-secondary btn-block whatsapp-fallback action-whatsapp">
-                  <img class="whatsapp-mark" src="assets/brands/whatsapp.svg" width="18" height="18" alt="" />
-                  <span>Use WhatsApp instead</span>
-                </a>
-              </div>
-              <div class="enquiry-draft-bar">
-                <p class="form-note">Unsent details stay in this open page only.</p>
-                <button type="button" id="clear-enquiry" class="service-link">Clear form</button>
               </div>
             </form>
           </details>

@@ -1171,6 +1171,74 @@ document.addEventListener('DOMContentLoaded', () => {
     message: v => (v.length >= 8 ? '' : 'Add a brief description of your needs.')
   };
 
+  const contactStep = document.getElementById('enquiry-step-contact');
+  const detailsStep = document.getElementById('enquiry-step-details');
+  const stepProgress = document.getElementById('enquiry-progress');
+  const stepLabel = document.getElementById('enquiry-step-label');
+  const nextStep = document.getElementById('enquiry-next');
+  const backStep = document.getElementById('enquiry-back');
+  const contactKeys = ['name', 'email', 'phone'];
+  let enquiryStep = 1;
+
+  function syncEnquirySteps() {
+    if (!form || !contactStep || !detailsStep || !stepProgress || !stepLabel || !nextStep || !backStep) return;
+    const compact = mobileDockMQ.matches;
+    contactStep.hidden = compact && enquiryStep === 2;
+    detailsStep.hidden = compact && enquiryStep === 1;
+    stepProgress.hidden = !compact;
+    stepProgress.dataset.step = String(enquiryStep);
+    stepLabel.textContent = enquiryStep === 1 ? 'Step 1 of 2 · Contact' : 'Step 2 of 2 · Your enquiry';
+    nextStep.hidden = !compact || enquiryStep !== 1;
+    backStep.hidden = !compact || enquiryStep !== 2;
+  }
+
+  function showEnquiryStep(step, moveFocus = true) {
+    enquiryStep = step;
+    syncEnquirySteps();
+    if (!moveFocus || !mobileDockMQ.matches) return;
+    const heading = (step === 1 ? contactStep : detailsStep)?.querySelector('legend');
+    heading?.focus({ preventScroll: true });
+    stepProgress?.scrollIntoView({ block: 'start', behavior: 'instant' });
+  }
+
+  const firstInvalidField = keys => {
+    let first = null;
+    keys.forEach(key => {
+      const input = fields[key];
+      if (setFieldError(input, enquiryValidators[key](input.value.trim())) && !first) first = input;
+    });
+    return first;
+  };
+
+  function advanceEnquiry() {
+    if (submitting) return;
+    const invalid = firstInvalidField(contactKeys);
+    if (invalid) {
+      formStatus.dataset.state = 'error';
+      formStatus.textContent = 'Check the highlighted contact details before continuing.';
+      invalid.focus();
+      return;
+    }
+    formStatus.dataset.state = '';
+    formStatus.textContent = '';
+    showEnquiryStep(2);
+  }
+
+  nextStep?.addEventListener('click', advanceEnquiry);
+  contactStep?.addEventListener('keydown', event => {
+    if (event.key !== 'Enter' || event.isComposing || !mobileDockMQ.matches || !event.target.matches('input')) return;
+    event.preventDefault();
+    advanceEnquiry();
+  });
+  backStep?.addEventListener('click', () => {
+    if (submitting) return;
+    formStatus.dataset.state = '';
+    formStatus.textContent = '';
+    showEnquiryStep(1);
+  });
+  mobileDockMQ.addEventListener('change', syncEnquirySteps);
+  syncEnquirySteps();
+
   const clearFields = () => {
     form.reset();
     lastAttempt = null;
@@ -1183,6 +1251,7 @@ document.addEventListener('DOMContentLoaded', () => {
     formStatus.textContent = '';
     submitBtn.classList.remove('is-sent');
     if (submitLabel) submitLabel.textContent = submitIdleLabel;
+    showEnquiryStep(1, false);
     fields.name.focus();
   });
   Object.entries(fields).forEach(([key, input]) => {
@@ -1197,13 +1266,13 @@ document.addEventListener('DOMContentLoaded', () => {
   form?.addEventListener('submit', async event => {
     event.preventDefault();
     if (!submitBtn || !formStatus || submitting) return;
-    let firstInvalid = null;
-    Object.entries(enquiryValidators).forEach(([key, validate]) => {
-      const input = fields[key];
-      const error = validate(input.value.trim());
-      if (setFieldError(input, error) && !firstInvalid) firstInvalid = input;
-    });
+    if (mobileDockMQ.matches && enquiryStep === 1) {
+      advanceEnquiry();
+      return;
+    }
+    const firstInvalid = firstInvalidField(Object.keys(enquiryValidators));
     if (firstInvalid) {
+      if (mobileDockMQ.matches && contactStep.contains(firstInvalid)) showEnquiryStep(1, false);
       formStatus.dataset.state = 'error';
       formStatus.textContent = 'Please check the highlighted fields before sending.';
       firstInvalid.focus();
@@ -1213,6 +1282,7 @@ document.addEventListener('DOMContentLoaded', () => {
     submitting = true;
     submitBtn.disabled = true;
     if (clearEnquiry) clearEnquiry.disabled = true;
+    if (backStep) backStep.disabled = true;
     submitBtn.classList.remove('is-sent');
     submitBtn.classList.add('is-sending');
     if (submitLabel) submitLabel.textContent = 'Sending enquiry…';
@@ -1239,6 +1309,7 @@ document.addEventListener('DOMContentLoaded', () => {
         throw error;
       }
       clearFields();
+      showEnquiryStep(1, false);
       submitBtn.classList.add('is-sent');
       formStatus.dataset.state = 'success';
       formStatus.textContent = 'Your enquiry was received. Thank you.';
@@ -1254,6 +1325,7 @@ document.addEventListener('DOMContentLoaded', () => {
       submitting = false;
       submitBtn.disabled = false;
       if (clearEnquiry) clearEnquiry.disabled = false;
+      if (backStep) backStep.disabled = false;
       submitBtn.classList.remove('is-sending');
       if (submitLabel) submitLabel.textContent = submitIdleLabel;
       formStatus.focus();
