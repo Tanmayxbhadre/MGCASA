@@ -4245,20 +4245,32 @@ textarea.form-control {
   .services-section .service-group-content { padding-inline: 7px; padding-block-end: 10px; }
   .services-section .service-group .service-group-cta.btn { margin-block: 7px 4px; }
 
-  .industries-section .industry-explorer { gap: 16px; }
-  .industries-section .industry-choices { gap: 6px; border: 0; }
-  .industries-section .industry-choice {
-    min-height: 52px;
-    padding: 7px 5px;
-    border: 1px solid var(--border-subtle);
-    border-radius: 8px;
-    background: var(--bg-card);
+  .industries-section .industry-explorer { gap: 14px; }
+  .industries-section .industry-choices {
+    gap: 0 10px;
+    border-block-start: 1px solid var(--border-subtle);
   }
-  .industries-section .industry-choice .industry-title { overflow-wrap: anywhere; }
+  .industries-section .industry-choice {
+    min-height: 50px;
+    padding: 7px 4px 7px 7px;
+    border: 0;
+    border-block-end: 1px solid var(--border-subtle);
+    border-inline-start: 2px solid transparent;
+    background: transparent;
+  }
+  .industries-section .industry-choice .industry-title {
+    font-size: clamp(.89rem, 3.5vw, 1rem);
+    line-height: 1.22;
+    text-wrap: pretty;
+    overflow-wrap: anywhere;
+  }
   .industries-section .industry-choice[aria-selected="true"] {
     color: var(--gold-text);
-    border-color: var(--gold-text);
+    border-inline-start-color: var(--gold-text);
     background: var(--gold-soft);
+  }
+  .industries-section .industry-choice[aria-selected="true"] .industry-title {
+    font-weight: 800;
   }
   .industries-section .industry-panel-copy p { min-height: 0; }
   .industries-section .industry-panel-copy .service-link {
