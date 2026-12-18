@@ -489,7 +489,7 @@
           width="420" height="96" />
       </a>
 
-      <nav aria-label="Primary navigation">
+      <nav class="enhanced-nav" aria-label="Primary navigation">
         <ul class="nav-links" id="nav-menu">
           <li class="nav-drawer-head">
             <span class="nav-drawer-title">Explore MGCASA</span>
@@ -574,7 +574,7 @@
                   </svg>Financial Advisory</a></li>
             </ul>
           </li>
-          <li class="mobile-only-link"><a href="#industries" data-spy="industries">Industries</a></li>
+          <li class="mobile-only-link nav-featured-link"><a href="#industries" data-spy="industries">Industries</a></li>
           <li class="mobile-only-link"><a href="#stack" data-spy="stack">Accounting Platforms</a></li>
           <li class="mobile-nav-label" aria-hidden="true">Working with us</li>
           <li><a href="#about" data-spy="about">About</a></li>
@@ -589,13 +589,13 @@
               </svg>
             </button>
             <ul class="nav-dropdown-menu" id="nav-more-menu" hidden>
-              <li><a href="#industries" data-spy="industries">Industries</a></li>
+              <li class="nav-featured-in-more"><a href="#industries" data-spy="industries">Industries</a></li>
               <li><a href="#stack" data-spy="stack">Accounting Platforms</a></li>
               <li><a href="#why-us" data-spy="why-us">Why MGCASA</a></li>
-              <li><a href="#contact" data-spy="contact">Contact</a></li>
+              <li class="nav-featured-in-more"><a href="#contact" data-spy="contact">Contact</a></li>
             </ul>
           </li>
-          <li class="mobile-only-link"><a href="#contact" data-spy="contact">Contact</a></li>
+          <li class="mobile-only-link nav-featured-link"><a href="#contact" data-spy="contact">Contact</a></li>
           <li class="mobile-only-link mobile-only-cta">
             <a href="#consultation" class="btn btn-primary btn-block">Request a Consultation</a>
           </li>
@@ -628,6 +628,15 @@
         </button>
       </div>
     </div>
+    <details class="basic-navigation container">
+      <summary>Browse MGCASA</summary>
+      <nav aria-label="Site sections">
+        <a href="#services">Services</a><a href="#pillars">Practice Desks</a>
+        <a href="#industries">Industries</a><a href="#stack">Accounting Platforms</a>
+        <a href="#about">About</a><a href="#workflow">How We Work</a>
+        <a href="#faqs">FAQs</a><a href="#contact">Contact</a>
+      </nav>
+    </details>
   </header>
 
   <div class="nav-backdrop" id="nav-backdrop" hidden></div>
@@ -2429,7 +2438,9 @@
             <h3 class="form-title" id="consultation-title">Request a Consultation</h3>
             <p class="form-subtitle"><span class="desktop-reading-copy">Share your contact details and tell us what you need. </span>Fields marked * are required.</p>
 
-            <form id="consultation-form" novalidate>
+            <p id="enquiry-fallback" class="form-subtitle">If the online form isn’t available, <a href="mailto:CA.ankush@mgcasaadvisory.com">email CA Ankush</a> or use one of the direct contact options above.</p>
+            <form id="consultation-form" action="/api/enquiry" method="post" novalidate hidden>
+              <p class="form-subtitle">We use your details to respond to your enquiry and store them in a restricted Google spreadsheet. WhatsApp is optional and does not receive this form’s contents.</p>
               <!-- Honeypot Spam Filter -->
               <div class="hp-field" aria-hidden="true">
                 <label for="client-website">Company Website</label>
@@ -2443,14 +2454,14 @@
                 <div class="form-grid">
                   <div class="form-group">
                     <label for="client-name">Full Name *</label>
-                    <input type="text" id="client-name" name="name" autocomplete="name" class="form-control"
+                    <input type="text" id="client-name" name="name" maxlength="120" autocomplete="name" class="form-control"
                       placeholder="Your full name" required aria-describedby="client-name-error" />
                     <span id="client-name-error" class="field-error"></span>
                   </div>
 
                   <div class="form-group">
                     <label for="client-email">Email Address *</label>
-                    <input type="email" id="client-email" name="email" autocomplete="email" inputmode="email"
+                    <input type="email" id="client-email" name="email" maxlength="254" autocomplete="email" inputmode="email"
                       class="form-control" placeholder="name@company.com" required
                       aria-describedby="client-email-error" />
                     <span id="client-email-error" class="field-error"></span>
@@ -2458,7 +2469,7 @@
 
                   <div class="form-group">
                     <label for="client-phone">Phone / WhatsApp *</label>
-                    <input type="tel" id="client-phone" name="tel" autocomplete="tel" inputmode="tel"
+                    <input type="tel" id="client-phone" name="tel" maxlength="40" autocomplete="tel" inputmode="tel"
                       class="form-control" placeholder="+91 98765 43210" required
                       aria-describedby="client-phone-error" />
                     <span id="client-phone-error" class="field-error"></span>
@@ -2475,7 +2486,7 @@
 
                   <div class="form-group full-width">
                     <label for="client-message">Briefly describe your needs *</label>
-                    <textarea id="client-message" name="message" class="form-control" rows="3"
+                    <textarea id="client-message" name="message" maxlength="1600" class="form-control" rows="3"
                       placeholder="For example: monthly bookkeeping or help with GST filing" required
                       aria-describedby="client-message-hint client-message-error"></textarea>
                     <p class="form-field-hint" id="client-message-hint">Please don’t include passwords or sensitive
@@ -2493,7 +2504,7 @@
                 <div class="form-grid">
                   <div class="form-group">
                     <label for="client-company">Company (optional)</label>
-                    <input type="text" id="client-company" name="organization" autocomplete="organization"
+                    <input type="text" id="client-company" name="organization" maxlength="160" autocomplete="organization"
                       class="form-control" placeholder="Company name" />
                   </div>
                   <div class="form-group">
@@ -2526,7 +2537,7 @@
               </details>
 
               <div class="form-actions-stack">
-                <button type="submit" id="form-submit-btn" class="btn btn-primary btn-block magnetic-target">
+                <button type="submit" id="form-submit-btn" disabled class="btn btn-primary btn-block magnetic-target">
                   <span class="btn-spinner" aria-hidden="true"></span>
                   <svg class="btn-tick-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
                     stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -2538,13 +2549,17 @@
                   </svg>
                 </button>
 
-                <button type="button" id="whatsapp-fallback-btn"
+                <a href="https://wa.me/918657564492?text=Hello%20CA%20Ankush%2C%20I%27d%20like%20to%20request%20a%20consultation."
+                  target="_blank" rel="noopener noreferrer" id="whatsapp-fallback-btn"
                   class="btn btn-secondary btn-block whatsapp-fallback action-whatsapp">
                   <img class="whatsapp-mark" src="assets/brands/whatsapp.svg" width="18" height="18" alt="" />
                   <span>Use WhatsApp instead</span>
-                </button>
+                </a>
               </div>
-              <p class="form-note">Your draft is kept in this browser tab until receipt is confirmed.</p>
+              <div class="enquiry-draft-bar">
+                <p class="form-note">Unsent details stay in this open page only.</p>
+                <button type="button" id="clear-enquiry" class="service-link">Clear form</button>
+              </div>
             </form>
           </div>
         </div>

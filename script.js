@@ -280,6 +280,8 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   });
 
+  root.dataset.navReady = '';
+
   /* ------------------------------------------------------------------------
      4. Unified Scroll Engine: Progress, Header, Back-to-Top, Bottom Bar
      ------------------------------------------------------------------------ */
@@ -676,7 +678,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const routeDesk = (deskVal, serviceVal) => {
     if (deskSelect && deskVal !== undefined) deskSelect.value = deskVal;
     if (serviceSelect && (serviceVal || deskVal)) serviceSelect.value = serviceVal || '';
-    saveDraft();
+    syncEnquiryTopic();
     const target = {
       'Indian Accounting & Tax Compliance': 'domestic-pillar',
       'International Outsourced Accounting': 'global-pillar',
@@ -1089,16 +1091,17 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   /* ------------------------------------------------------------------------
-     14. Resilient Consultation Form (Draft Persistence, Honeypot, 10s Timeout, WhatsApp Fallback)
+     14. Consultation Form (Safe POST, Verified Receipt, Direct Contact Fallback)
      ------------------------------------------------------------------------ */
-  const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycby55ehAuYaG1DJSUF7VqLh9lxKI-eQoYFoYf4K7Vkd3EuBLst6o5dvfxqyYluUv2ovz/exec';
-  const DRAFT_KEY = 'mgcasa_form_draft';
   const form = document.getElementById('consultation-form');
   const formStatus = document.getElementById('form-status');
   const submitBtn = document.getElementById('form-submit-btn');
   const submitLabel = submitBtn?.querySelector('.btn-label');
   const submitIdleLabel = submitLabel?.textContent.trim() || 'Send enquiry';
-  const whatsappFallbackBtn = document.getElementById('whatsapp-fallback-btn');
+  const fallback = document.getElementById('enquiry-fallback');
+  const clearEnquiry = document.getElementById('clear-enquiry');
+  let lastAttempt = null;
+  let submitting = false;
   const fields = {
     name: document.getElementById('client-name'),
     company: document.getElementById('client-company'),
@@ -1119,67 +1122,9 @@ document.addEventListener('DOMContentLoaded', () => {
     topic.hidden = !label;
   }
 
-  function saveDraft() {
-    if (!form) return;
-    syncEnquiryTopic();
-    try {
-      const draft = {
-        name: fields.name?.value || '',
-        company: fields.company?.value || '',
-        email: fields.email?.value || '',
-        phone: fields.phone?.value || '',
-        desk: fields.desk?.value || '',
-        service: fields.service?.value || '',
-        message: fields.message?.value || ''
-      };
-      sessionStorage.setItem(DRAFT_KEY, JSON.stringify(draft));
-    } catch (_) {}
-  }
-
-  // Restore saved draft if available
-  try {
-    const saved = JSON.parse(sessionStorage.getItem(DRAFT_KEY) || 'null');
-    if (saved) {
-      if (saved.name && fields.name) fields.name.value = saved.name;
-      if (saved.company && fields.company) fields.company.value = saved.company;
-      if (saved.email && fields.email) fields.email.value = saved.email;
-      if (saved.phone && fields.phone) fields.phone.value = saved.phone;
-      if (saved.desk && fields.desk) fields.desk.value = saved.desk;
-      if (saved.service && fields.service) fields.service.value = saved.service;
-      if (saved.message && fields.message) fields.message.value = saved.message;
-    }
-  } catch (_) {}
-
+  // Remove contact values retained by older releases. No new browser storage.
+  try { sessionStorage.removeItem('mgcasa_form_draft'); } catch (_) {}
   syncEnquiryTopic();
-
-  ['name', 'company', 'email', 'phone', 'desk', 'service', 'message'].forEach(key => {
-    const el = fields[key];
-    if (!el) return;
-    el.addEventListener('input', () => {
-      saveDraft();
-      const validate = enquiryValidators[key];
-      if (validate && el.getAttribute('aria-invalid') === 'true') setFieldError(el, validate(el.value.trim()));
-    });
-    el.addEventListener('change', saveDraft);
-  });
-
-  const buildWhatsAppUrl = () => {
-    const lines = [
-      'Hello CA Ankush, I would like to request a consultation:',
-      fields.name?.value.trim() ? `Name: ${fields.name.value.trim()}` : null,
-      fields.company?.value.trim() ? `Entity: ${fields.company.value.trim()}` : null,
-      fields.email?.value.trim() ? `Email: ${fields.email.value.trim()}` : null,
-      fields.phone?.value.trim() ? `Phone: ${fields.phone.value.trim()}` : null,
-      fields.desk?.value ? `Desk: ${fields.desk.value}` : null,
-      fields.service?.value ? `Requirement: ${fields.service.value}` : null,
-      fields.message?.value.trim() ? `Notes: ${fields.message.value.trim()}` : null
-    ].filter(Boolean);
-    return `https://wa.me/918657564492?text=${encodeURIComponent(lines.join('\n'))}`;
-  };
-
-  whatsappFallbackBtn?.addEventListener('click', () => {
-    window.open(buildWhatsAppUrl(), '_blank', 'noopener,noreferrer');
-  });
 
   const setFieldError = (input, errorText) => {
     const errEl = document.getElementById(`${input.id}-error`);
@@ -1195,26 +1140,38 @@ document.addEventListener('DOMContentLoaded', () => {
     message: v => (v.length >= 8 ? '' : 'Add a brief description of your needs.')
   };
 
+  const clearFields = () => {
+    form.reset();
+    lastAttempt = null;
+    syncEnquiryTopic();
+    Object.keys(enquiryValidators).forEach(key => setFieldError(fields[key], ''));
+  };
+  clearEnquiry?.addEventListener('click', () => {
+    clearFields();
+    formStatus.dataset.state = '';
+    formStatus.textContent = '';
+    submitBtn.classList.remove('is-sent');
+    if (submitLabel) submitLabel.textContent = submitIdleLabel;
+    fields.name.focus();
+  });
+  Object.entries(fields).forEach(([key, input]) => {
+    input?.addEventListener('input', () => {
+      syncEnquiryTopic();
+      if (enquiryValidators[key] && input.getAttribute('aria-invalid') === 'true') {
+        setFieldError(input, enquiryValidators[key](input.value.trim()));
+      }
+    });
+  });
+
   form?.addEventListener('submit', async event => {
     event.preventDefault();
-    if (!submitBtn || !formStatus) return;
-
-    // Silent drop if honeypot bot trap is filled
-    if (fields.honeypot && fields.honeypot.value.trim() !== '') {
-      formStatus.dataset.state = 'success';
-      formStatus.textContent = 'Thank you. Your consultation request has been received.';
-      form.reset();
-      return;
-    }
-
+    if (!submitBtn || !formStatus || submitting) return;
     let firstInvalid = null;
     Object.entries(enquiryValidators).forEach(([key, validate]) => {
       const input = fields[key];
-      if (!input) return;
-      const err = validate(input.value.trim());
-      if (setFieldError(input, err) && !firstInvalid) firstInvalid = input;
+      const error = validate(input.value.trim());
+      if (setFieldError(input, error) && !firstInvalid) firstInvalid = input;
     });
-
     if (firstInvalid) {
       formStatus.dataset.state = 'error';
       formStatus.textContent = 'Please check the highlighted fields before sending.';
@@ -1222,73 +1179,58 @@ document.addEventListener('DOMContentLoaded', () => {
       return;
     }
 
-    saveDraft();
+    submitting = true;
     submitBtn.disabled = true;
+    if (clearEnquiry) clearEnquiry.disabled = true;
     submitBtn.classList.remove('is-sent');
     submitBtn.classList.add('is-sending');
     if (submitLabel) submitLabel.textContent = 'Sending enquiry…';
-    formStatus.dataset.state = '';
     formStatus.textContent = '';
-
     const controller = new AbortController();
-    const timeoutId = setTimeout(() => controller.abort(), 10000);
+    const timeoutId = setTimeout(() => controller.abort(), 12000);
 
     try {
-      const payload = {
-        name: fields.name.value.trim(),
-        company: fields.company?.value.trim() || 'Not specified',
-        email: fields.email.value.trim(),
-        phone: fields.phone.value.trim(),
-        desk: fields.desk?.value || '',
-        service: fields.service?.value || '',
-        message: fields.message.value.trim()
-      };
-
-      const response = await fetch(GOOGLE_SCRIPT_URL, {
-        method: 'POST',
-        mode: 'no-cors',
-        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-        body: JSON.stringify(payload),
-        signal: controller.signal
+      const payload = Object.fromEntries(Object.entries(fields).map(([key, field]) => [key, field?.value.trim() || '']));
+      payload.website = payload.honeypot;
+      delete payload.honeypot;
+      const signature = JSON.stringify(payload);
+      if (lastAttempt?.signature !== signature) lastAttempt = { signature, id: crypto.randomUUID() };
+      const response = await fetch(form.action, {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ ...payload, id: lastAttempt.id }), signal: controller.signal,
+        credentials: 'same-origin'
       });
-
-      // The current Apps Script response is opaque: dispatch is not proof of receipt.
-      if (response.type === 'opaque') {
-        submitBtn.classList.remove('is-sending');
-        if (submitLabel) submitLabel.textContent = submitIdleLabel;
-        formStatus.dataset.state = 'pending';
-        formStatus.textContent = 'We couldn’t confirm receipt. Your details are still here. Use WhatsApp or email if you need to contact us directly.';
-        return;
-      }
-
-      if (!response.ok) throw new Error('Enquiry endpoint rejected the request.');
       const result = await response.json();
-      if (result?.ok !== true && result?.success !== true) {
-        throw new Error('Enquiry endpoint did not confirm receipt.');
+      if (!response.ok || result?.ok !== true || result.receipt !== lastAttempt.id) {
+        const error = new Error('No receipt');
+        error.status = response.status;
+        throw error;
       }
-
-      submitBtn.classList.remove('is-sending');
+      clearFields();
       submitBtn.classList.add('is-sent');
-      if (submitLabel) submitLabel.textContent = 'Request Dispatched';
       formStatus.dataset.state = 'success';
       formStatus.textContent = 'Your enquiry was received. Thank you.';
-      try { sessionStorage.removeItem(DRAFT_KEY); } catch (_) {}
-      setTimeout(() => {
-        submitBtn.classList.remove('is-sent');
-        if (submitLabel) submitLabel.textContent = submitIdleLabel;
-      }, 4500);
-    } catch (err) {
-      submitBtn.classList.remove('is-sending', 'is-sent');
-      if (submitLabel) submitLabel.textContent = submitIdleLabel;
+    } catch (error) {
       formStatus.dataset.state = 'error';
-      formStatus.textContent = err.name === 'AbortError'
-        ? 'The request timed out. Your draft is still here. You can use WhatsApp instead.'
-        : 'We couldn’t confirm receipt. Your draft is still here. You can use WhatsApp or email instead.';
+      formStatus.textContent = error.status === 503
+        ? 'The online enquiry form is unavailable. Please use WhatsApp, email, or call CA Ankush directly.'
+        : error.status === 429
+          ? 'Too many enquiries right now. Try again in a minute, or use a direct contact option.'
+          : 'We couldn’t confirm receipt. Your details are still on this page. You can retry or contact CA Ankush directly.';
     } finally {
       clearTimeout(timeoutId);
+      submitting = false;
       submitBtn.disabled = false;
+      if (clearEnquiry) clearEnquiry.disabled = false;
+      submitBtn.classList.remove('is-sending');
+      if (submitLabel) submitLabel.textContent = submitIdleLabel;
       formStatus.focus();
     }
   });
+  if (form && submitBtn && formStatus && typeof globalThis.crypto?.randomUUID === 'function') {
+    form.hidden = false;
+    submitBtn.disabled = false;
+    if (fallback) fallback.hidden = true;
+  }
   syncNavHash();
 });
