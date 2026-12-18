@@ -5,8 +5,9 @@
   if (!ctx) return;
 
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
-  const smallScreen = matchMedia('(max-width: 768px)');
+  const smallScreen = matchMedia('(width < 900px)');
   const root = document.documentElement;
+  const motionPaused = () => motion.matches || root.hasAttribute('data-motion-paused');
   const radians = Math.PI / 180;
   const tilt = 19 * radians;
   const sinTilt = Math.sin(tilt), cosTilt = Math.cos(tilt);
@@ -43,7 +44,7 @@
   function render() {
     frame = 0;
     const box = canvas.getBoundingClientRect();
-    const progress = (motion.matches || smallScreen.matches) ? .5 : (innerHeight - box.top) / (innerHeight + box.height);
+    const progress = (motionPaused() || smallScreen.matches) ? .5 : (innerHeight - box.top) / (innerHeight + box.height);
     const bearing = (42 + progress * 48) * radians;
     const cos = Math.cos(bearing), sin = Math.sin(bearing);
     // Reuse the projected coordinates rather than allocating per point per frame.
@@ -145,12 +146,13 @@
   new MutationObserver(sync).observe(root, { attributes: true, attributeFilter: ['data-theme'] });
   const syncTracking = () => {
     window.removeEventListener('scroll', sync);
-    if (visible && !motion.matches && !smallScreen.matches) {
+    if (visible && !motionPaused() && !smallScreen.matches) {
       window.addEventListener('scroll', sync, { passive: true });
     }
     if (visible) sync();
   };
   motion.addEventListener('change', syncTracking);
+  document.addEventListener('mgcasa:motionchange', syncTracking);
   smallScreen.addEventListener('change', syncTracking);
   if ('IntersectionObserver' in window) {
     new IntersectionObserver(([entry]) => {

@@ -2,10 +2,30 @@
 
 document.addEventListener('DOMContentLoaded', () => {
   const root = document.documentElement;
-  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const motionPreference = matchMedia('(prefers-reduced-motion: reduce)');
+  const reducedMotion = motionPreference.matches;
+  const motionToggle = document.getElementById('motion-toggle');
+  let userPausedMotion = false;
+  try { userPausedMotion = localStorage.getItem('mgcasa_pause_motion') === 'true'; } catch (_) {}
+  const motionPaused = () => userPausedMotion || motionPreference.matches;
+  const syncMotionSetting = () => {
+    root.toggleAttribute('data-motion-paused', motionPaused());
+    if (motionToggle) {
+      motionToggle.hidden = motionPreference.matches;
+      motionToggle.setAttribute('aria-pressed', String(userPausedMotion));
+    }
+    document.dispatchEvent(new Event('mgcasa:motionchange'));
+  };
+  motionPreference.addEventListener('change', syncMotionSetting);
+  motionToggle?.addEventListener('click', () => {
+    userPausedMotion = !userPausedMotion;
+    try { localStorage.setItem('mgcasa_pause_motion', String(userPausedMotion)); } catch (_) {}
+    syncMotionSetting();
+  });
+  syncMotionSetting();
   const finePointer = matchMedia('(hover: hover) and (pointer: fine)').matches;
   const mobileNavMQ = matchMedia('(max-width: 1024px)');
-  const mobileDockMQ = matchMedia('(max-width: 768px)');
+  const mobileDockMQ = matchMedia('(width < 900px)');
 
   /* ------------------------------------------------------------------------
      1. Footer Year
@@ -15,9 +35,11 @@ document.addEventListener('DOMContentLoaded', () => {
 
   const marquee = document.querySelector('.country-marquee');
   if (marquee) {
-    marquee.setAttribute('data-marquee-ready', '');
+    const syncMarqueeMotion = () => marquee.toggleAttribute('data-marquee-ready', !motionPaused());
+    document.addEventListener('mgcasa:motionchange', syncMarqueeMotion);
+    syncMarqueeMotion();
     const marketGroup = marquee.querySelector('.marquee-group');
-    if (marketGroup && 'ResizeObserver' in window && !reducedMotion) {
+    if (marketGroup && 'ResizeObserver' in window) {
       new ResizeObserver(([entry]) => {
         const rate = mobileDockMQ.matches ? 36 : 48;
         const width = entry.borderBoxSize?.[0]?.inlineSize ?? marketGroup.offsetWidth;
@@ -404,7 +426,7 @@ document.addEventListener('DOMContentLoaded', () => {
   if ('ResizeObserver' in window) new ResizeObserver(measureScroll).observe(document.body);
 
   backToTopBtn?.addEventListener('click', () => {
-    window.scrollTo({ top: 0, behavior: reducedMotion ? 'auto' : 'smooth' });
+    window.scrollTo({ top: 0, behavior: motionPaused() ? 'auto' : 'smooth' });
   });
 
   /* ------------------------------------------------------------------------
@@ -434,8 +456,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const slides = [...heroBackdrop.querySelectorAll('.hero-slide')];
     const dots = [...photoControls.querySelectorAll('.hero-photo-dot')];
     const readyImages = new Map();
-    const phonePhotos = matchMedia('(max-width: 768px)');
-    const motionPreference = matchMedia('(prefers-reduced-motion: reduce)');
+    const phonePhotos = matchMedia('(width < 900px)');
     const photoInterval = 6000;
     let inView = true;
     let photoTimer;
@@ -470,8 +491,8 @@ document.addEventListener('DOMContentLoaded', () => {
       }
       return readyImages.get(slide);
     };
-    const desktopPhotoControls = matchMedia('(min-width: 769px) and (min-aspect-ratio: 6/5) and (hover: hover) and (pointer: fine)');
-    const canRotate = () => inView && !document.hidden && !motionPreference.matches;
+    const desktopPhotoControls = matchMedia('(min-width: 900px) and (min-aspect-ratio: 6/5) and (hover: hover) and (pointer: fine)');
+    const canRotate = () => inView && !document.hidden && !motionPaused();
     const syncPhotoControls = () => {
       photoControls.hidden = !desktopPhotoControls.matches;
     };
@@ -503,7 +524,7 @@ document.addEventListener('DOMContentLoaded', () => {
       schedulePhoto();
     };
     dots.forEach((dot, next) => dot.addEventListener('click', () => showPhoto(next)));
-    motionPreference.addEventListener('change', schedulePhoto);
+    document.addEventListener('mgcasa:motionchange', schedulePhoto);
     desktopPhotoControls.addEventListener('change', syncPhotoControls);
     document.addEventListener('visibilitychange', schedulePhoto);
     if ('IntersectionObserver' in window) {
@@ -577,7 +598,7 @@ document.addEventListener('DOMContentLoaded', () => {
       currentPhoto.replaceWith(next);
       if (photoStage) photoStage.textContent = step.querySelector('h3').textContent;
     };
-    const compactEngagement = matchMedia('(max-width: 768px)');
+    const compactEngagement = matchMedia('(width < 900px)');
     const pager = engagement.querySelector('.engagement-mobile-pager');
     const mobileStatus = pager.querySelector('.engagement-mobile-status');
     const mobileActions = [...pager.querySelectorAll('[data-engagement-move]')];
@@ -748,6 +769,11 @@ document.addEventListener('DOMContentLoaded', () => {
   const gallery = document.getElementById('practice-gallery');
   const galleryActions = document.querySelector('.practice-gallery-actions');
   if (gallery && galleryActions) {
+    const syncGalleryFocus = () => {
+      gallery.tabIndex = mobileDockMQ.matches ? 0 : -1;
+    };
+    mobileDockMQ.addEventListener('change', syncGalleryFocus);
+    syncGalleryFocus();
     const [prev, next] = galleryActions.querySelectorAll('button');
     const syncGallery = () => {
       prev.setAttribute('aria-disabled', String(gallery.scrollLeft <= 2));
@@ -768,10 +794,11 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   // Desktop switches between focused practice panels. Phones keep native disclosures.
-  const mobileServicesMQ = matchMedia('(max-width: 768px)');
+  const mobileServicesMQ = matchMedia('(width < 900px)');
   const serviceGroups = [...document.querySelectorAll('.service-group')];
   const serviceSwitcher = document.querySelector('.service-switcher');
   const serviceTabs = [...(serviceSwitcher?.querySelectorAll('[role="tab"]') || [])];
+  const servicePanels = serviceTabs.map(tab => document.getElementById(tab.getAttribute('aria-controls')));
   const serviceAreaGrid = document.querySelector('.service-groups');
   let selectedServiceGroup = 0;
 
@@ -810,11 +837,13 @@ document.addEventListener('DOMContentLoaded', () => {
       if (mobile) {
         group.hidden = false;
         group.open = false;
-        group.removeAttribute('role');
-        group.removeAttribute('aria-labelledby');
-      } else {
-        group.setAttribute('role', 'tabpanel');
-        group.setAttribute('aria-labelledby', serviceTabs[i]?.id || '');
+        servicePanels[i]?.removeAttribute('role');
+        servicePanels[i]?.removeAttribute('aria-labelledby');
+        servicePanels[i]?.removeAttribute('tabindex');
+      } else if (servicePanels[i]) {
+        servicePanels[i].setAttribute('role', 'tabpanel');
+        servicePanels[i].setAttribute('aria-labelledby', serviceTabs[i].id);
+        servicePanels[i].tabIndex = 0;
       }
     });
     showServiceGroup(selectedServiceGroup);
@@ -902,7 +931,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const industryTabs = [...(industryChoices?.querySelectorAll('[data-industry-panel]') || [])];
   const industryPanels = industryTabs.map(tab => document.getElementById(tab.dataset.industryPanel));
   if (industryTabs.length && industryPanels.every(Boolean)) {
-    const compactIndustries = matchMedia('(max-width: 768px)');
+    const compactIndustries = matchMedia('(width < 900px)');
     const syncIndustryOrientation = () => {
       industryChoices.setAttribute('aria-orientation', compactIndustries.matches ? 'horizontal' : 'vertical');
     };
@@ -976,13 +1005,12 @@ document.addEventListener('DOMContentLoaded', () => {
   const advisoryTrack = advisoryTicker?.querySelector('.advisory-ticker-track');
   const advisoryItems = advisoryTrack?.querySelector('.advisory-ticker-items');
   if (advisoryTicker && advisoryTrack && advisoryItems) {
-    const motionPreference = matchMedia('(prefers-reduced-motion: reduce)');
     const duplicate = advisoryItems.cloneNode(true);
     duplicate.classList.add('advisory-ticker-copy');
     duplicate.setAttribute('aria-hidden', 'true');
     advisoryTrack.append(duplicate);
     const syncTickerMotion = () => {
-      advisoryTicker.classList.toggle('is-animated', !motionPreference.matches);
+      advisoryTicker.classList.toggle('is-animated', !motionPaused());
     };
     if ('IntersectionObserver' in window) {
       new IntersectionObserver(([entry]) => advisoryTicker.classList.toggle('is-visible', entry.isIntersecting))
@@ -990,7 +1018,7 @@ document.addEventListener('DOMContentLoaded', () => {
     } else {
       advisoryTicker.classList.add('is-visible');
     }
-    motionPreference.addEventListener('change', syncTickerMotion);
+    document.addEventListener('mgcasa:motionchange', syncTickerMotion);
     syncTickerMotion();
   }
 
@@ -1054,7 +1082,7 @@ document.addEventListener('DOMContentLoaded', () => {
   if (finePointer && !mobileNavMQ.matches && !reducedMotion) {
     let hoverRaf = null;
     document.addEventListener('pointermove', e => {
-      if (e.pointerType !== 'mouse' || mobileDockMQ.matches) return;
+      if (e.pointerType !== 'mouse' || mobileDockMQ.matches || motionPaused()) return;
       if (hoverRaf) return;
       hoverRaf = requestAnimationFrame(() => {
         hoverRaf = null;
@@ -1069,7 +1097,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     document.querySelectorAll('.magnetic-target').forEach(btn => {
       btn.addEventListener('pointermove', e => {
-        if (e.pointerType !== 'mouse' || mobileDockMQ.matches) return;
+        if (e.pointerType !== 'mouse' || mobileDockMQ.matches || motionPaused()) return;
         const r = btn.getBoundingClientRect();
         const x = ((e.clientX - r.left) / r.width - 0.5) * 8;
         const y = ((e.clientY - r.top) / r.height - 0.5) * 8;
@@ -1080,7 +1108,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     document.querySelectorAll('.tilt-card').forEach(card => {
       card.addEventListener('pointermove', e => {
-        if (e.pointerType !== 'mouse' || mobileDockMQ.matches) return;
+        if (e.pointerType !== 'mouse' || mobileDockMQ.matches || motionPaused()) return;
         const r = card.getBoundingClientRect();
         const rx = (((e.clientY - r.top) / r.height) - 0.5) * -3;
         const ry = (((e.clientX - r.left) / r.width) - 0.5) * 3;

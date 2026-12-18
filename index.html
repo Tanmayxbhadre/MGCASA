@@ -647,7 +647,7 @@
       <div class="hero-backdrop" id="hero-backdrop" aria-hidden="true">
         <div class="hero-slide hero-slide--session is-active">
           <picture>
-            <source media="(max-width: 768px)"
+            <source media="(width < 900px)"
               srcset="assets/photos/mumbai-harbour-480.webp 480w, assets/photos/mumbai-harbour-960.webp 960w"
               sizes="100vw" />
             <source media="(max-width: 1024px) and (pointer: coarse)"
@@ -974,12 +974,12 @@
             </button>
           </div>
         </div>
-        <div class="practice-gallery" id="practice-gallery" role="region" aria-labelledby="practice-gallery-title">
+        <div class="practice-gallery" id="practice-gallery" tabindex="0" role="region" aria-labelledby="practice-gallery-title">
           <figure class="gallery-card spotlight-surface">
             <div class="gallery-media">
               <img src="assets/photos/reporting-workspace-480.webp"
                 srcset="assets/photos/reporting-workspace-480.webp 480w, assets/photos/reporting-workspace-720.webp 720w"
-                sizes="(max-width: 768px) min(77vw, 420px), 380px" alt="A laptop and printed reports on a desk"
+                sizes="(width < 900px) min(77vw, 420px), 380px" alt="A laptop and printed reports on a desk"
                 width="960" height="600" loading="lazy" decoding="async" />
             </div>
             <figcaption class="gallery-caption">
@@ -991,7 +991,7 @@
             <div class="gallery-media">
               <img src="assets/photos/gallery-advisory-480.webp"
                 srcset="assets/photos/gallery-advisory-480.webp 480w, assets/photos/gallery-advisory-800.webp 800w"
-                sizes="(max-width: 768px) min(77vw, 420px), 380px" alt="Colleagues talking through figures at a laptop" width="800"
+                sizes="(width < 900px) min(77vw, 420px), 380px" alt="Colleagues talking through figures at a laptop" width="800"
                 height="500" loading="lazy" decoding="async" />
             </div>
             <figcaption class="gallery-caption">
@@ -1003,7 +1003,7 @@
             <div class="gallery-media">
               <img src="assets/photos/gallery-review-480.webp"
                 srcset="assets/photos/gallery-review-480.webp 480w, assets/photos/gallery-review-800.webp 800w"
-                sizes="(max-width: 768px) min(83vw, 420px), 380px" alt="A person using a calculator beside printed records"
+                sizes="(width < 900px) min(83vw, 420px), 380px" alt="A person using a calculator beside printed records"
                 width="800" height="500" loading="lazy" decoding="async" />
             </div>
             <figcaption class="gallery-caption">
@@ -1034,21 +1034,21 @@
         <!-- Mobile Segmented Pillar Control -->
         <div class="pillar-toggle-wrap" role="group" aria-label="Switch practice desk">
           <button type="button" class="pillar-toggle-btn active" data-target="global-pillar"
-            aria-controls="global-pillar" aria-pressed="true" aria-label="International Accounting Outsourcing">
+            aria-controls="global-pillar" aria-pressed="true" aria-label="Global: International Accounting Outsourcing">
             <svg class="icon" aria-hidden="true">
               <use href="#i-globe" />
             </svg>
             <span>Global</span>
           </button>
           <button type="button" class="pillar-toggle-btn" data-target="domestic-pillar" aria-controls="domestic-pillar"
-            aria-pressed="false" aria-label="Indian Taxation &amp; Compliance">
+            aria-pressed="false" aria-label="Indian Tax: Indian Taxation &amp; Compliance">
             <svg class="icon" aria-hidden="true">
               <use href="#i-shield" />
             </svg>
             <span>Indian Tax</span>
           </button>
           <button type="button" class="pillar-toggle-btn" data-target="advisory-pillar"
-            aria-controls="advisory-pillar" aria-pressed="false" aria-label="Financial Advisory">
+            aria-controls="advisory-pillar" aria-pressed="false" aria-label="Advisory: Financial Advisory">
             <svg class="icon" aria-hidden="true"><use href="#i-trending" /></svg>
             <span>Advisory</span>
           </button>
@@ -1060,12 +1060,12 @@
             aria-labelledby="global-pillar-title">
             <div class="pillar-img-header pillar-img-header--photo">
               <picture>
-                <source media="(max-width: 768px)"
+                <source media="(width < 900px)"
                   srcset="assets/photos/international-desk-480.webp 480w, assets/photos/international-desk-800.webp 800w, assets/photos/international-desk-1200.webp 1200w"
                   sizes="calc(100vw - 32px)" />
                 <img src="assets/photos/international-desk-800.webp"
                   srcset="assets/photos/international-desk-480.webp 480w, assets/photos/international-desk-800.webp 800w, assets/photos/international-desk-1200.webp 1200w, assets/photos/international-desk.webp 1903w"
-                  sizes="(max-width: 768px) calc(100vw - 32px), (max-width: 1360px) 32vw, 410px"
+                  sizes="(width < 900px) calc(100vw - 32px), (max-width: 1360px) 32vw, 410px"
                   alt="A laptop and report overlooking the London skyline" width="1903" height="826" loading="lazy"
                   decoding="async" />
               </picture>
@@ -1131,12 +1131,12 @@
             aria-labelledby="domestic-pillar-title">
             <div class="pillar-img-header pillar-img-header--photo">
               <picture>
-                <source media="(max-width: 768px)"
+                <source media="(width < 900px)"
                   srcset="assets/photos/indian-tax-desk-480.webp 480w, assets/photos/indian-tax-desk-800.webp 800w, assets/photos/indian-tax-desk-1200.webp 1200w"
                   sizes="calc(100vw - 32px)" />
                 <img src="assets/photos/indian-tax-desk-800.webp"
                   srcset="assets/photos/indian-tax-desk-480.webp 480w, assets/photos/indian-tax-desk-800.webp 800w, assets/photos/indian-tax-desk-1200.webp 1200w, assets/photos/indian-tax-desk.webp 1902w"
-                  sizes="(max-width: 768px) calc(100vw - 32px), (max-width: 1360px) 32vw, 410px"
+                  sizes="(width < 900px) calc(100vw - 32px), (max-width: 1360px) 32vw, 410px"
                   alt="Reviewing a ledger by a window overlooking Mumbai" width="1902" height="827" loading="lazy"
                   decoding="async" />
               </picture>
@@ -1202,7 +1202,7 @@
             <div class="pillar-img-header pillar-img-header--photo">
               <img src="assets/photos/advisory-desk-480.webp"
                 srcset="assets/photos/advisory-desk-480.webp 480w, assets/photos/advisory-desk-800.webp 800w"
-                sizes="(max-width: 768px) calc(100vw - 32px), (max-width: 1360px) 32vw, 410px"
+                sizes="(width < 900px) calc(100vw - 32px), (max-width: 1360px) 32vw, 410px"
                 alt="Illustrative photo of professionals reviewing documents in a meeting"
                 width="800" height="400" loading="lazy" decoding="async" />
               <span class="photo-tag">Budgeting &bull; Cash flow</span>
@@ -1252,15 +1252,15 @@
         </div>
 
         <div class="service-switcher" role="tablist" aria-label="Service areas" hidden>
-          <button type="button" role="tab" id="service-tab-international" aria-controls="services-international" aria-selected="true" tabindex="0">
+          <button type="button" role="tab" id="service-tab-international" aria-controls="service-panel-international" aria-selected="true" tabindex="0">
             <span class="service-tab-icon" aria-hidden="true"><svg class="icon"><use href="#svc-ledger" /></svg></span>
             <span>International Accounting Outsourcing</span>
           </button>
-          <button type="button" role="tab" id="service-tab-india" aria-controls="services-india" aria-selected="false" tabindex="-1">
+          <button type="button" role="tab" id="service-tab-india" aria-controls="service-panel-india" aria-selected="false" tabindex="-1">
             <span class="service-tab-icon" aria-hidden="true"><svg class="icon"><use href="#svc-tax" /></svg></span>
             <span>India Accounting &amp; Taxation</span>
           </button>
-          <button type="button" role="tab" id="service-tab-advisory" aria-controls="services-advisory" aria-selected="false" tabindex="-1">
+          <button type="button" role="tab" id="service-tab-advisory" aria-controls="service-panel-advisory" aria-selected="false" tabindex="-1">
             <span class="service-tab-icon" aria-hidden="true"><svg class="icon"><use href="#svc-planning" /></svg></span>
             <span>Financial &amp; Business Advisory</span>
           </button>
@@ -1280,7 +1280,7 @@
                 <use href="#i-chevron-down" />
               </svg>
             </summary>
-            <div class="service-group-content">
+            <div class="service-group-content" id="service-panel-international">
               <div class="service-group-overview">
                 <div class="service-group-copy">
                   <h3 class="service-panel-title">International Accounting Outsourcing</h3>
@@ -1305,7 +1305,7 @@
                 <figure class="editorial-photo service-group-photo">
                   <img src="assets/photos/expertise-global-480.webp"
                     srcset="assets/photos/expertise-global-480.webp 480w, assets/photos/expertise-global-800.webp 800w"
-                    sizes="(max-width: 768px) 92vw, 41vw"
+                    sizes="(width < 900px) 92vw, 41vw"
                     alt="" width="800" height="500" loading="lazy" decoding="async" />
                   <figcaption>Illustrative accounting workspace</figcaption>
                 </figure>
@@ -1349,7 +1349,7 @@
                 <use href="#i-chevron-down" />
               </svg>
             </summary>
-            <div class="service-group-content">
+            <div class="service-group-content" id="service-panel-india">
               <div class="service-group-overview">
                 <div class="service-group-copy">
                   <h3 class="service-panel-title">India Accounting &amp; Taxation</h3>
@@ -1374,7 +1374,7 @@
                 <figure class="editorial-photo service-group-photo">
                   <img src="assets/photos/expertise-tax-480.webp"
                     srcset="assets/photos/expertise-tax-480.webp 480w, assets/photos/expertise-tax-800.webp 800w"
-                    sizes="(max-width: 768px) 92vw, 41vw"
+                    sizes="(width < 900px) 92vw, 41vw"
                     alt="" width="800" height="500" loading="lazy" decoding="async" />
                   <figcaption>Illustrative tax review workspace</figcaption>
                 </figure>
@@ -1466,7 +1466,7 @@
                 <use href="#i-chevron-down" />
               </svg>
             </summary>
-            <div class="service-group-content">
+            <div class="service-group-content" id="service-panel-advisory">
               <div class="service-group-overview">
                 <div class="service-group-copy">
                   <h3 class="service-panel-title">Financial &amp; Business Advisory</h3>
@@ -1490,7 +1490,7 @@
                 <figure class="editorial-photo service-group-photo">
                   <img src="assets/photos/expertise-advisory-480.webp"
                     srcset="assets/photos/expertise-advisory-480.webp 480w, assets/photos/expertise-advisory-800.webp 800w"
-                    sizes="(max-width: 768px) 92vw, 41vw"
+                    sizes="(width < 900px) 92vw, 41vw"
                     alt="" width="800" height="500" loading="lazy" decoding="async" />
                   <figcaption>Illustrative reporting workspace</figcaption>
                 </figure>
@@ -1658,7 +1658,7 @@
               <figure class="editorial-photo industry-feature-photo">
                 <img src="assets/photos/industry-floor-480.webp"
                   srcset="assets/photos/industry-floor-480.webp 480w, assets/photos/industry-floor-720.webp 720w"
-                  sizes="(max-width: 768px) 92vw, 43vw"
+                  sizes="(width < 900px) 92vw, 43vw"
                   alt="" width="720" height="540" loading="lazy" decoding="async" />
                 <figcaption>Illustrative manufacturing facility</figcaption>
               </figure>
@@ -1674,7 +1674,7 @@
               <figure class="editorial-photo industry-feature-photo">
                 <img src="assets/photos/industry-distribution-480.webp"
                   srcset="assets/photos/industry-distribution-480.webp 480w, assets/photos/industry-distribution-800.webp 800w"
-                  sizes="(max-width: 768px) 92vw, 43vw"
+                  sizes="(width < 900px) 92vw, 43vw"
                   alt="" width="800" height="500" loading="lazy" decoding="async" />
                 <figcaption>Illustrative distribution warehouse</figcaption>
               </figure>
@@ -1690,7 +1690,7 @@
               <figure class="editorial-photo industry-feature-photo">
                 <img src="assets/photos/industry-professionals-480.webp"
                   srcset="assets/photos/industry-professionals-480.webp 480w, assets/photos/industry-professionals-800.webp 800w"
-                  sizes="(max-width: 768px) 92vw, 43vw"
+                  sizes="(width < 900px) 92vw, 43vw"
                   alt="" width="800" height="500" loading="lazy" decoding="async" />
                 <figcaption>Illustrative document review</figcaption>
               </figure>
@@ -1706,7 +1706,7 @@
               <figure class="editorial-photo industry-feature-photo">
                 <img src="assets/photos/industry-technology-480.webp"
                   srcset="assets/photos/industry-technology-480.webp 480w, assets/photos/industry-technology-800.webp 800w"
-                  sizes="(max-width: 768px) 92vw, 43vw"
+                  sizes="(width < 900px) 92vw, 43vw"
                   alt="" width="800" height="500" loading="lazy" decoding="async" />
                 <figcaption>Illustrative reporting workspace</figcaption>
               </figure>
@@ -1722,7 +1722,7 @@
               <figure class="editorial-photo industry-feature-photo">
                 <img src="assets/photos/industry-startup-480.webp"
                   srcset="assets/photos/industry-startup-480.webp 480w, assets/photos/industry-startup-800.webp 800w"
-                  sizes="(max-width: 768px) 92vw, 43vw"
+                  sizes="(width < 900px) 92vw, 43vw"
                   alt="" width="800" height="500" loading="lazy" decoding="async" />
                 <figcaption>Illustrative planning session</figcaption>
               </figure>
@@ -1738,7 +1738,7 @@
               <figure class="editorial-photo industry-feature-photo">
                 <img src="assets/photos/industry-small-business-480.webp"
                   srcset="assets/photos/industry-small-business-480.webp 480w, assets/photos/industry-small-business-800.webp 800w"
-                  sizes="(max-width: 768px) 92vw, 43vw"
+                  sizes="(width < 900px) 92vw, 43vw"
                   alt="" width="800" height="500" loading="lazy" decoding="async" />
                 <figcaption>Illustrative small-business workspace</figcaption>
               </figure>
@@ -1761,7 +1761,7 @@
         <figure class="editorial-photo advisory-callout-photo">
           <img src="assets/photos/advisory-discussion-480.webp"
             srcset="assets/photos/advisory-discussion-480.webp 480w, assets/photos/advisory-discussion-800.webp 800w"
-            sizes="(max-width: 767px) 92vw, 44vw" alt="Two professionals discussing documents in a bright office" width="800"
+            sizes="(width < 900px) 92vw, 44vw" alt="Two professionals discussing documents in a bright office" width="800"
             height="500" loading="lazy" decoding="async" />
           <figcaption>Illustrative advisory photo</figcaption>
         </figure>
@@ -1864,11 +1864,11 @@
           <h2 class="section-title" id="workflow-title">Our Engagement Process</h2>
           <p class="engagement-lead">From the first conversation to delivery, here’s what happens at each step.</p>
           <nav class="engagement-jump" aria-label="Jump to an engagement step">
-            <a href="#engagement-consultation" aria-label="Step 1: Consultation">01</a>
-            <a href="#engagement-assessment" aria-label="Step 2: Assessment">02</a>
-            <a href="#engagement-proposal" aria-label="Step 3: Proposal">03</a>
-            <a href="#engagement-onboarding" aria-label="Step 4: Onboarding">04</a>
-            <a href="#engagement-delivery" aria-label="Step 5: Delivery">05</a>
+            <a href="#engagement-consultation" aria-label="01: Consultation">01</a>
+            <a href="#engagement-assessment" aria-label="02: Assessment">02</a>
+            <a href="#engagement-proposal" aria-label="03: Proposal">03</a>
+            <a href="#engagement-onboarding" aria-label="04: Onboarding">04</a>
+            <a href="#engagement-delivery" aria-label="05: Delivery">05</a>
           </nav>
           <figure class="engagement-photo">
             <img src="assets/photos/engagement-review-480.webp"
@@ -1893,7 +1893,7 @@
                   tax filings.</p>
                 <img class="engagement-step-photo" src="assets/photos/engagement-review-480.webp"
                   srcset="assets/photos/engagement-review-480.webp 480w, assets/photos/engagement-review-880.webp 880w"
-                  sizes="(max-width: 768px) calc(100vw - 32px), 440px"
+                  sizes="(width < 900px) calc(100vw - 32px), 440px"
                   alt="People reviewing charts together around a desk" width="880" height="495" loading="lazy"
                   decoding="async" />
               </div>
@@ -1909,7 +1909,7 @@
                   needs attention.</p>
                 <img class="engagement-step-photo" src="assets/photos/engagement-assessment-480.webp"
                   srcset="assets/photos/engagement-assessment-480.webp 480w, assets/photos/engagement-assessment-880.webp 880w"
-                  sizes="(max-width: 768px) calc(100vw - 32px), 440px"
+                  sizes="(width < 900px) calc(100vw - 32px), 440px"
                   alt="Calculator, charts and accounting records on a desk" width="880" height="495" loading="lazy"
                   decoding="async" />
               </div>
@@ -1925,7 +1925,7 @@
                   receive and when.</p>
                 <img class="engagement-step-photo" src="assets/photos/workflow-proposal-480.webp"
                   srcset="assets/photos/workflow-proposal-480.webp 480w, assets/photos/workflow-proposal-800.webp 800w"
-                  sizes="(max-width: 768px) calc(100vw - 32px), 440px" alt="A person writing notes on a document"
+                  sizes="(width < 900px) calc(100vw - 32px), 440px" alt="A person writing notes on a document"
                   width="800" height="500" loading="lazy" decoding="async" />
               </div>
             </li>
@@ -1940,7 +1940,7 @@
                   begins.</p>
                 <img class="engagement-step-photo" src="assets/photos/workflow-setup-480.webp"
                   srcset="assets/photos/workflow-setup-480.webp 480w, assets/photos/workflow-setup-800.webp 800w"
-                  sizes="(max-width: 768px) calc(100vw - 32px), 440px"
+                  sizes="(width < 900px) calc(100vw - 32px), 440px"
                   alt="Hands working on a laptop" width="800" height="500" loading="lazy"
                   decoding="async" />
               </div>
@@ -1956,7 +1956,7 @@
                   the schedule in your proposal.</p>
                 <img class="engagement-step-photo" src="assets/photos/engagement-delivery-480.webp"
                   srcset="assets/photos/engagement-delivery-480.webp 480w, assets/photos/engagement-delivery-880.webp 880w"
-                  sizes="(max-width: 768px) calc(100vw - 32px), 440px"
+                  sizes="(width < 900px) calc(100vw - 32px), 440px"
                   alt="A financial report shown on a tablet beside printed charts" width="880" height="495"
                   loading="lazy" decoding="async" />
               </div>
@@ -1992,7 +1992,7 @@
         <figure class="editorial-photo report-photo">
           <img src="assets/photos/reporting-pack-480.webp"
             srcset="assets/photos/reporting-pack-480.webp 480w, assets/photos/reporting-pack-800.webp 800w"
-            sizes="(max-width: 768px) 92vw, (max-width: 1024px) 46vw, 560px"
+            sizes="(width < 900px) 92vw, (max-width: 1024px) 46vw, 560px"
             alt="Printed financial charts with a notebook and laptop" width="800" height="500" loading="lazy" decoding="async" />
         </figure>
         <details class="report-details adaptive-details" open>
@@ -2045,7 +2045,7 @@
                     <use href="#i-lock" />
                   </svg></div>
                 <div class="diff-body">
-                  <h4 class="diff-title">Partner sign-off</h4>
+                  <h3 class="diff-title">Partner sign-off</h3>
                   <p class="diff-desc">Senior CA review before delivery.</p>
                 </div>
               </div>
@@ -2055,7 +2055,7 @@
                     <use href="#i-calc" />
                   </svg></div>
                 <div class="diff-body">
-                  <h4 class="diff-title">Dedicated team</h4>
+                  <h3 class="diff-title">Dedicated team</h3>
                   <p class="diff-desc">Same team, aligned to your calendar.</p>
                 </div>
               </div>
@@ -2065,7 +2065,7 @@
                     <use href="#i-clock" />
                   </svg></div>
                 <div class="diff-body">
-                  <h4 class="diff-title">Clear visibility</h4>
+                  <h3 class="diff-title">Clear visibility</h3>
                   <p class="diff-desc">Workpapers and open issues you can see.</p>
                 </div>
               </div>
@@ -2075,7 +2075,7 @@
                     <use href="#i-briefcase" />
                   </svg></div>
                 <div class="diff-body">
-                  <h4 class="diff-title">Documented process</h4>
+                  <h3 class="diff-title">Documented process</h3>
                   <p class="diff-desc">Agreed deadlines and audit schedules.</p>
                 </div>
               </div>
@@ -2085,7 +2085,7 @@
                     <use href="#i-trending" />
                   </svg></div>
                 <div class="diff-body">
-                  <h4 class="diff-title">Room to grow</h4>
+                  <h3 class="diff-title">Room to grow</h3>
                   <p class="diff-desc">More capacity as your workload grows.</p>
                 </div>
               </div>
@@ -2098,7 +2098,7 @@
               <div class="why-photo-frame">
                 <img src="assets/photos/partner-review-480.webp"
                   srcset="assets/photos/partner-review-480.webp 480w, assets/photos/partner-review-800.webp 800w"
-                  sizes="(max-width: 768px) 92vw, 640px" alt="Colleagues reviewing reports at a table with a laptop" width="800"
+                  sizes="(width < 900px) 92vw, 640px" alt="Colleagues reviewing reports at a table with a laptop" width="800"
                   height="500" loading="lazy" decoding="async" />
               </div>
               <div class="why-img-badge">
@@ -2427,7 +2427,7 @@
             <figure class="contact-illustration">
               <img src="assets/photos/consultation-room-480.webp"
                 srcset="assets/photos/consultation-room-480.webp 480w, assets/photos/consultation-room-800.webp 800w"
-                sizes="(max-width: 768px) calc(100vw - 32px), (max-width: 1360px) 38vw, 510px" alt="" width="800"
+                sizes="(width < 900px) calc(100vw - 32px), (max-width: 1360px) 38vw, 510px" alt="" width="800"
                 height="500" loading="lazy" decoding="async" />
               <figcaption>Illustrative photography</figcaption>
             </figure>
@@ -2640,6 +2640,7 @@
 
       <div class="footer-bottom">
         <span>&copy; <span id="footer-year">2026</span> MGCASA Advisory LLP</span>
+        <button type="button" class="footer-motion-toggle" id="motion-toggle" aria-pressed="false" hidden>Pause animations</button>
         <a href="#home" class="footer-top-link">Back to top <svg class="icon icon-xs" aria-hidden="true">
             <use href="#i-arrow-up" />
           </svg></a>
