@@ -712,35 +712,6 @@ document.addEventListener('DOMContentLoaded', () => {
     link.addEventListener('click', () => routeDesk(link.dataset.desk, link.dataset.service));
   });
 
-  // 2-question interactive selector
-  const selectorState = { region: 'intl', need: 'books' };
-  const selectorLabel = document.getElementById('selector-desk-label');
-  const selectorRouteBtn = document.getElementById('selector-route-btn');
-  const resolveRecommendation = () => {
-    const isIndia = selectorState.region === 'india' || (selectorState.region === 'both' && (selectorState.need === 'tax' || selectorState.need === 'audit'));
-    const desk = isIndia ? 'Indian Accounting & Tax Compliance' : 'International Outsourced Accounting';
-    const serviceMap = {
-      books: 'Bookkeeping & Reconciliation',
-      tax: isIndia ? 'GST Advisory & Compliance' : 'Direct Tax & Income Tax',
-      audit: selectorState.need === 'audit' && isIndia ? 'Audit & Assurance Support' : 'Corporate / LLP Secretarial',
-      cfo: 'Virtual CFO / MIS Reporting'
-    };
-    const service = serviceMap[selectorState.need] || 'Bookkeeping & Reconciliation';
-    if (selectorLabel) selectorLabel.textContent = `${desk} — ${service}`;
-    if (selectorRouteBtn) {
-      selectorRouteBtn.dataset.desk = desk;
-      selectorRouteBtn.dataset.service = service;
-    }
-  };
-  document.querySelectorAll('.selector-pill').forEach(pill => {
-    pill.addEventListener('click', () => {
-      const q = pill.dataset.q;
-      selectorState[q] = pill.dataset.val;
-      document.querySelectorAll(`.selector-pill[data-q="${q}"]`).forEach(b => b.classList.toggle('active', b === pill));
-      resolveRecommendation();
-    });
-  });
-
   /* ------------------------------------------------------------------------
      8. Mobile Pillar Segmented Switcher
      ------------------------------------------------------------------------ */
