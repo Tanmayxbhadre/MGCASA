@@ -4911,3 +4911,28 @@ html[data-motion-paused], html[data-motion-paused] *, html[data-motion-paused] *
   #about .gallery-media { aspect-ratio: 16 / 10; }
   #about .gallery-caption { padding: 24px 10px 9px; }
 }
+
+/* Lead with the two clearest proof points; put supporting details one tap away. */
+#why-us .why-proof { min-width: 0; }
+@media (width < 900px) {
+  #why-us .why-split-layout { grid-template-areas: "label" "title" "photo" "proof"; gap: 8px; }
+  #why-us .why-split-layout .kicker-badge { grid-area: label; justify-self: start; margin-bottom: 0; }
+  #why-us .why-split-layout h2 { grid-area: title; margin: 0 0 4px; }
+  #why-us .why-photo-side { grid-area: photo; }
+  #why-us .why-proof { grid-area: proof; }
+  #why-us .why-img-card { border-radius: 11px; box-shadow: none; }
+  #why-us .why-img-badge { display: none; }
+  #why-us .differentiators-grid { grid-template-columns: minmax(0, 1fr); }
+  #why-us .diff-card {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: start;
+    gap: 9px;
+    padding: 9px 0;
+  }
+  #why-us .diff-card:first-child { border-top: 0; }
+  #why-us .diff-icon { width: 32px; height: 32px; }
+  #why-us .diff-title { margin-block-end: 2px; }
+  #why-us .diff-desc { font-size: .83rem; }
+  #why-us .why-details > summary { min-height: 44px; color: var(--gold-text); font-weight: 700; }
+}
