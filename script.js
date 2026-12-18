@@ -33,6 +33,27 @@ document.addEventListener('DOMContentLoaded', () => {
   const yearEl = document.getElementById('footer-year');
   if (yearEl) yearEl.textContent = String(new Date().getFullYear());
 
+  // The decorative globe is several sections down; don't fetch or initialize it on entry.
+  const globeCanvas = document.getElementById('market-globe');
+  const globeSrc = globeCanvas?.dataset.script;
+  if (globeSrc) {
+    const loadGlobe = () => {
+      const globeScript = document.createElement('script');
+      globeScript.src = globeSrc;
+      document.head.append(globeScript);
+    };
+    if ('IntersectionObserver' in window) {
+      const globeLoader = new IntersectionObserver(([entry]) => {
+        if (!entry.isIntersecting) return;
+        globeLoader.disconnect();
+        loadGlobe();
+      }, { rootMargin: '240px 0px' });
+      globeLoader.observe(globeCanvas);
+    } else {
+      loadGlobe();
+    }
+  }
+
   const marquee = document.querySelector('.country-marquee');
   if (marquee) {
     const syncMarqueeMotion = () => marquee.toggleAttribute('data-marquee-ready', !motionPaused());
