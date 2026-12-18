@@ -1342,12 +1342,23 @@ document.addEventListener('DOMContentLoaded', () => {
       delete payload.honeypot;
       const signature = JSON.stringify(payload);
       if (lastAttempt?.signature !== signature) lastAttempt = { signature, id: crypto.randomUUID() };
+      if (lastAttempt.dispatched) {
+        formStatus.dataset.state = 'pending';
+        formStatus.textContent = 'We already sent these details to the enquiry service but couldn’t confirm receipt. Please call or use WhatsApp to follow up.';
+        return;
+      }
       const response = await fetch(form.action, {
         method: 'POST', headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ ...payload, id: lastAttempt.id }), signal: controller.signal,
         credentials: 'same-origin'
       });
       const result = await response.json();
+      if (response.status === 202 && result?.code === 'dispatched_unconfirmed') {
+        lastAttempt.dispatched = true;
+        formStatus.dataset.state = 'pending';
+        formStatus.textContent = 'We sent your details to the enquiry service but couldn’t confirm receipt. Please call or use WhatsApp if you need to follow up.';
+        return;
+      }
       if (!response.ok || result?.ok !== true || result.receipt !== lastAttempt.id) {
         const error = new Error('No receipt');
         error.status = response.status;

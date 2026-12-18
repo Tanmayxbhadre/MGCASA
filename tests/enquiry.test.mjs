@@ -94,3 +94,30 @@ test('receiver stores once, returns same receipt on retry, never emails on submi
   assert.equal(post().receipt,data.id);
   assert.equal(rows.length,2);
 });
+
+test('legacy forwarding is canonical-production only, preserves fields and never asserts receipt', async () => {
+  const data = makeData();
+  const production = { headers: { host:'mgcasa.vercel.app', origin:'https://mgcasa.vercel.app', 'content-type':'application/json' } };
+  let calls = 0;
+  const fetcher = async (url, options) => {
+    calls++;
+    assert(/^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(url));
+    const payload = JSON.parse(options.body);
+    assert.equal(payload.name, data.name);
+    assert.equal(payload.email, data.email);
+    assert.equal(payload.company, 'Not specified');
+    assert.equal(payload.id, undefined);
+    assert.equal(payload.token, undefined);
+    return new Response('legacy accepted request', { status:200 });
+  };
+  const onProd = createHandler({env:{VERCEL_ENV:'production'},fetcher});
+  const onPreview = createHandler({env:{VERCEL_ENV:'preview'},fetcher});
+  const incomplete = createHandler({env:{VERCEL_ENV:'production', ENQUIRY_APPS_SCRIPT_URL:endpoint},fetcher});
+  assert.equal((await run(onProd, data)).status,503);
+  assert.equal((await run(onPreview, data, production)).status,503);
+  assert.equal((await run(incomplete, data, production)).status,503);
+  const result = await run(onProd,data,production);
+  assert.equal(result.status,202);
+  assert.deepEqual(result.body,{ok:false,code:'dispatched_unconfirmed'});
+  assert.equal(calls,1);
+});

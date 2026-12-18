@@ -1,3 +1,5 @@
+// Existing public production receiver. Used only until the verified bridge is configured.
+const LEGACY_RECEIVER = 'https://script.google.com/macros/s/AKfycby55ehAuYaG1DJSUF7VqLh9lxKI-eQoYFoYf4K7Vkd3EuBLst6o5dvfxqyYluUv2ovz/exec';
 const LIMIT = 12 * 1024;
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
 const lengths = { name: 120, email: 254, phone: 40, company: 160, desk: 100, service: 100, message: 1600, website: 160 };
@@ -66,22 +68,31 @@ export function createHandler({ env = process.env, fetcher = fetch } = {}) {
 
     const endpoint = env.ENQUIRY_APPS_SCRIPT_URL || '';
     const token = env.ENQUIRY_BRIDGE_TOKEN || '';
-    if (!/^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(endpoint) || token.length < 32) {
-      return send(res, 503, { ok: false, code: 'unavailable' });
-    }
+    const bridgeConfigured = /^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(endpoint) && token.length >= 32;
+    // Never send a preview or an emulated request to the live legacy destination.
+    const onProduction = req.headers.host === 'mgcasa.vercel.app' && env.VERCEL_ENV === 'production';
+    // A partially configured bridge fails closed instead of silently routing leads elsewhere.
+    const useLegacy = !bridgeConfigured && !endpoint && !token && onProduction;
+    if (!bridgeConfigured && !useLegacy) return send(res, 503, { ok: false, code: 'unavailable' });
     try {
       const signal = AbortSignal.timeout(8500);
       const headers = { 'Content-Type': 'text/plain;charset=utf-8' };
-      let upstream = await fetcher(endpoint, {
-        method: 'POST', headers, body: JSON.stringify({ token, ...data }), redirect: 'manual', signal
+      const target = useLegacy ? LEGACY_RECEIVER : endpoint;
+      const payload = useLegacy ? {
+        name: data.name, company: data.company || 'Not specified', email: data.email,
+        phone: data.phone, desk: data.desk, service: data.service, message: data.message
+      } : { token, ...data };
+      let upstream = await fetcher(target, {
+        method: 'POST', headers, body: JSON.stringify(payload), redirect: 'manual', signal
       });
       if (upstream.status === 302 || upstream.status === 303) {
-        const location = new URL(upstream.headers.get('location') || '', endpoint);
+        const location = new URL(upstream.headers.get('location') || '', target);
         if (location.origin !== 'https://script.googleusercontent.com' || location.pathname !== '/macros/echo') {
           return send(res, 502, { ok: false, code: 'unconfirmed' });
         }
         upstream = await fetcher(location.href, { redirect: 'error', signal });
       }
+      if (useLegacy && upstream.ok) return send(res, 202, { ok: false, code: 'dispatched_unconfirmed' });
       if (!upstream.ok || !/application\/json/i.test(upstream.headers.get('content-type') || '')) {
         return send(res, 502, { ok: false, code: 'unconfirmed' });
       }
