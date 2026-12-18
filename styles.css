@@ -4783,3 +4783,14 @@ html[data-motion-paused], html[data-motion-paused] *, html[data-motion-paused] *
 @media (width < 900px) and (max-height: 500px) and (min-aspect-ratio: 4/3) {
   #home { grid-template-rows: minmax(260px, 1fr) auto; }
 }
+
+/* Balance the skyline and headline rather than pinning the copy to the bottom. */
+@media (width < 900px) and (max-aspect-ratio: 4/3) {
+  #home .hero-content {
+    align-items: center;
+    padding-block: clamp(34px, 9svh, 82px) clamp(20px, 4.5svh, 45px);
+  }
+  #home .hero-backdrop::after {
+    background: linear-gradient(180deg, transparent 18%, #1011143d 29%, #101114bf 48%, transparent 74%);
+  }
+}
