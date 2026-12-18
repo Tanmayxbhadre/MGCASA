@@ -47,7 +47,8 @@ async function open(browser, options) {
       traffic.push(payload);
       if(traffic.length===1) await route.fulfill({status:502,json:{ok:false,code:'unconfirmed'}});
       else if(traffic.length===2) await route.fulfill({status:200,json:{ok:true,receipt:'not-a-real-receipt'}});
-      else await route.fulfill({status:200,json:{ok:true,receipt:payload.id}});
+      else if(traffic.length===3) await route.fulfill({status:200,json:{ok:true,receipt:payload.id}});
+      else await route.fulfill({status:202,json:{ok:false,code:'dispatched_unconfirmed'}});
     });
     await page.goto(base+'#service-financial-planning');
     await page.locator('#service-financial-planning a').click();
@@ -83,6 +84,17 @@ async function open(browser, options) {
     assert.equal(await page.locator('#client-email').inputValue(),'');
     assert.equal(await page.evaluate(()=>sessionStorage.getItem('mgcasa_form_draft')),null);
     assert.equal(traffic.length,3);
+    for (const [field,value] of Object.entries({name:'Preview Test',email:'visitor@example.invalid',phone:'+91 99999 99999'})) {
+      await page.locator('#client-'+field).fill(value);
+    }
+    await next.click();
+    await page.locator('#client-message').fill('Mock legacy receiver response.');
+    await submit.click();
+    await status.filter({hasText:'couldn’t confirm receipt'}).waitFor();
+    assert.equal(await page.locator('#client-message').inputValue(),'Mock legacy receiver response.');
+    await submit.click();
+    await status.filter({hasText:'already sent these details'}).waitFor();
+    assert.equal(traffic.length,4);
     await page.close();
     console.log('No-script fallback, correct advisory selection, failure/retry/receipt, and no draft persistence passed.');
   } finally {
