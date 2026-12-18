@@ -2,9 +2,12 @@
   "name": "mgcasa-advisory-website",
   "version": "1.0.0",
   "private": true,
-  "engines": { "node": "24.x" },
+  "engines": {
+    "node": "24.x"
+  },
   "scripts": {
     "build": "node scripts/build-site.mjs",
-    "check": "node --check script.js && node --check globe.js && npm run build && python3 scripts/check-site.py && node scripts/check-api.mjs"
+    "check": "node --check script.js && node --check globe.js && npm run build && python3 scripts/check-site.py && node scripts/check-api.mjs && python3 tests/content_routes.py",
+    "preview": "npm run build && node scripts/preview.mjs"
   }
 }

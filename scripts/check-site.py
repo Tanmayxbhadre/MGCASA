@@ -2,7 +2,7 @@
 from collections import Counter
 from html.parser import HTMLParser
 from pathlib import Path
-from urllib.parse import unquote, urlsplit
+from urllib.parse import unquote, urlsplit, urljoin
 import json
 import re
 import sys
@@ -13,7 +13,7 @@ DIST = ROOT / 'dist'
 CANONICAL_HOST = 'mgcasa.vercel.app'
 PAGES = ('index.html', '404.html')
 PUBLIC_ROOT = {
-    'assets', 'index.html', '404.html', 'styles.css', 'script.js', 'globe.js',
+    'assets', 'static', 'index.html', '404.html', 'styles.css', 'script.js', 'globe.js',
     'favicon.ico', 'site.webmanifest', 'robots.txt', 'sitemap.xml',
 }
 errors = []
@@ -53,7 +53,7 @@ def check(ref, source, pages):
         url.scheme in {'', 'http', 'https'} and url.hostname == CANONICAL_HOST
     ):
         return  # No external requests in CI.
-    path = unquote(url.path).lstrip('/') if url.path else source
+    path = unquote(urlsplit(urljoin('/' + source, ref)).path).lstrip('/') if url.path else source
     target = path or 'index.html'
     actual = (DIST / target).resolve()
     if not actual.is_relative_to(DIST.resolve()) or not actual.is_file():
@@ -70,8 +70,9 @@ for name, page in pages.items():
     for ref in page.references:
         check(ref, name, pages)
 
-for url in re.findall(r"""url\(\s*["']?([^)"'\s]+)["']?\s*\)""", (DIST / 'styles.css').read_text(encoding='utf-8')):
-    check(url, 'styles.css', pages)
+for styles in [DIST / 'styles.css', *(DIST / 'static').glob('*.css')]:
+    for url in re.findall(r"""url\(\s*["']?([^)"'\s]+)["']?\s*\)""", styles.read_text(encoding='utf-8')):
+        check(url, styles.relative_to(DIST).as_posix(), pages)
 manifest = json.loads((DIST / 'site.webmanifest').read_text(encoding='utf-8'))
 check(manifest['start_url'], 'site.webmanifest', pages)
 for icon in manifest['icons']:

@@ -663,9 +663,16 @@ document.addEventListener('DOMContentLoaded', () => {
       });
       syncEngagementPhoto(index);
     };
+    let workflowNearViewport = !('IntersectionObserver' in window);
     const queueEngagement = () => {
-      if (!compactEngagement.matches && !frame) frame = requestAnimationFrame(updateEngagement);
+      if (workflowNearViewport && !compactEngagement.matches && !frame) frame = requestAnimationFrame(updateEngagement);
     };
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(([entry]) => {
+        workflowNearViewport = entry.isIntersecting;
+        if (workflowNearViewport) queueEngagement();
+      }, { rootMargin: '120px 0px' }).observe(engagementSteps[0].parentElement);
+    }
     window.addEventListener('scroll', queueEngagement, { passive: true });
     window.addEventListener('resize', queueEngagement, { passive: true });
     window.addEventListener('hashchange', queueEngagement);
@@ -1135,7 +1142,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const enquiryValidators = {
     name: v => (v.length >= 2 ? '' : 'Enter your full name.'),
     email: v => (/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v) ? '' : 'Enter a valid email address.'),
-    phone: v => (v.replace(/\D/g, '').length >= 7 ? '' : 'Enter a valid phone or WhatsApp number.'),
+    phone: v => (/^[+\d(\).\-\s]{7,40}$/.test(v) && /^\d{7,15}$/.test(v.replace(/\D/g, '')) ? '' : 'Enter a valid phone or WhatsApp number.'),
     message: v => (v.length >= 8 ? '' : 'Add a brief description of your needs.')
   };
 
@@ -1184,6 +1191,7 @@ document.addEventListener('DOMContentLoaded', () => {
     submitBtn.classList.remove('is-sent');
     submitBtn.classList.add('is-sending');
     if (submitLabel) submitLabel.textContent = 'Sending enquiry…';
+    formStatus.dataset.state = '';
     formStatus.textContent = '';
     const controller = new AbortController();
     const timeoutId = setTimeout(() => controller.abort(), 12000);

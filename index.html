@@ -50,7 +50,6 @@
   </script>
 
   <link rel="preload" href="assets/fonts/playfair-display.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="preload" href="assets/fonts/playfair-display-italic.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="assets/fonts/plus-jakarta-sans.woff2" as="font" type="font/woff2" crossorigin />
 
   <!-- Critical Above-the-Fold Skeleton Styles -->
@@ -112,7 +111,7 @@
   </style>
 
   <!-- Main stylesheet -->
-  <link rel="stylesheet" href="styles.css?v=20261217-36" />
+  <link rel="stylesheet" href="styles.css?v=20261218-1" />
 
   <!-- Structured Data: AccountingService & FAQPage -->
   <script type="application/ld+json">
@@ -2323,11 +2322,9 @@
           <div class="consultation-form-card" id="consultation" tabindex="-1" aria-labelledby="consultation-title">
             <div class="kicker-badge">Enquiry form</div>
             <h3 class="form-title" id="consultation-title">Request a Consultation</h3>
-            <p class="form-subtitle"><span class="desktop-reading-copy">Share your contact details and tell us what you need. </span>Fields marked * are required.</p>
-
             <p id="enquiry-fallback" class="form-subtitle">If the online form isn’t available, <a href="mailto:CA.ankush@mgcasaadvisory.com">email CA Ankush</a> or use one of the direct contact options above.</p>
             <form id="consultation-form" action="/api/enquiry" method="post" novalidate hidden>
-              <p class="form-subtitle">We use your details to respond to your enquiry and store them in a restricted Google spreadsheet. WhatsApp is optional and does not receive this form’s contents.</p>
+              <p class="form-subtitle">Fields marked * are required. We use your details to respond and store them in a restricted Google spreadsheet. Using WhatsApp does not share your form contents.</p>
               <!-- Honeypot Spam Filter -->
               <div class="hp-field" aria-hidden="true">
                 <label for="client-website">Company Website</label>
@@ -2566,8 +2563,8 @@
     </svg>
   </button>
 
-  <script src="script.js?v=20261217-29" defer></script>
-  <script src="globe.js?v=20261217-8" defer></script>
+  <script src="script.js?v=20261218-1" defer></script>
+  <script src="globe.js?v=20261218-1" defer></script>
 </body>
 
 </html>

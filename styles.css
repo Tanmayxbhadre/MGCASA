@@ -4256,7 +4256,16 @@ html:not([data-nav-ready]) .basic-navigation { display: block; }
 #enquiry-fallback a { text-decoration: underline; text-underline-offset: 3px; }
 .enquiry-draft-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 12px; }
 .enquiry-draft-bar .form-note { margin: 0; }
-.enquiry-draft-bar button { min-height: 44px; }
+.enquiry-draft-bar button {
+  min-height: 44px;
+  padding: 3px 0;
+  border: 0;
+  background: transparent;
+  color: var(--text-title);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
 @media (min-width: 1220px) {
   .nav-links > li.nav-featured-link { display: flex; }
   .nav-links .nav-featured-in-more { display: none; }

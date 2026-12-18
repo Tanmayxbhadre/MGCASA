@@ -1,4 +1,5 @@
-import { copyFile, lstat, mkdir, readdir, rm } from 'node:fs/promises';
+import { createHash } from 'node:crypto';
+import { copyFile, lstat, mkdir, readFile, readdir, rm, writeFile } from 'node:fs/promises';
 import { dirname, extname, join, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -21,7 +22,7 @@ async function copy(from) {
 
 async function copyAssets(dir) {
   for (const entry of await readdir(dir, { withFileTypes: true })) {
-    if (entry.name.startsWith('.')) continue;
+    if (entry.name.startsWith('.') || entry.name === 'testimonials') continue;
     const path = join(dir, entry.name);
     if (entry.isSymbolicLink()) throw new Error(`Symlink in assets: ${relative(root, path)}`);
     if (entry.isDirectory()) {
@@ -38,4 +39,30 @@ for (const file of files) await copy(join(root, file));
 const assets = join(root, 'assets');
 if (!(await lstat(assets)).isDirectory()) throw new Error('assets must be a real directory');
 await copyAssets(assets);
+// Immutable names change whenever bytes change. Keep the root references in
+// source for file previews, but generated HTML only uses fingerprinted resources.
+const hash = bytes => createHash('sha256').update(bytes).digest('hex').slice(0, 12);
+await mkdir(join(out, 'static'));
+let html = await readFile(join(out, 'index.html'), 'utf8');
+const fontNames = await readdir(join(out, 'assets/fonts'));
+const fontRewrites = new Map();
+for (const name of fontNames.filter(name => name.endsWith('.woff2'))) {
+  const bytes = await readFile(join(out, 'assets/fonts', name));
+  const dest = 'static/' + name.replace('.woff2', '.' + hash(bytes) + '.woff2');
+  await writeFile(join(out, dest), bytes);
+  fontRewrites.set('assets/fonts/' + name, dest);
+}
+for (const [original, dest] of fontRewrites) html = html.replaceAll(original, dest);
+for (const unit of ['styles.css', 'script.js', 'globe.js']) {
+  let content = await readFile(join(out, unit), 'utf8');
+  if (unit === 'styles.css') {
+    // Generated CSS is under static/; other relative asset references go up one level.
+    for (const [original, dest] of fontRewrites) content = content.replaceAll(original, dest.slice(7));
+    content = content.replace(/url\(\s*(["']?)assets\//g, 'url($1../assets/');
+  }
+  const dest = 'static/' + unit.replace(/\.(css|js)$/, '.' + hash(content) + '.$1');
+  await writeFile(join(out, dest), content);
+  html = html.replace(new RegExp('="' + unit.replace('.', '\\.') + '(?:\\?[^"]*)?"', 'g'), '="' + dest + '"');
+}
+await writeFile(join(out, 'index.html'), html);
 console.log('Staged public site in dist/. Vercel Functions are discovered separately under api/.');
