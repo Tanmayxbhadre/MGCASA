@@ -216,7 +216,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (backdrop) backdrop.hidden = true;
     document.body.classList.remove('menu-open');
     menuBtn.setAttribute('aria-expanded', 'false');
-    menuBtn.setAttribute('aria-label', 'Open mobile navigation');
+    menuBtn.setAttribute('aria-label', 'Menu: open navigation');
     setDrawerBackground(false);
     updateMobileBarVisibility();
     if (restoreFocus && returnFocus) returnFocus.focus({ preventScroll: true });
@@ -232,7 +232,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (backdrop) backdrop.hidden = false;
     document.body.classList.add('menu-open');
     menuBtn.setAttribute('aria-expanded', 'true');
-    menuBtn.setAttribute('aria-label', 'Close mobile navigation');
+    menuBtn.setAttribute('aria-label', 'Menu: close navigation');
     closeNavBtn?.focus({ preventScroll: true });
     nav.scrollTop = 0;
     setDrawerBackground(true);
@@ -254,7 +254,7 @@ document.addEventListener('DOMContentLoaded', () => {
       if (backdrop) backdrop.hidden = true;
       document.body.classList.remove('menu-open');
       menuBtn?.setAttribute('aria-expanded', 'false');
-      menuBtn?.setAttribute('aria-label', 'Open mobile navigation');
+      menuBtn?.setAttribute('aria-label', 'Menu: open navigation');
       setDrawerBackground(false);
       returnFocus = null;
       if (typeof window.requestAnimationFrame === 'function') requestAnimationFrame(updateMobileBarVisibility);
