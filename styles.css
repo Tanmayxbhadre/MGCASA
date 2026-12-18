@@ -4682,35 +4682,49 @@ html[data-motion-paused], html[data-motion-paused] *, html[data-motion-paused] *
 @media (width < 900px) {
   .mobile-task-start {
     display: block;
-    padding-block: clamp(28px, 7vw, 45px);
+    padding-block: clamp(24px, 6.5vw, 40px);
     background: var(--bg-elevated);
   }
   .mobile-task-start h2 {
     color: var(--text-title);
-    font-size: clamp(1.6rem, 6.3vw, 2.3rem);
-    line-height: 1.12;
-    margin-bottom: 14px;
+    font-size: clamp(1.7rem, 6.4vw, 2.3rem);
+    line-height: 1.08;
+    letter-spacing: -.035em;
+    text-wrap: balance;
+    margin-bottom: 13px;
   }
+  .mobile-task-start ul { margin: 0; padding: 0; list-style: none; }
   .mobile-task-start li { border-top: 1px solid var(--border-subtle); }
   .mobile-task-start li:last-child { border-bottom: 1px solid var(--border-subtle); }
   .mobile-task-start li a {
-    display: grid; grid-template-columns: auto minmax(0, 1fr) auto;
-    align-items: center; gap: 10px;
-    min-height: 62px; padding: 7px 0;
+    display: grid;
+    grid-template-columns: 34px minmax(0, 1fr) 18px;
+    align-items: center;
+    gap: 10px;
+    min-height: 60px;
+    padding: 7px 2px;
     color: var(--text-title);
   }
   .mobile-task-start a:any-link { text-decoration: none; }
-  .mobile-task-start li a:active { background: var(--gold-soft); }
-  .mobile-task-start strong, .mobile-task-start small { display: block; line-height: 1.35; }
-  .mobile-task-start small { color: var(--text-muted); font-size: .8rem; margin-top: 2px; }
-  .task-route-icon {
-    display: grid; place-items: center; border-radius: 8px;
-    width: 36px; height: 36px; color: var(--gold-text); background: var(--gold-soft);
+  .mobile-task-start a:focus-visible { outline-offset: -2px; }
+  .mobile-task-start li a:is(:focus-visible, :active) { background: var(--gold-soft); }
+  .mobile-task-start li strong, .mobile-task-start li small { display: block; line-height: 1.25; }
+  .mobile-task-start li strong { font-size: clamp(.93rem, 3.85vw, 1.06rem); }
+  .mobile-task-start li small { color: var(--text-muted); font-size: .8rem; margin-top: 3px; }
+  .mobile-task-start .task-route-icon {
+    display: grid; place-items: center; border-radius: 50%;
+    width: 34px; height: 34px; color: var(--gold-text); background: var(--gold-soft);
   }
-  .task-route-icon .icon, .task-route-arrow { width: 16px; height: 16px; color: var(--gold-text); }
-  .task-unsure { display: inline-flex; align-items: center; flex-wrap: wrap; gap: 3px 7px; min-height: 44px; margin-top: 5px; font-size: .88rem; color: var(--text-title); }
-  .task-unsure strong { color: var(--gold-text); }
-  .task-unsure .icon { width: 14px; height: 14px; color: var(--gold-text); }
+  .mobile-task-start .task-route-icon .icon, .mobile-task-start .task-route-arrow {
+    width: 16px; height: 16px; color: var(--gold-text);
+  }
+  .mobile-task-start .task-route-arrow { justify-self: end; }
+  .mobile-task-start .task-unsure {
+    display: inline-flex; align-items: center; flex-wrap: wrap; gap: 3px 7px;
+    min-height: 44px; margin-top: 5px; font-size: .86rem; color: var(--text-muted);
+  }
+  .mobile-task-start .task-unsure strong { color: var(--gold-text); }
+  .mobile-task-start .task-unsure .icon { width: 14px; height: 14px; color: var(--gold-text); }
   .contact-background { border: 0; margin: 1px 0 0; }
   .contact-background > summary { width: fit-content; font-size: .87rem; }
   .contact-background p { margin-top: 3px; }
