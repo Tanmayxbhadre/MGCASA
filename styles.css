@@ -4717,3 +4717,34 @@ html[data-motion-paused], html[data-motion-paused] *, html[data-motion-paused] *
   #enquiry-next { min-height: 48px; display: flex; gap: 8px; justify-content: center; }
   #enquiry-next .icon { width: 17px; height: 17px; }
 }
+
+/* Make the markets strip legible at a glance without speeding up the loop. */
+#home .country-marquee { --marquee-gap: clamp(16px, 2.25vw, 38px); }
+#home .marquee-label { font-size: .79rem; letter-spacing: .09em; }
+#home .marquee-label .icon { width: 19px; height: 19px; flex-shrink: 0; }
+#home .country-item {
+  gap: 8px;
+  min-height: 41px;
+  padding: 6px 11px;
+  border: 1px solid var(--border-subtle);
+  border-radius: 7px;
+  background: var(--bg-elevated);
+}
+#home .country-flag { width: 26px; height: 19px; }
+#home .country-name { font-size: .93rem; font-weight: 680; }
+@media (width < 900px) {
+  #home > .country-marquee {
+    padding-block: 11px 12px;
+    background: linear-gradient(180deg, #211e1b, #181819);
+  }
+  #home .marquee-label { padding: 0 12px 9px; justify-content: center; }
+  #home .country-item { border-color: #e4c28a45; background: #f0cf8e0e; }
+  #home .marquee-viewport { --marquee-fade: 9px; }
+  #home .marquee-group { row-gap: 7px; }
+  #home .marquee-track { padding-block: 0; }
+}
+@media (width < 900px) and (max-height: 460px) {
+  #home > .country-marquee { padding-block: 8px 9px; }
+  #home .marquee-label { padding-bottom: 6px; }
+  #home .country-item { min-height: 36px; }
+}

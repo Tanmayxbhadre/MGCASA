@@ -62,7 +62,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const marketGroup = marquee.querySelector('.marquee-group');
     if (marketGroup && 'ResizeObserver' in window) {
       new ResizeObserver(([entry]) => {
-        const rate = mobileDockMQ.matches ? 36 : 48;
+        const rate = mobileDockMQ.matches ? 28 : 42;
         const width = entry.borderBoxSize?.[0]?.inlineSize ?? marketGroup.offsetWidth;
         if (width > 0) marquee.style.setProperty('--marquee-speed', `${width / rate}s`);
       }).observe(marketGroup, { box: 'border-box' });
