@@ -789,7 +789,18 @@ document.addEventListener('DOMContentLoaded', () => {
   syncDetailLayout();
   mobileDockMQ.addEventListener('change', syncDetailLayout);
 
-  document.querySelector('.pillars-section')?.setAttribute('data-desk-ready', '');
+  const practiceDesks = document.querySelector('.pillars-section');
+  practiceDesks?.setAttribute('data-desk-ready', '');
+  const deskSwitcher = practiceDesks?.querySelector('.pillar-toggle-wrap');
+  if (deskSwitcher) {
+    const measureDeskSwitcher = () => {
+      const height = deskSwitcher.offsetHeight;
+      const gap = parseFloat(getComputedStyle(deskSwitcher).marginBlockEnd) || 0;
+      practiceDesks.style.setProperty('--desk-switcher-clearance', `${height ? height + gap : 0}px`);
+    };
+    measureDeskSwitcher();
+    if ('ResizeObserver' in window) new ResizeObserver(measureDeskSwitcher).observe(deskSwitcher, { box: 'border-box' });
+  }
   document.querySelectorAll('.pillar-toggle-btn').forEach(button => {
     button.addEventListener('click', () => {
       document.querySelectorAll('.pillar-toggle-btn').forEach(b => {
