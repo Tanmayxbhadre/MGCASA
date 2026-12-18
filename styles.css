@@ -4305,3 +4305,50 @@ html[data-motion-paused], html[data-motion-paused] *, html[data-motion-paused] *
   text-wrap: balance;
   overflow-wrap: anywhere;
 }
+
+/* Compact, touch-first directory, engagement steps and FAQs. */
+.engagement-mobile-guide { display: none; }
+@media (width < 900px) {
+  .workflow-section .engagement-mobile-guide {
+    display: block; color: var(--text-muted); margin: 7px 0 10px; line-height: 1.5;
+  }
+  .engagement-compact .engagement-jump {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 6px; max-width: 440px;
+  }
+  .engagement-compact .engagement-jump a {
+    min-width: 0; min-height: 44px; width: 100%; border-radius: 7px;
+    text-decoration: none; font-variant-numeric: tabular-nums;
+  }
+  .engagement-compact .engagement-copy {
+    display: grid; grid-template-columns: minmax(0, 1fr); align-items: start;
+    gap: 4px; overflow: hidden; border: 1px solid var(--border-subtle);
+    border-radius: 13px; background: var(--bg-elevated); padding: 0 0 12px;
+  }
+  .engagement-compact .engagement-copy .engagement-number {
+    display: block; align-self: start; margin: 3px 14px 0;
+    color: var(--gold-text); font-size: .74rem; font-weight: 750; letter-spacing: .08em;
+  }
+  .engagement-compact .engagement-copy :is(h3, .engagement-description) { margin-inline: 14px; }
+  .engagement-compact .engagement-description { min-height: 0; line-height: 1.5; }
+  .engagement-compact .engagement-step-photo { border-radius: 0; aspect-ratio: 2.15; }
+  .engagement-compact .engagement-cta { display: inline-flex; align-items: center; min-height: 44px; }
+  .engagement-mobile-pager:not([hidden]) { margin-top: 9px; }
+
+  .platform-directory-results { margin-block: 10px; border-top: 1px solid var(--border-subtle); }
+  .platform-directory-tile { border-bottom: 1px solid var(--border-subtle); }
+  .platform-directory-tile--wordmark .platform-directory-mark { padding-inline: 5px; }
+  .platform-directory-tile--wordmark .platform-directory-mark--padded { padding-inline: 10px; }
+  .platform-directory .service-link { display: inline-flex; min-height: 44px; align-items: center; }
+  .faq-section .faq-header { min-height: 58px; }
+  .faq-section .faq-contact { margin-top: 12px; }
+  .faq-section .faq-contact a { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; }
+}
+@media (360px <= width < 700px) {
+  .platform-directory-results { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (width < 360px) {
+  .platform-directory-results { gap: 0 8px; }
+  .platform-directory-tile { min-height: 53px; padding-block: 5px; }
+}
