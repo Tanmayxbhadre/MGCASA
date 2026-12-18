@@ -54,7 +54,9 @@ async function verifyMobile(browser, width, height) {
     const result = await page.goto(here(), { waitUntil: 'domcontentloaded' });
     assert.equal(result.status(), 200);
     const baselineContact = page.locator('#consultation');
-    assert.equal(await baselineContact.evaluate(node => node.open), false, 'Phone enquiry must be collapsed until chosen');
+    assert.equal(await baselineContact.locator('#client-name').isVisible(), true, 'First step should be immediately visible');
+    assert.equal(await baselineContact.locator('#client-message').isVisible(), false, 'Second step stays hidden until Next');
+    assert.equal(await baselineContact.getByText('Use the enquiry form',{exact:true}).count(), 0);
     assert.equal(await page.locator('.contact-background').evaluate(node => node.open), false, 'Founder detail should not crowd direct contact');
     for (const id of ['services-international','services-india','services-advisory']) {
       await page.locator('.mobile-task-start a[href="#' + id + '"]').tap();

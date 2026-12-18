@@ -4699,11 +4699,6 @@ html[data-motion-paused], html[data-motion-paused] *, html[data-motion-paused] *
   .contact-background { border: 0; margin: 1px 0 0; }
   .contact-background > summary { width: fit-content; font-size: .87rem; }
   .contact-background p { margin-top: 3px; }
-  .contact-enquiry > summary { color: var(--text-title); font-weight: 750; }
-  .contact-enquiry > summary .icon { width: 18px; height: 18px; color: var(--gold-text); }
-  .contact-enquiry > summary::after { margin-left: auto; }
-  .contact-enquiry .form-title { margin-top: 8px; }
-  .contact-enquiry:not([open]) { padding-block: 4px !important; }
 }
 
 .enquiry-progress {
