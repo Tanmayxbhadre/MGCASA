@@ -4605,33 +4605,35 @@ html[data-motion-paused], html[data-motion-paused] *, html[data-motion-paused] *
 
   #who-we-serve {
     background:
-       radial-gradient(ellipse at top right, var(--gold-soft), transparent 62%),
+       radial-gradient(ellipse at top right, var(--gold-soft), transparent 65%),
        var(--bg-elevated);
   }
   #who-we-serve .audience-inner {
-    gap: 15px;
-    padding-block: clamp(27px, 7vw, 48px);
+    gap: 12px;
+    padding-block: clamp(24px, 6vw, 44px);
   }
   #who-we-serve .audience-intro h2 {
     font-size: clamp(1.85rem, 6vw, 2.7rem);
     letter-spacing: -.045em;
   }
-  #who-we-serve .audience-list { gap: 7px; }
-  #who-we-serve .audience-list li { border: 0; display: grid; }
-  #who-we-serve .audience-list .audience-link {
-    grid-template-columns: minmax(0, 1fr) auto;
-    grid-template-areas: "icon arrow" "text text";
-    gap: 9px 4px;
-    align-content: start;
-    min-height: 103px;
-    padding: 10px;
-    border: 1px solid var(--border-subtle);
-    border-radius: 10px;
-    background: var(--bg-card);
+  #who-we-serve .audience-list {
+    grid-template-columns: minmax(0, 1fr);
+    column-gap: 24px;
+    border-block-end: 1px solid var(--border-subtle);
   }
-  #who-we-serve .audience-link:is(:hover, :focus-visible) {
-    border-color: var(--gold-text);
-    background: var(--gold-soft);
+  #who-we-serve .audience-list li {
+    border-block-start: 1px solid var(--border-subtle);
+    min-width: 0;
+  }
+  #who-we-serve .audience-list .audience-link {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    grid-template-areas: "icon text arrow";
+    gap: 10px;
+    align-items: center;
+    justify-items: start;
+    min-height: 56px;
+    padding: 7px 3px;
+    border-radius: 0;
   }
   #who-we-serve .audience-list .audience-icon {
     width: 31px;
@@ -4639,10 +4641,18 @@ html[data-motion-paused], html[data-motion-paused] *, html[data-motion-paused] *
     border-radius: 8px;
   }
   #who-we-serve .audience-list .audience-copy strong {
-    font-size: clamp(.88rem, 3.4vw, 1.04rem);
-    line-height: 1.2;
+    font-size: clamp(.94rem, 3.4vw, 1.04rem);
+    line-height: 1.23;
   }
-  #who-we-serve .audience-list .mobile-reading-copy { color: var(--text-muted); }
+  #who-we-serve .audience-list .mobile-reading-copy {
+    color: var(--text-muted);
+    font-size: .81rem;
+    line-height: 1.32;
+  }
+}
+
+@media (580px <= width < 900px) {
+  #who-we-serve .audience-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
 @media (width < 375px) {
