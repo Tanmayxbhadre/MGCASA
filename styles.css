@@ -4405,3 +4405,50 @@ html[data-motion-paused], html[data-motion-paused] *, html[data-motion-paused] *
   .platform-directory-results { gap: 0 8px; }
   .platform-directory-tile { min-height: 53px; padding-block: 5px; }
 }
+
+/* Contact and footer: keep the enquiry path and site controls easy to scan. */
+.enquiry-privacy-note {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: start;
+  gap: 8px;
+  padding: 10px 11px;
+  margin-block: 8px 12px;
+  border: 1px solid var(--border-subtle);
+  border-radius: 8px;
+  background: var(--bg-elevated);
+  color: var(--text-muted);
+  font-size: .82rem;
+  line-height: 1.45;
+}
+.enquiry-privacy-note .icon { width: 15px; height: 15px; margin-block-start: 2px; color: var(--gold-text); }
+.footer-utilities { display: flex; flex-wrap: wrap; justify-content: flex-end; align-items: center; gap: 3px 12px; }
+
+@media (width < 900px) {
+  .contact-section .contact-layout { gap: clamp(22px, 5vw, 35px); }
+  .contact-section .contact-info-card > .kicker-badge { margin-bottom: 7px; }
+  .contact-section .contact-founder { max-width: 57ch; margin-block: 10px 16px; }
+  .contact-section .contact-founder span { margin-top: 5px; line-height: 1.55; font-size: .93rem; }
+  .contact-section .contact-quick-links { gap: clamp(5px, 2vw, 12px); }
+  .contact-section .contact-quick-links a { min-height: 54px; font-size: .8rem; }
+  .contact-section .consultation-form-card {
+    padding: clamp(14px, 4vw, 28px);
+    border-radius: 13px;
+    border-block-start: 3px solid var(--gold-text);
+  }
+  #consultation .form-title { margin-bottom: 6px; line-height: 1.15; }
+  #consultation .form-subtitle { font-size: .84rem; margin-bottom: 13px; }
+  #consultation .form-group label { font-size: .88rem; line-height: 1.35; }
+  #consultation .form-control { min-height: 48px; scroll-margin-block: 4.75rem 5rem; }
+  #consultation textarea.form-control { min-height: 104px; }
+  #consultation .form-section { padding-block-end: 10px; }
+  #consultation .enquiry-options > summary { min-height: 48px; }
+  #consultation .form-actions-stack #form-submit-btn { min-height: 51px; }
+  #consultation .enquiry-draft-bar { margin-block-start: 5px; }
+  #consultation .enquiry-draft-bar .form-note { line-height: 1.4; }
+  .footer .footer-contact { padding-block: 10px; }
+  .footer .footer-contact .footer-hours { margin-block: 4px 3px; }
+  .footer .footer-links-details > summary { width: 100%; }
+  .footer .footer-bottom { gap: 8px 16px; padding-block-start: 12px; }
+  .footer .footer-utilities { justify-content: flex-start; }
+}

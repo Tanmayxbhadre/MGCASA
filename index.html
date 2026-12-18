@@ -2293,7 +2293,7 @@
               <li><a
                   href="https://wa.me/918657564492?text=Hello%20CA%20Ankush,%20I'd%20like%20to%20discuss%20a%20consultation"
                   target="_blank" rel="noopener noreferrer" class="action-whatsapp"
-                  aria-label="Message CA Ankush on WhatsApp">
+                  aria-label="WhatsApp CA Ankush">
                   <img class="whatsapp-mark" src="assets/brands/whatsapp.svg" width="18" height="18"
                     alt="" /><span>WhatsApp</span>
                 </a></li>
@@ -2325,7 +2325,7 @@
             <h3 class="form-title" id="consultation-title">Request a Consultation</h3>
             <p id="enquiry-fallback" class="form-subtitle">If the online form isn’t available, <a href="mailto:CA.ankush@mgcasaadvisory.com">email CA Ankush</a> or use one of the direct contact options above.</p>
             <form id="consultation-form" action="/api/enquiry" method="post" novalidate hidden>
-              <p class="form-subtitle">Fields marked * are required. We use your details to respond and store them in a restricted Google spreadsheet. Using WhatsApp does not share your form contents.</p>
+              <p class="form-subtitle">Fields marked * are required.</p>
               <!-- Honeypot Spam Filter -->
               <div class="hp-field" aria-hidden="true">
                 <label for="client-website">Company Website</label>
@@ -2424,6 +2424,10 @@
                 </div>
               </details>
 
+              <p class="enquiry-privacy-note">
+                <svg class="icon" aria-hidden="true"><use href="#i-lock" /></svg>
+                <span>We use your details to respond and store them in a restricted Google spreadsheet. The WhatsApp link does not share your form contents.</span>
+              </p>
               <div class="form-actions-stack">
                 <button type="submit" id="form-submit-btn" disabled class="btn btn-primary btn-block magnetic-target">
                   <span class="btn-spinner" aria-hidden="true"></span>
@@ -2528,10 +2532,12 @@
 
       <div class="footer-bottom">
         <span>&copy; <span id="footer-year">2026</span> MGCASA Advisory LLP</span>
-        <button type="button" class="footer-motion-toggle" id="motion-toggle" aria-pressed="false" hidden>Pause animations</button>
-        <a href="#home" class="footer-top-link">Back to top <svg class="icon icon-xs" aria-hidden="true">
-            <use href="#i-arrow-up" />
-          </svg></a>
+        <div class="footer-utilities" role="group" aria-label="Site controls">
+          <button type="button" class="footer-motion-toggle" id="motion-toggle" aria-pressed="false" hidden>Pause animations</button>
+          <a href="#home" class="footer-top-link">Back to top <svg class="icon icon-xs" aria-hidden="true">
+              <use href="#i-arrow-up" />
+            </svg></a>
+        </div>
       </div>
     </div>
   </footer>
