@@ -3678,9 +3678,40 @@ textarea.form-control {
 @keyframes advisory-ticker-flow { to { transform: translateX(-50%); } }
 
 @media (width < 900px) {
-  .advisory-callout-photo { aspect-ratio: 16 / 9; max-height: 290px; }
-  .advisory-callout-copy h2 { text-wrap: pretty; }
-  .advisory-ticker.is-animated .advisory-ticker-track { animation-duration: 25s; }
+  #advisory-support .advisory-callout-layout {
+    gap: 12px;
+    padding-block: clamp(19px, 5vw, 35px) 10px;
+  }
+  #advisory-support .advisory-callout-photo {
+    width: 100%;
+    height: clamp(118px, 35vw, 196px);
+    aspect-ratio: auto;
+  }
+  #advisory-support .advisory-callout-copy .kicker-badge { display: none; }
+  #advisory-support .advisory-callout-copy h2 {
+    font-size: clamp(1.5rem, 5.4vw, 2.2rem);
+    margin-block: 0 2px;
+    text-wrap: pretty;
+  }
+  #advisory-support .advisory-callout-copy .btn {
+    display: inline-flex;
+    width: auto;
+    padding: 5px 6px 5px 0;
+    border: 0;
+    background: transparent;
+    color: var(--gold-text);
+    box-shadow: none;
+    font-size: .91rem;
+    text-decoration: none;
+  }
+  #advisory-support .advisory-callout-copy .btn:is(:hover, :focus-visible) {
+    background: transparent;
+    color: var(--text-title);
+    transform: none;
+    outline-offset: 2px;
+  }
+  #advisory-support .advisory-ticker-items { gap: 6px clamp(12px, 4vw, 28px); }
+  #advisory-support .advisory-ticker.is-animated .advisory-ticker-track { animation-duration: 30s; }
 }
 
 /* Expertise: one focused practice panel, with compact phone disclosures */
