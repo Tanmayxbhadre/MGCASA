@@ -349,7 +349,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const introHero = document.getElementById('home');
   const introTitle = introHero?.querySelector('.hero-title');
   const introViewport = matchMedia('(width < 900px) and (min-height: 490px)');
-  let introRunway = 72;
+  let introHoldDistance = 72;
   let introEnabled = false;
   let previousIntroOffset = 0;
   let heroPrimaryInView = Boolean(heroPrimary);
@@ -429,7 +429,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const handleScrollFrame = () => {
     scrollRaf = null;
     const y = window.scrollY;
-    const introOffset = introEnabled ? Math.min(introRunway, Math.max(0, y)) : 0;
+    const introOffset = introEnabled ? Math.min(introHoldDistance, Math.max(0, y)) : 0;
     if (introOffset !== previousIntroOffset) {
       introBackdrop?.style.setProperty('--hero-intro-offset', introOffset + 'px');
       previousIntroOffset = introOffset;
@@ -462,11 +462,8 @@ document.addEventListener('DOMContentLoaded', () => {
     // Measure on layout/viewport changes, never on scroll.
     const titleTop = introTitle.getBoundingClientRect().top + window.scrollY;
     const navbarBottom = header.getBoundingClientRect().bottom;
-    const nextRunway = Math.round(Math.max(40, Math.min(titleTop - navbarBottom, 520)));
-    if (introRunway !== nextRunway || !introHero.style.getPropertyValue('--hero-intro-runway')) {
-      introRunway = nextRunway;
-      introHero.style.setProperty('--hero-intro-runway', introRunway + 'px');
-    }
+    const measuredDistance = Math.round(Math.max(40, Math.min(titleTop - navbarBottom, 520)));
+    introHoldDistance = measuredDistance;
     queueScrollFrame();
   };
   const syncHeroIntro = () => {
