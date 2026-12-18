@@ -4836,3 +4836,35 @@ html[data-motion-paused], html[data-motion-paused] *, html[data-motion-paused] *
     transform: translate3d(0, var(--hero-intro-offset, 0px), 0);
   }
 }
+
+/* About: keep the founder and operating standards easy to scan on a phone. */
+@media (width < 900px) {
+  #about .about-text-side h2 { margin-block-end: 8px; }
+  #about .about-lead { margin-block-end: 13px; max-width: 46ch; font-size: .93rem; line-height: 1.45; }
+  #about .founder-card {
+    margin-block: 14px 0;
+    padding: clamp(12px, 3vw, 19px);
+    border: 1px solid var(--border-subtle);
+    border-radius: 12px;
+    background: var(--bg-card);
+  }
+  #about .founder-bio { margin-top: 10px; max-width: none; }
+  #about .founder-bio summary { color: var(--gold-text); font-weight: 700; }
+  #about .founder-bio[open] { padding-bottom: 0; }
+  #about .founder-bio p { max-width: 55ch; }
+  #about .about-text-side .about-features {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px 12px;
+    margin: 12px 0 0;
+    padding-block: 6px 7px;
+    border-bottom: 1px solid var(--border-subtle);
+  }
+  #about .about-feature-item { align-items: center; align-content: center; min-height: 30px; gap: 5px; }
+  #about .about-feature-item .icon { grid-row: auto; width: 17px; height: 17px; color: var(--topic-accent, var(--gold-text)); }
+  #about .about-feature-title { font-size: .83rem; }
+  #about .about-feature-sub { display: none; }
+  #about .practice-gallery-heading { margin-top: 22px; }
+  #about .gallery-media { aspect-ratio: 16 / 10; }
+  #about .gallery-caption { padding: 24px 10px 9px; }
+}
