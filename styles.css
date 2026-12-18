@@ -4660,3 +4660,48 @@ html[data-motion-paused], html[data-motion-paused] *, html[data-motion-paused] *
     background: linear-gradient(90deg, #101114f5 6%, #101114e6 47%, #10111436 82%);
   }
 }
+
+/* Ask a useful question, then get the visitor to the right service. */
+.mobile-task-start { display: none; }
+.contact-background { margin-top: 10px; }
+.contact-background p { color: var(--text-muted); font-size: .96rem; line-height: 1.5; }
+@media (width < 900px) {
+  .mobile-task-start {
+    display: block;
+    padding-block: clamp(28px, 7vw, 45px);
+    background: var(--bg-elevated);
+  }
+  .mobile-task-start h2 {
+    color: var(--text-title);
+    font-size: clamp(1.6rem, 6.3vw, 2.3rem);
+    line-height: 1.12;
+    margin-bottom: 14px;
+  }
+  .mobile-task-start li { border-top: 1px solid var(--border-subtle); }
+  .mobile-task-start li:last-child { border-bottom: 1px solid var(--border-subtle); }
+  .mobile-task-start li a {
+    display: grid; grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center; gap: 10px;
+    min-height: 62px; padding: 7px 0;
+    color: var(--text-title);
+  }
+  .mobile-task-start li a:active { background: var(--gold-soft); }
+  .mobile-task-start strong, .mobile-task-start small { display: block; line-height: 1.35; }
+  .mobile-task-start small { color: var(--text-muted); font-size: .8rem; margin-top: 2px; }
+  .task-route-icon {
+    display: grid; place-items: center; border-radius: 8px;
+    width: 36px; height: 36px; color: var(--gold-text); background: var(--gold-soft);
+  }
+  .task-route-icon .icon, .task-route-arrow { width: 16px; height: 16px; color: var(--gold-text); }
+  .task-unsure { display: inline-flex; align-items: center; flex-wrap: wrap; gap: 3px 7px; min-height: 44px; margin-top: 5px; font-size: .88rem; color: var(--text-title); }
+  .task-unsure strong { color: var(--gold-text); }
+  .task-unsure .icon { width: 14px; height: 14px; color: var(--gold-text); }
+  .contact-background { border: 0; margin: 1px 0 0; }
+  .contact-background > summary { width: fit-content; font-size: .87rem; }
+  .contact-background p { margin-top: 3px; }
+  .contact-enquiry > summary { color: var(--text-title); font-weight: 750; }
+  .contact-enquiry > summary .icon { width: 18px; height: 18px; color: var(--gold-text); }
+  .contact-enquiry > summary::after { margin-left: auto; }
+  .contact-enquiry .form-title { margin-top: 8px; }
+  .contact-enquiry:not([open]) { padding-block: 4px !important; }
+}

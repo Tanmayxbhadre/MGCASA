@@ -749,7 +749,10 @@ document.addEventListener('DOMContentLoaded', () => {
     adaptiveDetails.forEach(details => { details.open = !mobileDockMQ.matches; });
   };
   syncDetailLayout();
-  mobileDockMQ.addEventListener('change', syncDetailLayout);
+  mobileDockMQ.addEventListener('change', () => {
+    syncDetailLayout();
+    syncNavHash();
+  });
 
   document.querySelector('.pillars-section')?.setAttribute('data-desk-ready', '');
   document.querySelectorAll('.pillar-toggle-btn').forEach(button => {
@@ -900,6 +903,7 @@ document.addEventListener('DOMContentLoaded', () => {
     revealNavService(`#${target.id}`);
     revealEngagementStep(target);
     if (target.matches('.pillar-card[id]')) selectPracticeDesk(target.id);
+    if (target.id === 'consultation' && target instanceof HTMLDetailsElement) target.open = true;
   }
 
   function syncNavHash() {

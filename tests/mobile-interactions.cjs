@@ -53,6 +53,14 @@ async function verifyMobile(browser, width, height) {
   try {
     const result = await page.goto(here(), { waitUntil: 'domcontentloaded' });
     assert.equal(result.status(), 200);
+    const baselineContact = page.locator('#consultation');
+    assert.equal(await baselineContact.evaluate(node => node.open), false, 'Phone enquiry must be collapsed until chosen');
+    assert.equal(await page.locator('.contact-background').evaluate(node => node.open), false, 'Founder detail should not crowd direct contact');
+    for (const id of ['services-international','services-india','services-advisory']) {
+      await page.locator('.mobile-task-start a[href="#' + id + '"]').tap();
+      await verifyAnchor(page, id);
+      assert.equal(await page.locator('#' + id).evaluate(node => node.open), true, 'Chosen service did not open');
+    }
 
     const menu = page.locator('.mobile-toggle');
     const nav = page.locator('#nav-menu');
