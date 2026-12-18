@@ -4990,3 +4990,18 @@ html[data-motion-paused], html[data-motion-paused] *, html[data-motion-paused] *
   #why-us .diff-desc { font-size: .83rem; }
   #why-us .why-details > summary { min-height: 44px; color: var(--gold-text); font-weight: 700; }
 }
+
+/* Footer links keep native actions while making each visible row a touch target. */
+@media (width < 900px) {
+  .footer .footer-col li + li { border-block-start: 1px solid var(--border-subtle); }
+  .footer .footer-col li > a { display: flex; width: 100%; line-height: 1.45; }
+  .footer .footer-col li > a :is(.icon, .whatsapp-mark) { flex-shrink: 0; }
+  .footer .footer-links-details > summary { padding-inline: 3px; }
+  .footer .footer-links-details > ul a { padding-inline: 3px; }
+  .footer .footer-utilities { gap: 6px 10px; }
+  .footer .footer-top-link {
+    padding-inline: 10px;
+    border: 1px solid var(--border-subtle);
+    border-radius: 8px;
+  }
+}
