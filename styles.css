@@ -3965,14 +3965,24 @@ textarea.form-control {
   .practice-gallery-heading { margin-top: 14px; }
 
   .services-section .expertise-list { justify-content: flex-start; font-size: .79rem; gap: 5px 9px; }
-  .service-group-overview { gap: 8px; padding-bottom: 7px; }
-  .service-group-copy { display: contents; }
-  .service-group-photo { order: -1; aspect-ratio: 16 / 7; }
-  .service-group-intro { margin: 1px 0 0; font-size: .89rem; }
-  .service-group-cta.btn { grid-row: 3; margin: 3px 0 0; }
-  .service-scope-details { grid-row: 4; }
-  .service-scope-details > summary { color: var(--text-title); }
-  .service-group-details > summary { color: var(--gold-text); }
+  #services .service-group-overview { gap: 7px; padding-bottom: 7px; }
+  #services .service-group-copy { display: contents; }
+  #services .service-group-photo {
+    aspect-ratio: 16 / 7;
+    width: 100%;
+    max-height: 165px;
+  }
+  #services .service-group-intro { margin: 1px 0 0; font-size: .89rem; }
+  #services .service-scope-details > summary { color: var(--text-title); }
+  #services .service-scope {
+    gap: 1px;
+    padding-block: 0 4px;
+    color: var(--text-body);
+  }
+  #services .service-scope li { padding: 5px 7px; border-radius: 4px; }
+  #services .service-scope li:target { font-weight: 700; }
+  #services .service-group .service-group-cta.btn { margin-block: 3px 6px; }
+  #services .service-group-details > summary { color: var(--gold-text); }
 
   .engagement-compact .engagement-layout { gap: 14px; }
   .engagement-compact .engagement-lead { display: none; }
