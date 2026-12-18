@@ -1,0 +1,11 @@
+.DS_Store
+node_modules/
+dist/
+.vercel/
+.env
+.env.*
+!.env.example
+*.log
+audit-internal/
+MGCASA_Advisory_Website_Proposal.pdf
+__pycache__/

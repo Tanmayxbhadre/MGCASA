@@ -1,2 +1,10 @@
 audit-internal/
 MGCASA_Advisory_Website_Proposal.pdf
+.git/
+.github/
+.agents/
+.DS_Store
+dist/
+docs/
+.env
+.env.*
