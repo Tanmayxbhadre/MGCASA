@@ -1136,21 +1136,9 @@ body.menu-open .nav-actions {
 }
 
 .founder-heading {
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr);
-  align-items: center;
-  gap: clamp(10px, 2vw, 16px);
+  display: block;
 }
-
-.founder-portrait {
-  width: clamp(56px, 7vw, 76px);
-  height: auto;
-  aspect-ratio: 1;
-  border-radius: 50%;
-  object-fit: cover;
-  object-position: center top;
-  border: 1px solid var(--gold-text);
-}
+.founder-heading .founder-name { margin-top: 3px; }
 
 .founder-tag { font-size: .7rem; color: var(--gold-text); font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
 .founder-name { font-family: var(--font-display); font-size: clamp(1.3rem, 2.1vw, 1.65rem); color: var(--text-title); font-weight: 700; line-height: 1.2; }

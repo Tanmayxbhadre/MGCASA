@@ -14,12 +14,6 @@ All visual assets stored under `/assets` are documented below. Replace any place
 - `assets/global-network.svg` & `assets/global-network-light.svg`: Dotted world hub illustrations (Dark & Light calibrated) connecting India to international corridors authored in-house.
 - Inline SVG Sprite in `index.html`: UI, service and onboarding icons (24px grid, 1.75px stroke), authored in-house.
 
-## Local Photography (`assets/photos/`, `assets/team/`, `assets/testimonials/`)
-- `assets/team/ca-ankush-portrait.jpg`: Client portrait photo (**TODO:** confirm final high-resolution approved headshot with CA Ankush).
-- `assets/photos/team-operations.jpg`: Client-provided photo of the MGCASA operations team working across workstations.
-- `assets/photos/team-workspace.jpg`, `assets/photos/finance-work.jpg`, `assets/photos/global-business.jpg`, `assets/photos/office-background.jpg`, `assets/photos/team-meeting.jpg`: Existing repository photography (**TODO:** verify source license/photographer attribution with CA Ankush before final public launch).
-- `assets/testimonials/client-01.jpg`, `client-02.jpg`, `client-03.jpg`: Legacy placeholder portraits — **no longer surfaced in the live `#testimonials` cards** (cards are clearly marked as placeholder structure awaiting real consented client quotes and permissions).
-
 ## Homepage photography
 The built-in image generation tool created three illustrative photographs. The people and offices are fictional.
 - `assets/photos/advisory-session.webp` shows an advisory session.
@@ -47,6 +41,7 @@ Responsive crops from [Pexels](https://www.pexels.com/license/). These photos il
 
 | Asset family | Source |
 | --- | --- |
+| `illustrative-workspace-*.webp` | [cottonbro studio, empty office (Pexels 5483236)](https://www.pexels.com/photo/an-empty-office-5483236/) (downloaded 2026-12-22; no staff or client depicted) |
 | `gallery-advisory-*.webp` | [Pexels photo 7156218](https://www.pexels.com/photo/colleagues-talking-with-each-other-7156218/) |
 | `gallery-review-*.webp` | [Pexels photo 8297220](https://www.pexels.com/photo/a-person-working-on-the-documents-using-a-calculator-8297220/) |
 | `expertise-global-*.webp` | [Pexels photo 5668490](https://www.pexels.com/photo/group-of-colleagues-discussing-business-issues-5668490/) |

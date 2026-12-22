@@ -89,6 +89,23 @@ class ContentRoutesTests(unittest.TestCase):
         self.assertNotIn('selector-desk-label', self.html)
         self.assertIn('Illustrative imagery', self.html)
 
+    def test_removed_photographs_are_not_published(self):
+        removed_prefixes = (
+            'ca-ankush-portrait', 'team-operations', 'team-workspace',
+            'finance-work', 'global-business', 'office-background', 'team-meeting',
+            'client-01', 'client-02', 'client-03',
+        )
+        for prefix in removed_prefixes:
+            with self.subTest(prefix=prefix):
+                self.assertNotIn(prefix, self.html)
+                self.assertFalse(list((ROOT / 'assets').rglob(prefix + '*')))
+                self.assertFalse(list((ROOT / 'dist/assets').rglob(prefix + '*')))
+        for width in (480, 800, 1200):
+            image = f'assets/photos/illustrative-workspace-{width}.webp'
+            self.assertIn(image, self.html)
+            self.assertTrue((ROOT / 'dist' / image).is_file())
+        self.assertIn('Stock photography for illustration, not MGCASA premises.', self.html)
+
     def test_share_copy_and_sitemap(self):
         self.assertEqual(self.site.meta['description'], self.site.meta['og:description'])
         self.assertEqual(self.site.meta['og:description'], self.site.meta['twitter:description'])
