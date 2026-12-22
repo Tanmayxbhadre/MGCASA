@@ -119,5 +119,15 @@ test('legacy forwarding is canonical-production only, preserves fields and never
   const result = await run(onProd,data,production);
   assert.equal(result.status,202);
   assert.deepEqual(result.body,{ok:false,code:'dispatched_unconfirmed'});
-  assert.equal(calls,1);
+  for (const host of ['mgcasaadvisory.com', 'www.mgcasaadvisory.com']) {
+    const request = { headers: { host, origin:'https://' + host, 'content-type':'application/json' } };
+    assert.equal((await run(onPreview, data, request)).status,503);
+    assert.equal((await run(incomplete, data, request)).status,503);
+    assert.equal((await run(onProd,data,request)).status,202);
+  }
+  for (const host of ['mgcasaadvisory.com.example.org', 'unexpected.example.org']) {
+    const request = { headers: { host, origin:'https://' + host, 'content-type':'application/json' } };
+    assert.equal((await run(onProd,data,request)).status,503);
+  }
+  assert.equal(calls,3);
 });

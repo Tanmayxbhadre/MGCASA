@@ -70,7 +70,8 @@ export function createHandler({ env = process.env, fetcher = fetch } = {}) {
     const token = env.ENQUIRY_BRIDGE_TOKEN || '';
     const bridgeConfigured = /^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(endpoint) && token.length >= 32;
     // Never send a preview or an emulated request to the live legacy destination.
-    const onProduction = req.headers.host === 'mgcasa.vercel.app' && env.VERCEL_ENV === 'production';
+    const onProduction = env.VERCEL_ENV === 'production' &&
+      ['mgcasa.vercel.app', 'mgcasaadvisory.com', 'www.mgcasaadvisory.com'].includes(req.headers.host);
     // A partially configured bridge fails closed instead of silently routing leads elsewhere.
     const useLegacy = !bridgeConfigured && !endpoint && !token && onProduction;
     if (!bridgeConfigured && !useLegacy) return send(res, 503, { ok: false, code: 'unavailable' });
