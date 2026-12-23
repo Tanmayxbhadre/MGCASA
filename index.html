@@ -1,12 +1,12 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>MGCASA Advisory LLP | Outsourced Accounting &amp; Indian Tax Advisory</title>
   <meta name="description" content="MGCASA Advisory LLP helps businesses and accounting firms with outsourced bookkeeping, financial reporting, and Indian tax and compliance support." />
-  <meta name="theme-color" content="#FFFFFF" />
+  <meta name="theme-color" content="#0A0A0A" />
   <link rel="canonical" href="https://mgcasa.vercel.app/" />
 
   <!-- Open Graph & Social Meta -->
@@ -40,7 +40,7 @@
       try { storedTheme = localStorage.getItem('mgcasa_theme'); } catch (_) { }
       const theme = (paramTheme === 'light' || paramTheme === 'dark')
         ? paramTheme
-        : (storedTheme === 'light' || storedTheme === 'dark' ? storedTheme : 'light');
+        : (storedTheme === 'light' || storedTheme === 'dark' ? storedTheme : 'dark');
       root.dataset.theme = theme;
       root.classList.add('js');
       const meta = document.querySelector('meta[name="theme-color"]');

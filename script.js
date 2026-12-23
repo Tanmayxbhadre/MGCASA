@@ -88,7 +88,7 @@ document.addEventListener('DOMContentLoaded', () => {
       try { localStorage.setItem('mgcasa_theme', theme); } catch (_) {}
     }
   };
-  setTheme(root.dataset.theme || 'light');
+  setTheme(root.dataset.theme || 'dark');
 
   themeToggleBtn?.addEventListener('click', () => {
     setTheme(root.dataset.theme === 'dark' ? 'light' : 'dark', true);

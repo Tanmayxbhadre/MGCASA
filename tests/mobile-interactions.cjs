@@ -53,6 +53,7 @@ async function verifyMobile(browser, width, height) {
   try {
     const result = await page.goto(here(), { waitUntil: 'domcontentloaded' });
     assert.equal(result.status(), 200);
+    assert.equal(await page.locator('html').getAttribute('data-theme'), 'dark', 'Fresh visits should start dark even on light-mode devices');
     const baselineContact = page.locator('#consultation');
     assert.equal(await baselineContact.locator('#client-name').isVisible(), true, 'First step should be immediately visible');
     assert.equal(await baselineContact.locator('#client-message').isVisible(), false, 'Second step stays hidden until Next');
